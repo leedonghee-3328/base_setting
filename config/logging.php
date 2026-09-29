@@ -127,6 +127,31 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        'dbError' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/error/db.log'),
+            'level' => 'debug',
+            'days' => 14,
+            'replace_placeholders' => true,
+        ],
+
+        'cronLog' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/cron/cron.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 14,
+            'permission' => 0775,
+            'replace_placeholders' => true,
+        ],
+
+        'adminMailLog' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/mail/mail.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => 14,
+            'replace_placeholders' => true,
+        ],
+
     ],
 
 ];

@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>대한천식알레르기학회</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+<body style="margin: 0;padding: 0;">
+<table style="width:650px;max-width:650px;margin: 0 auto;padding:0;border:1px solid #ddd;border-collapse: collapse;border-spacing:0;box-sizing:border-box;letter-spacing: -0.03em;">
+    <tbody>
+    <tr>
+        <td style="padding: 0;text-align: center;text-align: center;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 26px;color: #050505;">
+            <img src="{{ asset('assets/image/mail/mail_header.jpg') }}" alt="대한천식알레르기학회" style="display: inline-block;border:0 none;vertical-align: top;" />
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 50px 50px 20px;font-size: 16px;line-height: 1.7;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;box-sizing:border-box;">
+            <table style="width: 100%;border-collapse: collapse;border-spacing: 0;">
+                <tbody>
+                <tr>
+                    <th scope="col" style="padding-bottom: 30px;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 26px;font-weight: 400;color: #083388;line-height: 1.3;letter-spacing: -0.03em;">
+                        <strong style="font-weight: 700;">대한천식알레르기학회 홈페이지 <br/>임시 비밀번호 안내 드립니다.</strong>
+                    </th>
+                </tr>
+                <tr>
+                    <td scope="col" style="padding-bottom: 30px;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;font-weight: 400;text-align: left;line-height: 1.5;color: #4d4d4d;letter-spacing: -0.03em;word-break: keep-all;">
+                        {{ $user->name_kr ?? '' }}님, 문의하신 임시 비밀번호 정보 입니다. <br/>
+                        임시 비밀번호로 로그인하신 후 원하시는 비밀번호로 수정해서 이용하시기 바랍니다.
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 0;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 16px;color: #444444;line-height: 1.5">
+                        <table style="width: 100%;border-collapse: collapse;border-spacing: 0;">
+                            <tbody>
+                            <tr>
+                                <th scope="row" style="width: 195px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;line-height: 1.3;text-align: left;letter-spacing: -0.03em;">
+                                    아이디
+                                </th>
+                                <td style="width: 355px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;line-height: 1.3;letter-spacing: -0.03em;">
+                                    {{ $user->id ?? '' }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" style="width: 195px;padding: 10px 15px;background-color: #f4f4f4;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;line-height: 1.3;text-align: left;letter-spacing: -0.03em;">
+                                    임시 비밀번호
+                                </th>
+                                <td style="width: 355px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;color: #444444;line-height: 1.3;letter-spacing: -0.03em;">
+                                    {{ $tempPassword ?? '' }}
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-top: 120px;text-align: center;">
+                        <a href="{{ env('APP_URL') }}" target="_blank"><img src="{{ asset('assets/image/mail/btn_mail_home.jpg') }}" alt="홈페이지 바로가기"></a>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="col" style="padding-top: 60px;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 13px;font-weight: 400;text-align: left;line-height: 1.5;color: #ed1313;letter-spacing: -0.03em;">
+                        ※ 정보 유출 방지를 위하여 메일을 확인 하신 후 삭제 하시기 바랍니다.
+                    </th>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <img src="{{ asset('assets/image/mail/mail_footer.jpg') }}" alt="[03186] 서울 종로구 새문안로 92 광화문오피시아빌딩 1329호. 전화 : +82-2-747-0528 | 팩스 : +82-2-3676-2847 | E-mail : allergy@allergy.or.kr, kaaaci@naver.com. 사업자등록번호 : 208-82-05449 | 상호 : 대한천식알레르기학회. © 2020 THE KOREAN ACADEMY OF ASTHMA, ALLERGY AND CLINICAL IMMUNOLOGY. All Rights Reserved." style="display: inline-block;border:0 none;vertical-align: top;" />
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

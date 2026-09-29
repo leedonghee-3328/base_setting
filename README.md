@@ -1,66 +1,74 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# base_setting
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 12 기본 템플릿입니다. `vendor`가 포함되어 있어서, 인터넷이 없는 서버에서도 Composer 없이 설치할 수 있습니다.
 
-## About Laravel
+## 요구 사항
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.2 이상
+- MySQL 또는 MariaDB
+- PHP 확장: `openssl`, `pdo_mysql`, `mbstring`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`, `zip`, `gd`, `curl`
+- WiseU(SQL Server) 연동을 쓸 때만 `pdo_sqlsrv`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+프론트 자산은 `public/assets`, `public/plugins`에 들어 있습니다. Node.js나 npm 빌드는 필요 없습니다.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 설치
 
-## Learning Laravel
+1. 저장소를 받습니다.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+git clone https://github.com/movehee/base_setting.git
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+인터넷이 없으면 GitHub에서 받은 zip을 복사해도 됩니다. `composer install`은 실행하지 않습니다.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. 환경 파일을 만듭니다.
 
-## Laravel Sponsors
+```bash
+cp .env.example .env
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Windows에서는 `.env.example`을 `.env`로 복사합니다.
 
-### Premium Partners
+3. `.env`를 채웁니다.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- `APP_URL`은 끝에 `/` 없이 적습니다. 예: `http://example.com`
+- `DB_*`에 MySQL 접속 정보를 넣습니다.
+- `CRYPTO_PASSPHRASE`는 사이트마다 다른 값으로 바꿉니다. 화면의 ajax 암호화와 서버 복호화가 이 값을 같이 씁니다.
+- `MASTER_PW`는 프로젝트마다 바꿉니다.
+- WiseU를 쓰지 않으면 `DB_*_WISEU`는 비워 둡니다.
 
-## Contributing
+4. 애플리케이션 키를 만듭니다.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan key:generate
+```
 
-## Code of Conduct
+5. 저장소 링크와 마이그레이션을 실행합니다.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan storage:link
+php artisan migrate
+```
 
-## Security Vulnerabilities
+6. `storage`와 `bootstrap/cache`에 웹 서버 쓰기 권한을 줍니다.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+7. 웹 서버 document root를 `public`으로 지정합니다.
 
-## License
+## 기본 관리자
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+마이그레이션이 `user_binfo`에 계정을 하나 만듭니다.
+
+- 아이디: `webmaster`
+- 비밀번호: `password`
+
+설치 후 바로 바꿉니다.
+
+## 알아 둘 점
+
+- jQuery는 로컬 `public/assets/js/jquery-1.12.4.min.js`를 씁니다. 기존 화면이 이 버전에 맞춰져 있습니다.
+- Daum 우편번호 스크립트 파일은 로컬에 있지만, 주소 검색 자체는 Daum 서버가 필요합니다.
+- KG이니시스 결제 스크립트는 결제사 서버를 호출합니다.
+- TinyMCE emoticons 플러그인은 에디터 설정에 포함되어 있지 않습니다. 켜면 이모지 이미지를 외부에서 받을 수 있습니다.
+- `php artisan route:list`는 웹 라우트만 보여 줍니다. 관리자 라우트는 요청 주소가 관리자 URL일 때만 등록됩니다.
+- 테이블 주석(`ALTER TABLE ... comment`)은 MySQL에서만 실행됩니다.
+- `getsolaris/laravel-make-service`는 Laravel 12와 맞지 않아 넣지 않았습니다.
