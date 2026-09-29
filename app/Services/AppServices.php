@@ -90,6 +90,72 @@ class AppServices
         return dbRedirect();
     }
 
+    // 트랜잭션 + QueryLog 기록. 콜백 결과를 그대로 반환하고 예외는 dbRollback 으로 처리
+    protected function runTransaction(string $subject, callable $callback, string $msg = '')
+    {
+        $this->transaction();
+
+        try {
+            $result = $callback();
+            $this->dbCommit($subject, $msg);
+
+            return $result;
+        } catch (\Throwable $e) {
+            return $this->dbRollback($e);
+        }
+    }
+
+    protected function buildAlert(string $msg, array $extra = []): array
+    {
+        $alert = empty($extra)
+            ? ['msg' => $msg]
+            : array_merge(['case' => true, 'msg' => $msg], $extra);
+
+        return $this->returnJsonData('alert', $alert);
+    }
+
+    protected function buildAlertReload(string $msg): array
+    {
+        return $this->buildAlert($msg, ['location' => $this->ajaxActionLocation('reload')]);
+    }
+
+    protected function buildAlertReplace(string $msg, string $url): array
+    {
+        return $this->buildAlert($msg, ['location' => $this->ajaxActionLocation('replace', $url)]);
+    }
+
+    protected function buildAlertClose(string $msg, bool $reload = true): array
+    {
+        return $this->buildAlert($msg, ['winClose' => $this->ajaxActionWinClose($reload)]);
+    }
+
+    protected function buildErrorAlert(string $msg, string $focus = ''): array
+    {
+        $alert = ['case' => false, 'msg' => $msg];
+
+        if (!empty($focus)) {
+            $alert = ['case' => true, 'msg' => $msg, 'focus' => $focus];
+        }
+
+        return $this->returnJsonData('alert', $alert);
+    }
+
+    // 캡차 확인. 통과하면 null
+    protected function checkCaptcha($captcha): ?array
+    {
+        $sessionCaptcha = (string) session('captcha');
+
+        if ($sessionCaptcha !== '' && (string) $captcha === $sessionCaptcha) {
+            session()->forget('captcha');
+            return null;
+        }
+
+        return $this->buildAlert(errorMsg('captcha'), [
+            'focus' => '#captcha',
+            'trigger' => [$this->ajaxActionTrigger('.captcha img.refresh', 'click')],
+        ]);
+    }
+
     protected function setJsonData($data, $value = ''): void
     {
         if (!is_array($data)) {

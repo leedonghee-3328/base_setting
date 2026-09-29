@@ -44,7 +44,7 @@
                                     </span>
 
                                     <div class="gall-con">
-                                        <span class="gall-name">{{ $row->name ?? env('APP_NAME') }}</span>
+                                        <span class="gall-name">{{ $row->name ?? config('app.name') }}</span>
                                         <span class="gall-date">{{ isset($row->event_sDate) ? $row->event_sDate->format('Y-m-d') : $row->created_at->format('Y-m-d') }}</span>
                                         <span class="gall-hit">View {{ number_format($row->ref) }}</span>
                                     </div>

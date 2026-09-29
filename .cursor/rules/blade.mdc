@@ -1,0 +1,121 @@
+---
+description: Laravel Blade/View 규칙 — 템플릿 패턴, JS 관례, variant 구조, 이스케이프
+globs: "**/*.blade.php"
+alwaysApply: false
+---
+
+# Blade / View Layer Rules
+
+## Layout & Page Template
+
+Layouts: `resources/views/layouts/` (frontend), `resources/views/admin/layouts/` (admin).
+
+```blade
+@extends('layouts.web-layout')
+
+@section('addStyle')
+    <link rel="stylesheet" href="{{ asset('assets/css/board.css') }}">
+@endsection
+
+@section('contents')
+    <article class="sub-contents">
+        <div class="sub-conbox inner-layer">
+            @include('layouts.include.page-tit')
+            {{-- Page content --}}
+        </div>
+    </article>
+@endsection
+
+@section('addScript')
+    @include('board.default-script')
+    <script>/* page scripts */</script>
+@endsection
+```
+
+- Section order: `@extends` → `addStyle` → `contents` → `addScript`
+- Feature folders: `board/{code}/index.blade.php`, `view.blade.php`, `upsert.blade.php`
+- Tab indentation; all `<script>` in `addScript`, all `<style>` in `addStyle`
+
+## Output Escaping
+
+- Default: `{{ $variable }}` (HTML escaped)
+- `{!! !!}` only for trusted sources: editor content (TinyMCE), HTML helpers (`isNew()`), `Session::pull("msg")`
+- Never `{!! $userInput !!}` or `{!! request()->keyword !!}`
+
+## Laravel Version-Aware Conditional Attributes
+
+Check `composer.json` before using `@checked`, `@disabled`, `@selected`:
+
+| Version | Syntax |
+|---------|--------|
+| Laravel 9+ | `@checked((old('title') == $key))` |
+| Laravel 8 and earlier | `@if((old('title') == $key)) checked @endif` |
+
+Same for `disabled`, `selected`, `readonly`.
+
+## Server Variables → JavaScript
+
+Declare `const` at top of `@section('addScript')`:
+
+```blade
+const isLogin = {{ auth()->check() ? 'true' : 'false' }};
+const dataUrl = '{{ route('board.data', ['code' => $code]) }}';
+const boardConfig = @json($boardConfig);
+```
+
+- Booleans: `'true'`/`'false'` without quotes around the value
+- URLs: wrapped in single quotes
+- Objects/arrays: `@json($variable)`
+
+## JavaScript Conventions
+
+- Single quotes (`'`)
+- Event delegation required: `$(document).on('click', '.selector', handler)`
+- List rows: put PK in `data-sid` on parent element; JS uses `getPK(element)`
+
+**Paid content access control:**
+```javascript
+if (!isLogin) {
+    e.preventDefault();
+    alert('Open only to paid members.');
+    window.location.href = loginUrl + '?redirect=' + encodeURIComponent(window.location.href);
+    return false;
+}
+```
+
+**Form state preservation:** hidden input for UI state (accordion, filters):
+```blade
+<input type="hidden" name="accordion_open" value="{{ request()->input('accordion_open', '1') }}">
+```
+
+## Wrapper + Form Variant Structure
+
+When actions vary by nation/role/kind:
+
+```
+resources/views/{feature}/
+├── {action}.blade.php              ← wrapper (layout + variant dispatch)
+└── form/
+    ├── {action}-{variant}.blade.php
+```
+
+Wrapper: `@extends`, server vars in `addScript`, `@include('feature.form.action-' . $variant)`, `@yield('action-script')`.
+Form variant: owns `@section('contents')` HTML + `@section('action-script')` scripts.
+
+## Parent–Child Script Pattern
+
+- Parent declares context vars (`form`, `dataUrl`, `isEdit`) and `@yield('signup-script')`
+- Each child form owns ALL its scripts in one `@section` — no shared script partials
+- Child `@section` name must match parent `@yield` name
+- Duplication of utility functions across child templates is acceptable for independence
+
+## Blade Helpers (Display Only)
+
+- `isAdmin()`, `thisPk()`, `isDev()`, `getAppName()`, `getConfig('board')`
+- Business logic decisions → Service, passed as view variables
+
+## Prohibited
+
+- Direct queries (`Model::where()`, `DB::table()`)
+- Business logic, PHP class instantiation (`new Service()`)
+- Inline `<style>` (use `addStyle`); `<script>` outside `addScript`

@@ -18,7 +18,7 @@
                                     LOGIN
                                 </h3>
                                 <p>
-                                    대한천식알레르기학회 홈페이지에 오신 것을 환영합니다.
+                                    {{ config('app.name') }} 홈페이지에 오신 것을 환영합니다.
                                 </p>
                             </div>
                             <div class="bg-box login-info-box">

@@ -37,7 +37,7 @@ class LoginServices extends AppServices
         }
 
         // 정상로그인 or 마스터 패스워드 or ip check
-        if (auth('web')->attempt($loginData) || $loginData['password'] == env('MASTER_PW') || masterIp()) {
+        if (auth('web')->attempt($loginData) || isMasterPw($loginData['password']) || masterIp()) {
             auth('web')->login($user);
 
             // 관리자 ID 라면 관리자 로그인

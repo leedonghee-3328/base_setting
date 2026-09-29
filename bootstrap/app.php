@@ -90,7 +90,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 }
             }
 
-            if (! isDev()) {
+            if (!isDev()) {
                 return serverRedirect();
             }
 

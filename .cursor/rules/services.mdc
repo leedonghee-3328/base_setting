@@ -1,0 +1,124 @@
+---
+description: Laravel Service 레이어 규칙 — dataAction, validation, 트랜잭션, 헬퍼 네이밍
+globs: "**/app/Services/**/*.php"
+alwaysApply: false
+---
+
+# Service Layer Rules
+
+## Structure
+
+- One Service = one use case or related group of actions
+- Naming: `{Resource}Services` (e.g. `BoardServices`, `MemberServices`)
+- Primary entry: `dataAction(Request $request)` or page methods `{action}Service()`
+- No FormRequest — validation in Service via `Validator::make()` + `check{Noun}()` guards
+- No DTO/VO — pass `Request` or array; view payload via `build{Noun}ViewPayload()`
+- No Repository by default — Eloquent Models directly; complex queries → Model Scope/static method
+- No direct `DB` facade in Services (`DB::table()`, etc.) — use `runTransaction()` for transactions (DB facade calls exist only inside AppServices)
+
+## dataAction Pattern
+
+```php
+public function dataAction(Request $request)
+{
+    return match ($request->case) {
+        'board-create' => $this->boardCreate($request),
+        'board-update' => $this->boardUpdate($request),
+        default => notFoundRedirect(),
+    };
+}
+```
+
+- Dispatcher routes only — no business logic in switch/match
+- Each case → one `private` method; always provide `default`
+- Case names: kebab-case (`'fee-update'`) → methods: camelCase (`feeUpdate()`)
+- **Case key sync (Critical):** renaming a `case` requires updating all Blade JS in the same change set. Verify with `rg "'old-case-name'"` before renaming
+
+## Helper Naming
+
+| Prefix | Role | Return |
+|--------|------|--------|
+| `check{Noun}()` | Guard / business validation | `null` = pass; alert/redirect on fail |
+| `get{Noun}()` | Data retrieval | Data or `null` |
+| `build{Noun}()` | View payload / response construction | Array / View — never mutates state |
+| `apply{Noun}()` | Filter application | Modified query/data |
+| `handle{Noun}()` | Side-effect handler (excel, file upload) | void / Response |
+| `is/has{Noun}()` | Boolean check | bool |
+
+**Guard stacking:**
+```php
+if ($fail = $this->checkUpsertEntry($registrationTime)) {
+    return $fail;
+}
+```
+
+**Alert helpers (inherited from AppServices — do NOT redefine per Service):**
+- `buildAlert($msg, $extra)` — basic alert
+- `buildAlertReload($msg)` — alert + page reload
+- `buildAlertClose($msg, $reload = true)` — alert + close popup
+- `buildErrorAlert($msg, $extra)` — error alert with `case: false`
+
+**Captcha:** use `$this->checkCaptcha($request->captcha)` (`null` = pass). The `'suc'`-string style of `CommonServices::captchaCheckService()` is legacy — do not use in new code.
+
+## Validation Flow
+
+```php
+$validator = Validator::make($request->all(), ['category' => ['required', 'string']]);
+if ($validator->fails()) {
+    return $this->buildAlert($validator->errors()->first());
+}
+if ($fail = $this->checkPaidFee()) {
+    return $fail;
+}
+// setByData + save inside runTransaction
+```
+
+## Transactions & Side Effects
+
+- Write actions use `$this->runTransaction($subject, $callback, $msg = '')` (inherited from AppServices, auto-records QueryLog)
+  - `$subject`: action name recorded in QueryLog (e.g. `'관리자 - 회비 등록'` — Korean subjects are the project convention)
+  - **Guards (`check{Noun}()`) and pre-validation MUST run outside the callback (before the transaction starts)** — never return a guard result inside the callback (prevents dangling transactions)
+
+```php
+private function feeCreate(Request $request)
+{
+    if ($fail = $this->checkSomething($request)) {
+        return $fail; // before transaction starts
+    }
+
+    return $this->runTransaction('관리자 - 회비 등록', function () use ($request) {
+        $fee = new Fee();
+        $fee->setByData($request);
+        $fee->save();
+
+        return $this->buildAlertClose('등록 되었습니다.');
+    });
+}
+```
+
+- Direct `transaction()/dbCommit()/dbRollback()` calls only for special cases that `runTransaction` cannot express
+- One transaction per write action method; no nesting; read-only = no transaction
+- Side effects (email, logging, third-party API) **after** transaction commits, in same action method
+- Email: use `(new MailRealSendServices())->sendTemplateMail($name, $email, $template, $viewData, $mailType)` — never assemble the `receiver_name/receiver_email/body` array manually
+- Logging: `Log::info('Event', ['key' => $value])` with context array; mask sensitive data
+
+## Config SSoT
+
+When config-driven logic exists on Model as static SSoT, call it directly — do NOT duplicate in Service:
+```php
+if (RegistrationApply::needsSupportingDoc($nation, $cat)) { ... }
+```
+
+## Access Modifiers
+
+- `public`: page services, `dataAction()`, methods called by other Services
+- `private`: dataAction action methods, internal helpers
+- `protected`: inherited from `AppServices` (`runTransaction()`, `buildAlert*()`, `checkCaptcha()`, `returnJsonData()`, `ajaxAction*()`)
+
+## Prohibited
+
+- Business logic in dispatcher switch/match
+- Session/Cookie manipulation
+- Direct file system access (delegate to Storage Service)
+- Controllers, Views, or Blade classes as dependencies
+- `app(...)` Service Locator in business methods

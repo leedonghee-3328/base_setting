@@ -97,14 +97,14 @@
                     일금  <strong>{{ priceKo($target_price) ?? 0 }}원</strong>  정 <strong>(&#8361; {{ number_format($target_price) ?? 0 }})</strong>
                 </div>
                 <p>
-                    상기 금액을 대한천식알레르기학회 <br>
+                    상기 금액을 {{ config('app.name') }} <br>
                     {{ $fee_list[0]->year }}년 {{ $target_category ?? '' }}로 정히 영수합니다.
                 </p>
                 <div class="date">
                     {{ date('Y.m.d') }}
                 </div>
                 <div class="sign">
-                    <img src="/assets/image/sub/img_print_logo.png" alt="대한천식알레르기학회. The Korean Academy of Asthma, Allergy and Clinical Immunology.">
+                    <img src="/assets/image/sub/img_print_logo.png" alt="{{ config('app.name') }}">
                 </div>
             </div>
         </div>

@@ -17,13 +17,27 @@ class MailRealSendServices extends AppServices
 {
     private $mailConfig;
 
-    private $secretariatMail = 'allergy@allergy.or.kr'; // 학회사무국 메일
+    private $secretariatMail; // 학회사무국 메일
 
-    private $plannerMail = ''; // 기획자 메일
+    private $plannerMail; // 기획자 메일
 
     public function __construct()
     {
         $this->mailConfig = getConfig('mail');
+        $this->secretariatMail = $this->mailConfig['secretariat_email'];
+        $this->plannerMail = $this->mailConfig['planner_email'];
+    }
+
+    // 템플릿 메일 발송. $template 은 view 이름, $mailType 은 mailSendService 의 발송 구분
+    public function sendTemplateMail($name, $email, $template, $viewData = [], $mailType = '', $additionalData = null)
+    {
+        $mailData = [
+            'receiver_name' => $name,
+            'receiver_email' => $email,
+            'body' => view($template, $viewData)->render(),
+        ];
+
+        return $this->mailSendService($mailData, $mailType, $additionalData);
     }
 
     // 메일 수신 대상 추가
@@ -48,27 +62,27 @@ class MailRealSendServices extends AppServices
     {
         switch ($case) {
             case 'user-create':
-                $subject = '['.env('APP_NAME').'] 회원가입을 축하 드립니다.';
+                $subject = '['.config('app.name').'] 회원가입을 축하 드립니다.';
 
                 $data[] = $mailData;
 //                $data = array_merge($data, $this->mailSendTartgetAppend($mailData));
                 break;
 
             case 'forget-password':
-                $subject = '['.env('APP_NAME').'] 임시 비밀번호 안내 드립니다.';
+                $subject = '['.config('app.name').'] 임시 비밀번호 안내 드립니다.';
 
                 $data[] = $mailData;
 //                $data = array_merge($data, $this->mailSendTartgetAppend($mailData));
                 break;
 
             case 'fee-ok':
-                $subject = '['.env('APP_NAME').'] 회비 납부가 정상적으로 완료되었습니다.';
+                $subject = '['.config('app.name').'] 회비 납부가 정상적으로 완료되었습니다.';
 
                 $data[] = $mailData;
 //                $data = array_merge($data, $this->mailSendTartgetAppend($mailData));
                 break;
             case 'fee-request':
-                $subject = '['.env('APP_NAME').'] 회비 입금 요청 드립니다.';
+                $subject = '['.config('app.name').'] 회비 입금 요청 드립니다.';
 
                 $data[] = $mailData;
 //                $data = array_merge($data, $this->mailSendTartgetAppend($mailData));
@@ -87,7 +101,7 @@ class MailRealSendServices extends AppServices
 
             // 관리자 발송 메일
             case 'user-confirm':
-                $subject = '['.env('APP_NAME').'] 회원 가입 승인 완료 안내 드립니다.';
+                $subject = '['.config('app.name').'] 회원 가입 승인 완료 안내 드립니다.';
 
                 $data[] = $mailData;
                 break;
@@ -115,9 +129,9 @@ class MailRealSendServices extends AppServices
     // 메일 발송 로직
     private function mailSend($mailData, $subject, $sender = null)
     {
-        $this->sender_name = env('APP_NAME');
-        $this->sender_email = env('APP_EMAIL');
-        $this->ecare_no = env('ECARE_NUMBER');
+        $this->sender_name = $this->mailConfig['sender_name'];
+        $this->sender_email = $this->mailConfig['sender_email'];
+        $this->ecare_no = $this->mailConfig['eCareNumber'];
 
         $this->transaction();
 
@@ -147,8 +161,8 @@ class MailRealSendServices extends AppServices
                     $receiver_name = $data['receiver_name'];
                     $receiver_email = $data['receiver_email'];
 
-                    if (strpos($_SERVER['REMOTE_ADDR'], "218.235.94.247") !== false) {
-                        $receiver_email = "jh2.park@m2community.co.kr";
+                    if (isDev() && !empty($this->mailConfig['dev_receiver'])) {
+                        $receiver_email = $this->mailConfig['dev_receiver'];
                     }
 
                     $stmt = $wiseUconnection->prepare("INSERT INTO NVREALTIMEACCEPT 

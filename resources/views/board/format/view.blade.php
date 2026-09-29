@@ -23,7 +23,7 @@
                             <strong>{{ $board->subject ?? '' }}</strong>
                         </h4>
                         <div class="view-info">
-{{--                            <span><strong>작성자 : </strong>{{ env('APP_NAME') }}</span>--}}
+{{--                            <span><strong>작성자 : </strong>{{ config('app.name') }}</span>--}}
                             <span><strong>조회수 : </strong>{{ number_format($board->ref >> 0) }}</span>
                             <span><strong>게시일 : </strong>{{ $board->created_at->format('Y-m-d') }}</span>
                         </div>

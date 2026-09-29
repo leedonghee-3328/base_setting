@@ -1,0 +1,68 @@
+---
+description: Config-driven 기능 규칙 — board config 구조, 카테고리, 메일 템플릿 네이밍
+globs: "**/config/site/**/*.php"
+alwaysApply: false
+---
+
+# Config-Driven Feature Rules
+
+## Structure
+
+```
+config/site/board/
+├── vod.php
+├── reference.php
+├── notice.php
+└── meeting.php
+```
+
+Each config file:
+
+```php
+return [
+    'code' => 'vod',
+    'skin' => 'vod',
+    'name' => 'Lectures & VOD',
+    'paginate' => 20,
+    'options' => [...],
+    'permission' => [...],      // list, view, write access
+    'use' => [...],             // feature toggles
+    'chk_category1' => [...],   // parent category (radio)
+    'chk_category2' => [...],   // child category (mapped to category1)
+    'file' => [...],
+    'key' => [...],             // menu keys (main, sub)
+];
+```
+
+## Usage
+
+- View: `$boardConfig['use']['xxx']` for feature toggles
+- Service: `$boardConfig['permission']` for access control
+- Never hardcode — always reference config values
+
+## Category Structure
+
+```php
+'chk_category1' => [
+    '1' => 'Disease',
+    '2' => 'Modality',
+],
+'chk_category2' => [
+    '1' => ['1' => 'Cardiomyopathy', '2' => 'Coronary artery disease'],
+    '2' => ['8' => 'CT', '9' => 'MRI'],
+],
+```
+
+- `chk_category1`: 1-dimensional parent
+- `chk_category2`: 2-dimensional, keyed by category1
+
+## Mail Templates
+
+- Path: `resources/views/template/`
+- Naming: `mail-{feature}[-{variant}].blade.php`
+- Examples: `mail-registration-domestic.blade.php`, `mail-board-comment.blade.php`
+- Service: `view('template.mail-{feature}-{variant}', $data)`
+
+## Config SSoT in Models
+
+Config-driven business logic (prices, category rules, permissions) belongs as `public static` methods on the Model — not duplicated in Service or config consumers. See `models.mdc` Static SSoT section.

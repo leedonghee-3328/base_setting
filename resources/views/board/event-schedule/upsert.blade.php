@@ -61,8 +61,8 @@
                                     @if($boardConfig['use']['writer'])
                                         <li>
                                             <div class="form-tit">작성자</div>
-                                            <div class="form-con">{{ env('APP_NAME') }}</div>
-                                            <input type="hidden" name="name" value="{{ env('APP_NAME') }}" readonly>
+                                            <div class="form-con">{{ config('app.name') }}</div>
+                                            <input type="hidden" name="name" value="{{ config('app.name') }}" readonly>
                                         </li>
                                     @endif
 

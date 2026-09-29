@@ -10,7 +10,7 @@
         <div class="sub-conbox signup-conbox inner-layer">
             <div class="bg-box signup-info-box">
                 <strong>
-                    대한천식알레르기학회 회원님의 개인정보보호를 위해 최선을 다하고 있습니다. <br>
+                    {{ config('app.name') }} 회원님의 개인정보보호를 위해 최선을 다하고 있습니다. <br>
                     회원님의 정보는 동의 없이 공개되지 않으며, 개인정보취급방침 가이드에 맞춰 보호 받고 있습니다.
                 </strong>
             </div>

@@ -3,14 +3,26 @@
 return [
     'eCareNo' => env('ECARE_NO'),
 
+    // WiseU 실시간 발송 ECARE 번호
+    'eCareNumber' => env('ECARE_NUMBER'),
+
     // 파일 업로드 경로
     'directory' => 'mail',
 
     // 기본 발송자 이름
-    'sender_name' => '',
+    'sender_name' => env('APP_NAME', ''),
 
     // 기본 발송자 이메일
-    'sender_email' => '',
+    'sender_email' => env('APP_EMAIL', ''),
+
+    // 사무국 참조 수신 메일
+    'secretariat_email' => env('MAIL_SECRETARIAT_ADDRESS', ''),
+
+    // 기획자 참조 수신 메일
+    'planner_email' => env('MAIL_PLANNER_ADDRESS', ''),
+
+    // 개발 IP 에서 발송할 때 실제 수신자 대신 받을 메일. 비어 있으면 원래 수신자에게 보낸다.
+    'dev_receiver' => env('MAIL_DEV_RECEIVER', ''),
 
     // 메일 발송 타입
     'send_type' => [

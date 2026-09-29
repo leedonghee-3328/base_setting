@@ -39,7 +39,7 @@
                         납부하실 회비 항목 선택 후 회비 납부하기 버튼 클릭해주세요. (당해연도 회비만 납부 가능)
                     </li>
                     <li>
-                        <img src="/assets/image/sub/img_shinhanbank.png" alt="신한은행"> 100-012-958376 / 대한천식알레르기학회
+                        {{ config('site.app.info.bank_account') }}
                     </li>
                     <li class="text-red">
                         영수증 출력은 PC에서만 제공됩니다.

@@ -59,7 +59,7 @@
                                     </li>
                                     <li>
                                         <div class="form-tit">학회 계좌 정보</div>
-                                        <div class="form-con">신한은행 / 100-012-958376 / 대한천식알레르기학회</div>
+                                        <div class="form-con">{{ config('site.app.info.bank_account') }}</div>
                                     </li>
                                     <li>
                                         <div class="form-tit">입금자명 <strong class="required">*</strong></div>

@@ -324,6 +324,20 @@ if (!function_exists('isDev')) {
     }
 }
 
+// 마스터 비밀번호 확인. 설정값이 비어 있으면 항상 false
+if (!function_exists('isMasterPw')) {
+    function isMasterPw($password): bool
+    {
+        $masterPw = (string) config('site.app.master_pw');
+
+        if ($masterPw === '') {
+            return false;
+        }
+
+        return hash_equals($masterPw, trim((string) $password));
+    }
+}
+
 if (!function_exists('customDump')) {
     /**
      * @return never

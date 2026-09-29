@@ -46,7 +46,7 @@ if (!function_exists('getDefaultUrl')) {
             if (checkUrl() == 'admin') {
                 return thisAuth()->check()
                     ? getDefaultUrl()
-                    : env('APP_URL') . '/auth/login';
+                    : config('app.url') . '/auth/login';
             }
 
             return thisAuth()->check()
@@ -95,11 +95,13 @@ if (!function_exists('maskEvenStr')) {
 if (!function_exists('wiseuConnection')) {
     function wiseuConnection()
     {
-        $host = env('DB_HOST_WISEU');
-        $port = env('DB_PORT_WISEU', '1433');
-        $dbname = env('DB_DATABASE_WISEU');
-        $username = env('DB_USERNAME_WISEU');
-        $password = env('DB_PASSWORD_WISEU');
+        $wiseu = config('database.connections.wiseu');
+
+        $host = $wiseu['host'];
+        $port = $wiseu['port'];
+        $dbname = $wiseu['database'];
+        $username = $wiseu['username'];
+        $password = $wiseu['password'];
 
         try {
             $conn = new \PDO(

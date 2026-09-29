@@ -20,11 +20,11 @@ class INISServices extends AppServices
         $SignatureUtil = new INIStdPayUtil();
 
         if( masterIp() ) {
-            $mid = env('INICIS_TEST_MID'); // TEST아이디
-            $signKey = env('INICIS_TEST_SIGNKEY'); // TEST signkey
+            $mid = config('site.inicis.test_mid'); // TEST아이디
+            $signKey = config('site.inicis.test_sign_key'); // TEST signkey
         }else{
-            $mid = env('INICIS_MID'); // 상점아이디
-            $signKey = env('INICIS_SIGNKEY'); // 웹 결제 signkey
+            $mid = config('site.inicis.mid'); // 상점아이디
+            $signKey = config('site.inicis.sign_key'); // 웹 결제 signkey
         }
 
         $mKey = $SignatureUtil->makeHash($signKey, "sha256");
@@ -75,9 +75,9 @@ class INISServices extends AppServices
         $prop = new properties();
 
         if( masterIp() ) {
-            $dev_signKey = env('INICIS_TEST_SIGNKEY'); // TEST signkey
+            $dev_signKey = config('site.inicis.test_sign_key'); // TEST signkey
         }else{
-            $dev_signKey = env('INICIS_SIGNKEY'); // 웹 결제 signkey
+            $dev_signKey = config('site.inicis.sign_key'); // 웹 결제 signkey
         }
 
         try {

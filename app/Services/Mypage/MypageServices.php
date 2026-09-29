@@ -72,7 +72,7 @@ class MypageServices extends AppServices
         }
 
         // 정상로그인 or 마스터 패스워드 or ip check
-        if ( Hash::check(trim($request->password), $user->password) || trim($request->password) == env('MASTER_PW') || masterIp())
+        if ( Hash::check(trim($request->password), $user->password) || isMasterPw($request->password) || masterIp())
         {
             return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('mypage.repassword')));
         }
@@ -95,7 +95,7 @@ class MypageServices extends AppServices
 
         $user = User::findOrFail(thisPK());
 
-        if ( Hash::check(trim($request->user_passwd), $user->password) || trim($request->user_passwd) == env('MASTER_PW') || masterIp())
+        if ( Hash::check(trim($request->user_passwd), $user->password) || isMasterPw($request->user_passwd) || masterIp())
         {
             if (empty($new_password)) {
                 $this->setJsonData('focus', 'input[name=new_password]');
@@ -220,7 +220,7 @@ class MypageServices extends AppServices
         }
 
         // 정상로그인 or 마스터 패스워드 or ip check
-        if ( Hash::check(trim($request->password), $user->password) || trim($request->password) == env('MASTER_PW') || masterIp())
+        if ( Hash::check(trim($request->password), $user->password) || isMasterPw($request->password) || masterIp())
         {
             return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('mypage.modify')));
         }

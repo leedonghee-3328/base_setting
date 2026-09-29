@@ -17,6 +17,6 @@ class LoginServices extends AppServices
         auth('admin')->logout();
         auth('web')->logout();
 
-        return $this->returnJsonData('location', $this->ajaxActionLocation('replace', env('APP_URL')));
+        return $this->returnJsonData('location', $this->ajaxActionLocation('replace', config('app.url')));
     }
 }

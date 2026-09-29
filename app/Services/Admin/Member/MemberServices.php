@@ -592,7 +592,7 @@ class MemberServices extends AppServices
         $user = User::findOrFail($request->sid);
         auth('web')->login($user);
 
-        return $this->returnJsonData('location', $this->ajaxActionLocation('blank', env('APP_URL')));
+        return $this->returnJsonData('location', $this->ajaxActionLocation('blank', config('app.url')));
     }
 
     private function selectMemberInfo(Request $request)

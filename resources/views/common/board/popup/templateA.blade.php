@@ -34,7 +34,7 @@
     <div class="popup-contents type1" @if(empty($preview)) id="board-popup-{{ $board->sid }}" @endif style="width: auto; min-width:{{ $popup->width }}px; max-width:{{ $popup->width }}px; min-height:{{ $popup->height }}px; max-height:{{ $popup->height }}px; margin-top:{{ $popup->position_y }}px; margin-left:{{ $popup->position_x }}px; position: fixed;">
 @endif
         <div class="popup-tit-wrap">
-            <img src="/assets/image/common/popup_logo.png" alt="대한천식알레르기학회">
+            <img src="/assets/image/common/popup_logo.png" alt="{{ config('app.name') }}">
         </div>
 
         <div class="scroll-y">

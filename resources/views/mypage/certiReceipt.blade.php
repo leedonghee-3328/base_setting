@@ -101,7 +101,7 @@
                     </div>
 
                     <p>
-                        상기 금액을 대한천식알레르기학회 <br>
+                        상기 금액을 {{ config('app.name') }} <br>
                         <strong>2021 58차 알레르기 교육강좌</strong> 등록비로 <br>
                         정히 영수합니다.
                     </p>
@@ -111,7 +111,7 @@
                     </div>
 
                     <div class="sign">
-                        <img src="/assets/image/sub/img_print_logo.png" alt="대한천식알레르기학회. The Korean Academy of Asthma, Allergy and Clinical Immunology.">
+                        <img src="/assets/image/sub/img_print_logo.png" alt="{{ config('app.name') }}">
                     </div>
 
                 </div>

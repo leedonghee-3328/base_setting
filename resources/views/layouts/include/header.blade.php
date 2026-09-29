@@ -6,7 +6,7 @@
             <li><a href="#n"><img src="/assets/image/common/ic_youtube.png" alt="유튜브"></a></li>
         </ul>
         <h1 class="header-logo">
-            <a href="/"><img src="/assets/image/common/h1_logo.png" alt="대한천식알레르기학회. The Korean Academy of Asthma, Allergy and Clinical Immunology"></a>
+            <a href="/"><img src="/assets/image/common/h1_logo.png" alt="{{ config('app.name') }}"></a>
         </h1>
 
         <ul class="util-menu">

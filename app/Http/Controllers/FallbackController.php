@@ -23,7 +23,7 @@ class FallbackController extends Controller
         });
 
         // 요청된 URI가 public 폴더 내 파일에 해당하는지 검사
-        $baseUrl = rtrim(env('APP_URL'), '/');
+        $baseUrl = rtrim((string) config('app.url'), '/');
         foreach ($filesAndFolders as $value) {
             $customUrl = $baseUrl . '/' . ltrim($value, '/'); // URL 조합 시 중복 슬래시 제거
 

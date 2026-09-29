@@ -30,32 +30,32 @@
         <div class="footer-con">
             <ul>
                 <li>
-                    <strong>상호 : </strong> 대한천식알레르기학회
+                    <strong>상호 : </strong> {{ config('app.name') }}
                 </li>
                 <li>
-                    <strong>대표자 : </strong> 장안
+                    <strong>대표자 : </strong> {{ config('site.app.info.ceo') }}
                 </li>
                 <li>
-                    <strong>사업자등록번호 : </strong> 208-82-05449
+                    <strong>사업자등록번호 : </strong> {{ config('site.app.info.business_number') }}
                 </li>
                 <li class="wide">
-                    <p class="addr">{{ env('APP_ADDR') }}</p>
+                    <p class="addr">{{ config('site.app.info.address') }}</p>
                 </li>
                 <li>
-                    <strong>전화 : </strong> <a href="tel:{{ env('APP_TEL') }}" target="_blank">{{ env('APP_TEL') }}</a>
+                    <strong>전화 : </strong> <a href="tel:{{ config('site.app.info.tel') }}" target="_blank">{{ config('site.app.info.tel') }}</a>
                 </li>
                 <li>
-                    <strong>팩스 : </strong> {{ env('APP_FAX') }}
+                    <strong>팩스 : </strong> {{ config('site.app.info.fax') }}
                 </li>
                 <li class="wide">
-                    <strong>E-mail : </strong> <a href="mailto:{{ env('APP_EMAIL') }}" target="_blank">{{ env('APP_EMAIL') }}</a>, <a href="mailto:kaaaci@naver.com" target="_blank">kaaaci@naver.com</a>
+                    <strong>E-mail : </strong> <a href="mailto:{{ config('site.app.info.email') }}" target="_blank">{{ config('site.app.info.email') }}</a>
                 </li>
             </ul>
         </div>
     </div>
 
     <p class="copy text-center">
-        Copyright 2020 THE KOREAN ACADEMY OF ASTHMA, ALLERGY AND CLINICAL IMMUNOLOGY. All Rights Reserved.
+        Copyright {{ config('site.app.info.copyright') ?: config('app.name') }}. All Rights Reserved.
     </p>
 </footer>
 </div>

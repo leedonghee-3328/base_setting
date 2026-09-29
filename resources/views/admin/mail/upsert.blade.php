@@ -23,14 +23,14 @@
                     <li>
                         <div class="form-tit"><strong class="required">*</strong> 발송자</div>
                         <div class="form-con">
-                            <input type="text" name="sender_name" id="sender_name" value="{{ $mail->sender_name ?? env('APP_NAME') }}" class="form-item">
+                            <input type="text" name="sender_name" id="sender_name" value="{{ $mail->sender_name ?? config('site.mail.sender_name') }}" class="form-item">
                         </div>
                     </li>
 
                     <li>
                         <div class="form-tit"><strong class="required">*</strong> 발송자 이메일</div>
                         <div class="form-con n2">
-                            <input type="text" name="sender_email" id="sender_email" value="{{ $mail->sender_email ?? env('APP_EMAIL') }}" class="form-item">
+                            <input type="text" name="sender_email" id="sender_email" value="{{ $mail->sender_email ?? config('site.mail.sender_email') }}" class="form-item">
                         </div>
                     </li>
 

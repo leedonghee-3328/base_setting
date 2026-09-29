@@ -31,7 +31,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -42,7 +42,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
@@ -64,7 +64,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -75,7 +75,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
@@ -97,7 +97,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -108,7 +108,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
@@ -130,7 +130,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -141,7 +141,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
@@ -163,7 +163,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -174,7 +174,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
@@ -196,7 +196,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -207,7 +207,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
@@ -229,7 +229,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -240,7 +240,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
@@ -262,7 +262,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">대한천식알레르기학회 2017 추계학술대회</p>
+                    <p class="tit">{{ config('app.name') }} 2017 추계학술대회</p>
                     <div class="conf-info">
                         <p class="date">2017-11-04</p>
                         <div class="btn-wrap">
@@ -273,7 +273,7 @@
                 </li>
                 <li class="type2">
                     <span class="conf-type">학술대회</span>
-                    <p class="tit">2017 대한천식알레르기학회 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
+                    <p class="tit">2017 {{ config('app.name') }} 춘계학술대회 <br>(2017 KAAACI-WPAS-INTERASA Joint Congress)</p>
                     <div class="conf-info">
                         <p class="date">2021-07-19</p>
                         <div class="btn-wrap">
