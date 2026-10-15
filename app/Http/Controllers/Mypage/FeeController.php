@@ -17,8 +17,8 @@ class FeeController extends Controller
         view()->share([
             'userConfig' => getConfig('user'),
             'feeConfig' => getConfig('fee'),
-            'main_menu' => 'MYPAGE',
-            'sub_menu' => 'S3',
+            'main_menu' => 'M7',
+            'sub_menu' => 'S7',
         ]);
     }
 

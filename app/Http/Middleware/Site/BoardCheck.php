@@ -23,9 +23,8 @@ class BoardCheck
             return notFoundRedirect();
         }
 
-        // 로그인 사용시 로그인 안되어 있다면
-        if($config['use']['login'] && !thisAuth()->check()) {
-            return authRedirect();
+        if ($config['use']['login'] && !thisAuth()->check()) {
+            return $this->loginGuide($config);
         }
 
         // 관리자 계정이 아닐경우 권한체크
@@ -35,26 +34,22 @@ class BoardCheck
             // 접근 권한이 설정되어있을 경우 해당 level 체크
             switch ($request->route()->getName()) {
                 case 'board': // 리스트 권한
+                case 'board.link': // 웹진 링크 이동. 목록과 같은 권한
                     $listPermission = $config['permission']['list'];
 
                     if (!empty($listPermission) && !in_array($userLevel, $listPermission)) {
-                        return denyRedirect();
+                        return $this->denyOrGuide();
                     }
                     break;
 
-                case 'board.upsert': // 글쓰기 or 수정 권한
-                    $writePermission = $config['permission']['write'];
-
-                    if (!empty($writePermission) && !in_array($userLevel, $writePermission)) {
-                        return denyRedirect();
-                    }
-                    break;
+                case 'board.upsert': // 작성·수정 화면은 관리자만
+                    return $this->denyOrGuide($config);
 
                 case 'board.view': // 상세페이지 권한
                     $viewPermission = $config['permission']['view'];
 
                     if (!empty($viewPermission) && !in_array($userLevel, $viewPermission)) {
-                        return denyRedirect();
+                        return $this->denyOrGuide();
                     }
                     break;
 
@@ -64,5 +59,28 @@ class BoardCheck
         }
 
         return $next($request);
+    }
+
+    private function loginGuide(array $config)
+    {
+        if (request()->ajax() || !request()->isMethod('GET')) {
+            return authRedirect();
+        }
+
+        session()->put('url.intended', request()->fullUrl());
+
+        return response()->view('page.login-guide', [
+            'main_menu' => $config['menu']['main'] ?? '',
+            'sub_menu' => $config['menu']['sub'] ?? '',
+        ]);
+    }
+
+    private function denyOrGuide(array $config = [])
+    {
+        if (!thisAuth()->check() && request()->isMethod('GET') && !request()->ajax()) {
+            return $this->loginGuide($config);
+        }
+
+        return denyRedirect();
     }
 }

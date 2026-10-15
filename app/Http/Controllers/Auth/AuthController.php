@@ -20,31 +20,74 @@ class AuthController extends Controller
         ]);
     }
 
-    public function join(Request $request)
+    public function intro()
     {
-        if ( thisPK() ) {
-            view()->share([
-                'sub_menu' => 'S9',
-            ]);
-            return view("mypage.intro");
+        if ($page = $this->joinGuestPage()) {
+            return $page;
         }
-        
-        view()->share([
-            'sub_menu' => 'S1',
+
+        view()->share(['sub_menu' => 'S1']);
+
+        return view('auth.join.intro', $this->authServices->introService());
+    }
+
+    public function agree()
+    {
+        if ($page = $this->joinGuestPage()) {
+            return $page;
+        }
+
+        view()->share(['sub_menu' => 'S1']);
+
+        return view('auth.join.agree');
+    }
+
+    public function form()
+    {
+        if ($page = $this->joinGuestPage()) {
+            return $page;
+        }
+
+        view()->share(['sub_menu' => 'S1']);
+
+        return view('auth.join.form', $this->authServices->formService());
+    }
+
+    public function complete()
+    {
+        if ($page = $this->joinGuestPage()) {
+            return $page;
+        }
+
+        view()->share(['sub_menu' => 'S1']);
+
+        return view('auth.join.complete', [
+            'joinName' => session('join_name', '회원'),
         ]);
-        return view('auth.join.step0'.$request->step ,$this->authServices->signupAction($request) );
+    }
+
+    private function joinGuestPage()
+    {
+        if (thisPK()) {
+            view()->share(['main_menu' => 'M7', 'sub_menu' => 'S7']);
+
+            return view('mypage.intro');
+        }
+
+        return null;
     }
     
     public function findId(Request $request)
     {
         if ( thisPK() ) {
             view()->share([
-                'sub_menu' => 'S9',
+                'main_menu' => 'M7',
+                'sub_menu' => 'S7',
             ]);
             return view("mypage.intro");
         }
         view()->share([
-            'sub_menu' => 'S3',
+            'sub_menu' => 'S4',
         ]);
         return view('auth.forget-id');
     }
@@ -52,12 +95,13 @@ class AuthController extends Controller
     {
         if ( thisPK() ) {
             view()->share([
-                'sub_menu' => 'S9',
+                'main_menu' => 'M7',
+                'sub_menu' => 'S7',
             ]);
             return view("mypage.intro");
         }
         view()->share([
-            'sub_menu' => 'S3',
+            'sub_menu' => 'S4',
         ]);
         return view('auth.forget-pw');
     }

@@ -93,18 +93,18 @@ class MemberExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithE
         return [
             $this->total - ($this->row++),
             $userConfig['level'][$data->level] ?? '',
-            $data->id,
+            $data->uid,
             $data->name_kr ?? '',
-            $data->name_en ?? '',
+            $data->name_eng ?? '',
 
             $data->birthday,
             $data->sex,
             $data->email ?? '',
-            $userConfig['receptionYn'][$data->emailReception] ?? '',
+            $userConfig['mail_yn'][$data->mail_yn] ?? '',
             $data->phone ?? '',
 
-            $userConfig['receptionYn'][$data->smsReception] ?? '',
-            $userConfig['post'][$data->post] ?? '',
+            $userConfig['sms_yn'][$data->sms_yn] ?? '',
+            $userConfig['mail_pickup'][$data->mail_pickup] ?? '',
             $data->company ?? '',
             $data->ceo ?? '',
             $data->department ?? '',
@@ -117,8 +117,8 @@ class MemberExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithE
 
             $data->company_address ?? '',
             $data->company_address2 ?? '',
-            $data->companyTel ?? '',
-            $data->companyFax ?? '',
+            $data->company_tel ?? '',
+            $data->company_fax ?? '',
             $data->manager ?? '',
 
             $data->managerTel ?? '',
@@ -127,7 +127,7 @@ class MemberExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithE
             $data->home_address ?? '',
             $data->home_address2 ?? '',
 
-            $data->homeTel ?? '',
+            $data->home_tel ?? '',
             $data->degree ?? '',
             $data->graduate ?? '',
             $data->degreeCountry ?? '',

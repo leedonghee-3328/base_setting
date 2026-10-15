@@ -9,7 +9,7 @@
 @endphp
 
 @if($main_pop !== false)
-    <script type="text/javascript" src="/assets/js/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" src="/assets/js/jquery-3.7.1.min.js"></script>
     <script type="text/javascript" src="/assets/js/jquery-ui.min.js"></script>
     <script src="{{ asset('plugins/plupload/2.3.6/plupload.full.min.js') }}"></script>
     <script src="{{ asset('plugins/plupload/2.3.6/jquery.plupload.queue/jquery.plupload.queue.min.js') }}"></script>

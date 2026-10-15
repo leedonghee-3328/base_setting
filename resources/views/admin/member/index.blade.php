@@ -14,8 +14,8 @@
                     <a href="{{ route('member') }}">전체회원</a>
                 </li>
 
-                <li class="{{ request()->case == 'levelN' ? 'on' : '' }}">
-                    <a href="{{ route('member', ['case' => 'levelN']) }}">대기자(미승인)</a>
+                <li class="{{ request()->case == 'levelW' ? 'on' : '' }}">
+                    <a href="{{ route('member', ['case' => 'levelW']) }}">대기자(미승인)</a>
                 </li>
                 <li class="{{ request()->case == 'levelA' ? 'on' : '' }}">
                     <a href="{{ route('member', ['case' => 'levelA']) }}">정회원</a>

@@ -39,7 +39,7 @@
             <th scope="col">회비내역</th>
             <th scope="col">가입일</th>
             <th scope="col">최종수정일</th>
-            <th scope="col">탈퇴요청일</th>
+            <th scope="col">탈퇴일</th>
             <th scope="col">관리</th>
         </tr>
         </thead>
@@ -49,19 +49,19 @@
             <tr data-sid="{{ $row->sid }}">
                 <td>{{ $row->seq }}</td>
                 <td>
-                    {{ $userConfig['confirm'][$row->confirm ?? ''] ?? '' }}
+                    {{ $userConfig['confirm'][$row->confirm_yn ?? ''] ?? '' }}
                 </td>
                 <td>
                     {{ $userConfig['level'][$row->level ?? ''] ?? '' }}
                 </td>
                 <td>{{ $row->name_kr ?? '' }}</td>
-                <td>{{ $row->id ?? '' }}</td>
+                <td>{{ $row->uid ?? '' }}</td>
 
 
                 <td>{{ $row->email ?? '' }}</td>
                 <td>{{ $row->license_number ?? '' }}</td>
-                <td>{{ !empty($row->company_kr) ? $row->company_kr : ($row->company_en ?? '') }}</td>
-                <td>{{ $row->companyTel ?? '' }}</td>
+                <td>{{ $row->company_name ?? '' }}</td>
+                <td>{{ $row->company_tel ?? '' }}</td>
                 <td>{{ $row->phone ?? '' }}</td>
 
 
@@ -72,7 +72,7 @@
                 </td>
                 <td>{{ $row->created_at ?? '' }}</td>
                 <td>{{ $row->updated_at ?? '' }}</td>
-                <td>{{ $row->del_request_at ?? '' }}</td>
+                <td>{{ $row->out_at ?? '' }}</td>
                 <td>
                     <a href="javascript:void(0);" class="btn-admin btn-restore">
                         <img src="/assets/image/admin/refresh.png" alt="복원">

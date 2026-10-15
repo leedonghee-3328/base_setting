@@ -19,7 +19,7 @@
                     <span class="text">|</span>
 
                     <div class="text-wrap">
-                        ID: {{ $user->id ?? '' }}
+                        ID: {{ $user->uid ?? '' }}
                     </div>
 
                     <span class="text">|</span>
@@ -31,7 +31,7 @@
                     <span class="text">|</span>
 
                     <div class="text-wrap">
-                        근무처: {{ $user->company_kr ?? '' }}
+                        근무처: {{ $user->company_name ?? '' }}
                     </div>
                 </div>
             </li>

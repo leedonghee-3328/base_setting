@@ -1,166 +1,149 @@
 @extends('layouts.popup-layout')
 
-@section('addStyle')
-@endsection
-
 @section('contents')
-    <div class="popup-wrap win-popup-wrap">
-{{--        @if(!empty($registration->resultCode))--}}
-{{--            @include('common.inicis.resultMap', ['resultMap' => $registration])--}}
-{{--        @endif--}}
+	<div id="pop-presentation" class="popup-wrap type2 type-fee" style="display: block;">
+		<div class="popup-contents">
+			<div class="popup-conbox">
+				<div class="popup-contit-wrap text-left">
+					<div class="popup-contit">회비 납부하기</div>
+				</div>
+				<div class="scroll-y">
+					<div class="popup-con">
+						<div class="write-form-wrap">
+							<form id="regFrm" method="post" data-sid="{{ $feeSid ?? 0 }}" action="{{ route('fee.data') }}" data-case="payment-create" onsubmit="return false;">
+								<input type="hidden" name="price" value="{{ $tot_price ?? 0 }}" readonly>
+								@if($payMethod != '')
+									<input type="hidden" name="payment_method" value="{{ $payMethod }}">
+								@endif
+								<fieldset>
+									<legend class="hide">회비 납부</legend>
+									<div class="write-wrap">
+										<ul>
+											<li class="n2">
+												<div class="form-tit">이름</div>
+												<div class="form-con">{{ $user->name_kr ?? '' }}</div>
+												<div class="form-tit">의사면허번호</div>
+												<div class="form-con">{{ $user->license_number ?? '' }}</div>
+											</li>
+											@if($payMethod == '')
+												<li>
+													<div class="form-tit"><strong class="required">*</strong> 결제방법</div>
+													<div class="form-con">
+														<div class="radio-wrap cst">
+															@foreach($feeConfig['payment_method'] as $key => $val)
+																@if($key != 'F')
+																	<label class="radio-group"><input type="radio" name="payment_method" value="{{ $key }}">{{ $val }}</label>
+																@endif
+															@endforeach
+														</div>
+													</div>
+												</li>
+											@endif
+											<li class="bank-field" @if($payMethod != 'B') style="display: none;" @endif>
+												<div class="form-tit"><strong class="required">*</strong> 입금 예정일</div>
+												<div class="form-con">
+													<input type="text" name="deposit_date" id="deposit_date" class="form-item" dateminpicker>
+												</div>
+											</li>
+											<li class="bank-field" @if($payMethod != 'B') style="display: none;" @endif>
+												<div class="form-tit"><strong class="required">*</strong> 입금자명</div>
+												<div class="form-con">
+													<input type="text" name="depositor" id="depositor" class="form-item">
+												</div>
+											</li>
+											<li class="bank-field" @if($payMethod != 'B') style="display: none;" @endif>
+												<div class="form-tit">입금 계좌번호</div>
+												<div class="form-con">{{ config('site.app.info.bank_account') }}</div>
+											</li>
+										</ul>
+									</div>
 
-        <div class="popup-contents">
-            <div class="popup-tit-wrap text-center">
-                <h2 class="popup-tit">{{ implode(',',$title_arr) ?? '' }} 납부</h2>
-            </div>
-            <div class="popup-conbox">
-                <div class="write-form-wrap">
-                    <form id="regFrm" method="post" data-sid="{{ request()->sid ?? 0 }}" action="{{ route('fee.data') }}" data-case="payment-create" onsubmit="return false;">
-                        <input type="hidden" name="price" value="{{ $tot_price ?? 0 }}" readonly>
-{{--                        <input type="hidden" name="category" value="{{ $target_category ?? 0 }}" readonly>--}}
-                        <fieldset>
-                            <legend class="hide">연회비 납부</legend>
-                            <ul class="write-wrap">
-                                <li>
-                                    <div class="form-tit">이름</div>
-                                    <div class="form-con">{{ $user->name_kr ?? '' }}</div>
-                                </li>
-                                <li>
-                                    <div class="form-tit">아이디</div>
-                                    <div class="form-con">{{ $user->id ?? '' }}</div>
-                                </li>
-                                <li>
-                                    <div class="form-tit">근무처정보</div>
-                                    <div class="form-con">{{ $user->company_kr ?? '' }}</div>
-                                </li>
-                                <li>
-                                    <div class="form-tit">납부 회비 항목</div>
-                                    <div class="form-con">
-                                        {{ implode(',',$title_arr ?? '') }}
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="form-tit">
-                                        결제방법
-                                    </div>
-                                    <div class="form-con">
-                                        <div class="radio-wrap cst">
-                                            @foreach($feeConfig['payment_method'] as $key => $val)
-                                                <label class="radio-group"><input type="radio" name="payment_method" id="payment_method_{{ $key }}" value="{{ $key }}">{{ $val }}</label>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </li>
+									<div class="table-wrap mt-10">
+										<table class="cst-table">
+											<caption class="hide">회비납부</caption>
+											<colgroup>
+												<col>
+												<col>
+												<col>
+											</colgroup>
+											<thead>
+												<tr>
+													<th scope="col">회비 년도</th>
+													<th scope="col">회비 구분</th>
+													<th scope="col">금액</th>
+												</tr>
+											</thead>
+											<tbody>
+												@foreach($title_arr as $key => $val)
+													<tr>
+														<td colspan="2">{{ $val }}</td>
+														<td>{{ number_format($price_arr[$key] ?? 0) }}원</td>
+													</tr>
+												@endforeach
+											</tbody>
+										</table>
+									</div>
+									<div class="fee-total text-right mt-10">
+										&#8361; 총 결제 금액 : <strong class="text-blue">{{ number_format($tot_price ?? 0) }}원</strong>
+									</div>
 
-                                {{--  쿠통장입금  --}}
-                                <div class="bank_div" style="display: none;">
-                                    <li>
-                                        <div class="form-tit text-center">입금 정보</div>
-                                    </li>
-                                    <li>
-                                        <div class="form-tit">학회 계좌 정보</div>
-                                        <div class="form-con">{{ config('site.app.info.bank_account') }}</div>
-                                    </li>
-                                    <li>
-                                        <div class="form-tit">입금자명 <strong class="required">*</strong></div>
-                                        <div class="form-con">
-                                            <input type="text" name="depositor" id="depositor" class="form-item">
-                                            <div class="help-text text-red mt-10">
-                                                입금자 성명을 적어주세요.(실제 입금자 성명과 동일해야 합니다.)
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="form-tit">입금예정일 <strong class="required">*</strong></div>
-                                        <div class="form-con">
-                                            <input type="text" name="deposit_date" id="deposit_date" class="form-item" dateminpicker>
-                                        </div>
-                                    </li>
-                                </div>
-                                {{--  //쿠통장입금  --}}
-                            </ul>
-
-                            <div class="price-con">
-                                <p class="tit">납부금액 : <span class="highlights">{{ number_format($tot_price) ?? 0 }}원</span></p>
-
-                                <ul>
-                                    @foreach($title_arr as $key => $val)
-                                    <li>
-                                        {{ $val }} : {{ number_format($price_arr[$key] ?? 0) ?? 0 }}원
-                                    </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-
-                            <div class="btn-wrap text-center">
-                                <a href="javascript:self.close();" class="btn btn-type1 color-type4">닫기</a>
-                                <button type="submit" class="btn btn-type1 color-type1">결제</button>
-                            </div>
-                        </fieldset>
-                    </form>
-                </div>
-            </div>
-            <button type="button" class="btn btn-pop-close" onclick="self.close();"><span class="hide">팝업 닫기</span></button>
-        </div>
-    </div>
+									<div class="btn-wrap text-center">
+										<a href="javascript:self.close();" class="btn btn-type1 color-type1">취소</a>
+										<button type="submit" class="btn btn-type1 color-type2">확인</button>
+									</div>
+								</fieldset>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+			<button type="button" class="btn btn-pop-close" onclick="self.close();"><span class="hide">팝업 닫기</span></button>
+		</div>
+	</div>
 @endsection
 
 @section('addScript')
-    <script>
-        const form = '#regFrm';
-        const dataUrl = '{{ route('fee.data') }}';
+	<script>
+		const form = '#regFrm';
+		const dataUrl = '{{ route('fee.data') }}';
+		const presetMethod = '{{ $payMethod }}';
 
+		const paymentMethod = () => {
+			if (presetMethod != '') {
+				return presetMethod;
+			}
+			return $('input[name="payment_method"]:checked').val() || '';
+		};
 
-        $(document).on('click',"input[name='payment_method']", function(){
-            if ( $(this).val() == 'B' ){
-                $(".bank_div").show();
-            }else{
-                $(".bank_div").hide();
-            }
-        });
+		$(document).on('change', 'input[name="payment_method"]', function () {
+			$('.bank-field').toggle($(this).val() == 'B');
+		});
 
-        $(form).on('submit', function(e) {
-            if ($("input[name='payment_method']:checked").length < 1) {
-                alert('결제방법을 선택해주세요.');
-                $("input[name='payment_method']").focus();
-                return false;
-            }
+		$(form).on('submit', function () {
+			const method = paymentMethod();
+			if (method == '') {
+				alert('결제방법을 선택해주세요.');
+				$('input[name="payment_method"]').first().focus();
+				return false;
+			}
+			if (method == 'B') {
+				if (isEmpty($('#depositor').val())) {
+					alert('입금자명을 입력해주세요.');
+					$('#depositor').focus();
+					return false;
+				}
+				if (isEmpty($('#deposit_date').val())) {
+					alert('입금예정일을 입력해주세요.');
+					$('#deposit_date').focus();
+					return false;
+				}
+			} else {
+				$('#depositor').val('');
+				$('#deposit_date').val('');
+			}
 
-            if ($("input[name='payment_method']:checked").val() == 'B') {
-
-                if ($("#depositor").val().length < 1) {
-                    alert('입금자명을 입력해주세요.');
-                    $("#depositor").focus();
-                    return false;
-                }
-                if ($("#deposit_date").val().length < 1) {
-                    alert('입금예정일을 입력해주세요.');
-                    $("#deposit_date").focus();
-                    return false;
-                }
-            }
-
-            boardSubmit(); // 이 함수에서 ajax로 처리하거나, 그냥 form 전송이면 생략
-            // e.preventDefault(); // boardSubmit()에서 ajax 처리라면 여기서도 preventDefault 필요
-        });
-
-        const boardSubmit = () => {
-            const _price = $("input[name='tot_price']").val();
-            if(_price == 0) {
-                $("#payment_method").val('F');
-            }
-
-            // 'payment_method'가 'B'가 아니라면, 은행 관련 정보 비우기
-            if ($("input[name='payment_method']:checked").val() !== 'B') {
-                $("#depositor").val('');
-                $("#deposit_date").val('');
-            }
-
-            let ajaxData = newFormData(form);
-
-            callMultiAjax(dataUrl, ajaxData);
-        }
-
-    </script>
-
+			callMultiAjax(dataUrl, newFormData(form));
+			return false;
+		});
+	</script>
 @endsection

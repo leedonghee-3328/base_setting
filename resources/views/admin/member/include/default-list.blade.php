@@ -59,7 +59,7 @@
                 <td>
                     <select class="form-item select-confirm">
                         @foreach($userConfig['confirm'] as $key => $val)
-                            <option value="{{ $key }}" {{ ($row->confirm ?? '') == $key ? 'selected' : '' }}>{{ $val }}</option>
+                            <option value="{{ $key }}" {{ ($row->confirm_yn ?? '') == $key ? 'selected' : '' }}>{{ $val }}</option>
                         @endforeach
                     </select>
                 </td>
@@ -77,15 +77,15 @@
                 </td>
                 <td>
                     <a href="{{ route('member.upsert', ['sid' => $row->sid]) }}" class="btn-admin call-popup" data-name="member-upsert" data-width="950" data-height="900" style="color: #5a5ad7;">
-                        {{ $row->id }}
+                        {{ $row->uid }}
                     </a>
                 </td>
 
 
                 <td>{{ $row->email ?? '' }}</td>
                 <td>{{ $row->license_number ?? '' }}</td>
-                <td>{{ !empty($row->company_kr) ? $row->company_kr : ($row->company_en ?? '') }}</td>
-                <td>{{ $row->companyTel ?? '' }}</td>
+                <td>{{ $row->company_name ?? '' }}</td>
+                <td>{{ $row->company_tel ?? '' }}</td>
                 <td>{{ $row->phone ?? '' }}</td>
 
                 <td>

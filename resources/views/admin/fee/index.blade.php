@@ -280,9 +280,9 @@
                         <td>{{ number_format($row->price ?? 0) ?? 0 }}</td>
                         <td>{{ $row->user->name_kr ?? '' }}</td>
 
-                        <td>{{ $row->user->id ?? '' }}</td>
+                        <td>{{ $row->user->uid ?? '' }}</td>
                         <td>{{ $row->user->license_number ?? '' }}</td>
-                        <td>{{ $row->user->company_kr ?? '' }}</td>
+                        <td>{{ $row->user->company_name ?? '' }}</td>
                         <td>
                             <select class="form-item payment-method">
                                 @foreach($feeConfig['payment_method'] as $key => $val)

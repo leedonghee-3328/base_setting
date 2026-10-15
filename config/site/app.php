@@ -43,13 +43,10 @@ return [
     ],
 
     'info' => [
-        'address' => env('APP_ADDR', ''),
-        'email' => env('APP_EMAIL', ''),
-        'tel' => env('APP_TEL', ''),
-        'fax' => env('APP_FAX', ''),
-        'ceo' => env('APP_CEO', ''),
-        'business_number' => env('APP_BUSINESS_NUMBER', ''),
-        'copyright' => env('APP_COPYRIGHT', ''),
-        'bank_account' => env('APP_BANK_ACCOUNT', ''),
+        'address' => env('APP_ADDR', '서울특별시 동작구 보라매로5길 20 1동 2층 이비인후과'),
+        'email' => env('APP_EMAIL', 'kaudio2009@naver.com'),
+        'tel' => env('APP_TEL', '02-3784-8551'),
+        'fax' => env('APP_FAX', '0505-115-8551'),
+        'bank_account' => env('APP_BANK_ACCOUNT', 'KEB하나 253-890029-75004 (대한청각학회)'),
     ],
 ];

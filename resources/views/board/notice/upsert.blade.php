@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/notice/assets/css/board.css') }}">
+	<link rel="stylesheet" href="{{ asset('assets/css/board_notice.css') }}">
     <link type="text/css" rel="stylesheet" href="{{ asset('plugins/plupload/2.3.6/jquery.plupload.queue/css/jquery.plupload.queue.css') }}" />
 @endsection
 
@@ -11,7 +11,7 @@
     <article class="sub-contents">
         <div class="sub-conbox inner-layer">
             <!-- s:board -->
-            <div id="board" class="board-wrap">
+			<div id="board" class="board-wrap board-notice-type1">
                 <div class="board-write">
                     <div class="write-form-wrap">
                         <form id="board-frm" onsubmit="return false;" data-sid="{{ $board->sid ?? 0 }}" data-case="board-{{ empty($board->sid) ? 'create' : 'update' }}">
@@ -397,8 +397,8 @@
                                 </ul>
 
                                 <div class="btn-wrap text-center">
-                                    <a href="{{ route('board', ['code' => $code]) }}" class="btn btn-board btn-cancel">취소</a>
                                     <button type="submit" class="btn btn-board btn-modify">{{ !empty($board->sid) ? '수정' : '등록' }}</button>
+                                    <a href="{{ route('board', ['code' => $code]) }}" class="btn btn-board btn-cancel">취소</a>
                                     <a href="{{ route('board', ['code' => $code]) }}" class="btn btn-board btn-list full-right">목록</a>
                                 </div>
 

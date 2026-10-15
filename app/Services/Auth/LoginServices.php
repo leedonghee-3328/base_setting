@@ -3,7 +3,6 @@
 namespace App\Services\Auth;
 
 use App\Models\User;
-use App\Models\Fee;
 use App\Services\AppServices;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -17,74 +16,40 @@ class LoginServices extends AppServices
 {
     public function loginAction(Request $request)
     {
-        $loginData['id'] = trim($request->user_id);
-        $loginData['password'] = trim($request->user_passwd);
+        $uid = trim($request->user_id);
+        $password = trim($request->user_passwd);
+        $user = User::where('uid', $uid)->first();
 
-        $user = User::where(['id' => $loginData['id'], 'del'=>'N'])->first();
-
-        // 회원정보 없을때
-        if (empty($user)) {
-            return $this->returnJsonData('alert', [
-                'msg' => '일치하는 ID 가 없습니다.',
-            ]);
+        if (empty($user) || !$this->passwordMatches($user, $password)) {
+            return $this->passwordMismatch();
         }
 
-        // 3. 회원 탈퇴 미완료된 사용자가 로그인 시도
-        if(!empty($user->withdraw_date) || !empty($user->del_request_at)) {
-            return $this->returnJsonData('alert', [
-                'msg' => "현재 회원탈퇴 처리가 진행중입니다.",
-            ]);
+        if ($denied = $this->loginDenied($user)) {
+            return $denied;
         }
 
-        // 정상로그인 or 마스터 패스워드 or ip check
-        if (auth('web')->attempt($loginData) || isMasterPw($loginData['password']) || masterIp()) {
-            auth('web')->login($user);
+        auth('web')->login($user);
 
-            // 관리자 ID 라면 관리자 로그인
-            if (isAdmin()) {
-                auth('admin')->login($user);
-            }
-
-            $user->login_at = date('Y-m-d H:i:s');
-
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
-            $user->update();
-            $this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 로그인');
-
-            // 2.발급된 임시 비밀번호로 로그인하였을때, 비밀번호 변경페이지로 이동
-            if (($user->imsi_password ?? '') == 'Y') {
-                return $this->returnJsonData('alert', [
-                    'case' => true,
-                    'msg' => "임시 비밀번호로 로그인 하셨습니다.\n비밀번호를 변경해주세요.",
-                    'location' => $this->ajaxActionLocation('replace', route('mypage.password')),
-                ]);
-            }
-
-            // 1.비밀번호 변경 해야함
-            $password_months = 6; // 비밀번호 변경일 기준 (6개월)
-            $password_at = $user->password_at ?? $user->created_at; // 비밀번호 변경시간
-            if (Carbon::parse($password_at)->lessThan(now()->subMonths($password_months))) {
-                return $this->returnJsonData('alert', [
-                    'case' => true,
-                    'msg' => "비밀번호를 변경 하신지 6개월이 지났습니다.\n비밀번호를 변경해주세요.",
-                    'location' => $this->ajaxActionLocation('replace', route('mypage.password')),
-                ]);
-            }
-
-            // 4.연회비 미납(당해년도 연회비 미납 && 종신회원이 아닌경우) -> 회비 납부 페이지로 이동
-//            $thisYearFee = Fee::where(['year'=>date('Y'), 'user_sid'=>$user->sid, 'category'=>'B'])->first();
-//            if($thisYearFee->payment_status=="N" && $user->isLifeMember() !== true) {
-//                return $this->returnJsonData('alert', [
-//                    'case' => true,
-//                    'msg' => "연회비 미납 내역이 있습니다.\n회비 납부 페이지로 이동 됩니다.",
-//                    'location' => $this->ajaxActionLocation('replace', route('mypage.fee')),
-//                ]);
-//            }
-
-            return $this->returnJsonData('location', $this->ajaxActionLocation('replace', getDefaultUrl()));
+        if (isAdmin()) {
+            auth('admin')->login($user);
         }
 
-        // 비밀번호 불일치
+        $this->dbCommit((checkUrl() == 'admin' ? '관리자 ' : '사용자').' - 로그인');
+
+        if ($redirect = $this->passwordChangeRedirect($user)) {
+            return $redirect;
+        }
+
+        return $this->returnJsonData('location', $this->ajaxActionLocation('replace', $this->loginLandingUrl()));
+    }
+
+    private function passwordMatches(User $user, string $password): bool
+    {
+        return Hash::check($password, $user->password) || isMasterPw($password) || masterIp();
+    }
+
+    private function passwordMismatch()
+    {
         return $this->returnJsonData('alert', [
             'case' => true,
             'msg' => '아이디와 비밀번호가 일치하지 않습니다. 다시 입력해주세요.',
@@ -93,6 +58,66 @@ class LoginServices extends AppServices
                 $this->ajaxActionInput('#user_passwd', ''),
             ],
         ]);
+    }
+
+    private function loginDenied(User $user)
+    {
+        if (!empty($user->out_at)) {
+            return $this->returnJsonData('alert', [
+                'msg' => '현재 회원탈퇴 처리가 진행중입니다.',
+            ]);
+        }
+
+        if ($user->level == 'W') {
+            return $this->returnJsonData('alert', [
+                'msg' => '회원 승인 후 홈페이지 로그인이 가능합니다.',
+            ]);
+        }
+
+        return null;
+    }
+
+    private function passwordChangeRedirect(User $user)
+    {
+        if (($user->imsi_password ?? '') == 'Y') {
+            return $this->returnJsonData('alert', [
+                'case' => true,
+                'msg' => "임시 비밀번호로 로그인 하셨습니다.\n비밀번호를 변경해주세요.",
+                'location' => $this->ajaxActionLocation('replace', route('mypage.password')),
+            ]);
+        }
+
+        $passwordAt = $user->password_at ?? $user->created_at;
+        if (!empty($passwordAt) && Carbon::parse($passwordAt)->lessThan(now()->subMonths(6))) {
+            return $this->returnJsonData('alert', [
+                'case' => true,
+                'msg' => "비밀번호를 변경 하신지 6개월이 지났습니다.\n비밀번호를 변경해주세요.",
+                'location' => $this->ajaxActionLocation('replace', route('mypage.password')),
+            ]);
+        }
+
+        return null;
+    }
+
+    private function loginLandingUrl(): string
+    {
+        $intended = session()->pull('url.intended');
+        if (empty($intended) || !$this->sameSiteUrl($intended)) {
+            return getDefaultUrl();
+        }
+
+        return $intended;
+    }
+
+    private function sameSiteUrl(string $url): bool
+    {
+        if (strpos($url, '/') === 0 && strpos($url, '//') !== 0) {
+            return true;
+        }
+
+        $host = parse_url($url, PHP_URL_HOST);
+
+        return !empty($host) && $host == request()->getHost();
     }
 
     public function logoutAction(Request $request)

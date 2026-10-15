@@ -16,7 +16,7 @@ class LoginController extends Controller
 
         view()->share([
             'main_menu' => 'M8',
-            'sub_menu' => 'S1',
+            'sub_menu' => 'S2',
             'userConfig' => getConfig('user'),
         ]);
     }
@@ -25,7 +25,8 @@ class LoginController extends Controller
     {
         if ( thisPK() ) {
             view()->share([
-                'sub_menu' => 'S9',
+                'main_menu' => 'M7',
+                'sub_menu' => 'S7',
             ]);
             return view("mypage.intro");
         }

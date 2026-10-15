@@ -69,7 +69,11 @@ class MailRealSendServices extends AppServices
                 break;
 
             case 'forget-password':
-                $subject = '['.config('app.name').'] 임시 비밀번호 안내 드립니다.';
+                $subject = '['.$this->mailConfig['password_sender_name'].'] 임시 비밀번호 안내 드립니다.';
+                $sender = [
+                    'sender_name' => $this->mailConfig['password_sender_name'],
+                    'sender_email' => $this->mailConfig['password_sender_email'],
+                ];
 
                 $data[] = $mailData;
 //                $data = array_merge($data, $this->mailSendTartgetAppend($mailData));
@@ -131,7 +135,7 @@ class MailRealSendServices extends AppServices
     {
         $this->sender_name = $this->mailConfig['sender_name'];
         $this->sender_email = $this->mailConfig['sender_email'];
-        $this->ecare_no = $this->mailConfig['eCareNumber'];
+        $this->ecare_no = $this->mailConfig['eCareNo'];
 
         $this->transaction();
 

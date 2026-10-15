@@ -62,9 +62,9 @@ class FeeExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithEven
 
         return [
             $this->total - ($this->row++),
-            $userConfig['level'][$data->user->level ?? ''] ?? '',
+            $userConfig['level'][$data->level ?? ($user->level ?? '')] ?? '',
             $user->name_kr ?? '',
-            $user->id ?? '',
+            $user->uid ?? '',
             $user->company ?? '',
 
             $data->year,

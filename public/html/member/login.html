@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes,viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="format-detection" content="telephone=no, address=no, email=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>대한청각학회</title>
+<meta name="Author" content="The Korean Audiological Society">
+<meta name="Keywords" content="대한청각학회">
+<meta name="description" content="대한청각학회">  
+<link rel="icon" href="/assets/image/favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="/assets/css/slick.css">
+<link rel="stylesheet" href="/assets/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/assets/css/common.css">
+<script src="/assets/js/jquery-3.7.1.min.js"></script>
+<script src="/assets/js/jquery-ui.min.js"></script>
+<script src="/assets/js/slick.min.js"></script>
+<script src="/assets/js/jquery.rwdImageMaps.js"></script>
+<script src="/assets/js/common.js"></script>
+</head>
+
+<body>
+<!-- 
+main일 때 calss="main"
+sub일 때 class="sub"
+-->
+<div class="wrap sub">
+<header id="header" class="js-header"><!-- {load: include-header } --></header>
+
+<section id="container" class="sub">
+    
+    <article class="sub-visual">
+        <div class="sub-visual-con inner-layer">
+            <div class="sub-visual-text">
+                <p class="desc ani1-01">회원가입</p>
+                <h3 class="page-tit ani1-02">로그인</h3>
+            </div>
+        </div>
+    </article>
+
+    <article class="sub-menu-wrap">
+        <div class="sub-menu inner-layer cf">
+            <a href="/" class="btn btn-home" title="Go to main"><span class="hide">HOME</span></a>
+            <ul class="sub-menu-list js-sub-menu-list cf">
+                <li class="sub-menu-depth01">
+                    <a href="#n" class="btn-sub-menu js-btn-sub-menu">회원가입</a>
+                    <ul>
+                        <li><a href="#n">학회소개</a></li>
+                        <li><a href="#n">학술행사</a></li>
+                        <li><a href="#n">간행/학회지</a></li>
+                        <li><a href="#n">청각기관</a></li>
+                        <li><a href="#n">자료실</a></li>
+                        <li><a href="#n">구인구직</a></li>
+                        <li><a href="#n">회원공간</a></li>
+                    </ul>
+                </li>
+                <li class="sub-menu-depth02">
+                    <a href="#n" class="btn-sub-menu js-btn-sub-menu">회원가입</a>
+                    <ul>
+                        <li><a href="#n">회원가입</a></li>
+                        <li class="on"><a href="#n">로그인</a></li>
+                        <li><a href="#n">개인정보취급방침</a></li>
+                        <li><a href="#n">아이디/비밀번호찾기</a></li>
+                        <li><a href="#n">이메일 무단 수집 거부</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </article>
+
+    <article class="sub-contents">
+        <div class="sub-conbox inner-layer">
+
+            <!-- s:login -->
+            <div class="login-wrap">
+                <div class="login-form">
+                    <form action="" method="">
+                        <fieldset>
+                            <legend class="hide">로그인</legend>
+                            <div class="login-tit-wrap">
+                                <span class="icon"><img src="/assets/image/sub/ic_login.png" alt=""></span>
+                                <h3 class="login-tit">LOGIN</h3>
+                            </div>
+                            <div class="input-box">
+                                <input type="text" name="" id="" class="form-item" placeholder="아이디를 입력하세요.">
+                                <input type="password" name="" id="" class="form-item" placeholder="비밀번호를 입력하세요.">
+                            </div>
+                            <div class="btn-wrap">
+                                <p class="text-right">
+                                    <a href="#n">아이디 <span class="text-gray">/</span> 비밀번호 찾기</a>
+                                </p>
+                                <button type="submit" class="btn btn-login">로그인</button>   
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+                <div class="login-info">
+                    <img src="/assets/image/sub/login_logo.png" alt="">
+                    <p>
+                        <strong>Welcome to KAS</strong> 
+                        대한청각학회 홈페이지에 처음 방문하신 분들은 <br>
+                        회원가입 후 이용 부탁드립니다.
+                    </p>
+                    <div class="btn-wrap text-center">
+                        <a href="#n" class="btn btn-signup">회원가입 바로가기 <span class="icon"><i class="fa-solid fa-chevron-right"></i></span></a>
+                    </div>
+                </div>
+            </div>
+            <!-- //e:login-->
+            
+        </div>
+    </article>
+</section> 
+
+<footer id="footer"><!-- { load: include-footer.html } --></footer>
+
+</div><!--// wrap -->
+
+<!--// 퍼블 확인용 -->
+<script>
+    $(document).ready(function(){
+        $('header').load('/html/inc/include-header.html');
+        $('footer').load('/html/inc/include-footer.html');
+    });
+</script>
+
+</body>
+</html>

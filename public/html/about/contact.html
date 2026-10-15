@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes,viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="format-detection" content="telephone=no, address=no, email=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>대한청각학회</title>
+<meta name="Author" content="The Korean Audiological Society">
+<meta name="Keywords" content="대한청각학회">
+<meta name="description" content="대한청각학회">  
+<link rel="icon" href="/assets/image/favicon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css" integrity="sha512-10/jx2EXwxxWqCLX/hHth/vu2KY3jCF70dCQB8TSgNjbCVAC/8vai53GfMDrO2Emgwccf2pJqxct9ehpzG+MTw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="/assets/css/slick.css">
+<link rel="stylesheet" href="/assets/css/jquery-ui.min.css">
+<link rel="stylesheet" href="/assets/css/common.css">
+<script src="/assets/js/jquery-3.7.1.min.js"></script>
+<script src="/assets/js/jquery-ui.min.js"></script>
+<script src="/assets/js/slick.min.js"></script>
+<script src="/assets/js/jquery.rwdImageMaps.js"></script>
+<script src="/assets/js/common.js"></script>
+</head>
+
+<body>
+<!-- 
+main일 때 calss="main"
+sub일 때 class="sub"
+-->
+<div class="wrap sub">
+<header id="header" class="js-header"><!-- {load: include-header } --></header>
+
+<section id="container" class="sub">
+    
+    <article class="sub-visual">
+        <div class="sub-visual-con inner-layer">
+            <div class="sub-visual-text">
+                <p class="desc ani1-01">학회소개</p>
+                <h3 class="page-tit ani1-02">사무국 안내</h3>
+            </div>
+        </div>
+    </article>
+
+    <article class="sub-menu-wrap">
+        <div class="sub-menu inner-layer cf">
+            <a href="/" class="btn btn-home" title="Go to main"><span class="hide">HOME</span></a>
+            <ul class="sub-menu-list js-sub-menu-list cf">
+                <li class="sub-menu-depth01">
+                    <a href="#n" class="btn-sub-menu js-btn-sub-menu">학회소개</a>
+                    <ul>
+                        <li class="on"><a href="#n">학회소개</a></li>
+                        <li><a href="#n">학술행사</a></li>
+                        <li><a href="#n">간행/학회지</a></li>
+                        <li><a href="#n">청각기관</a></li>
+                        <li><a href="#n">자료실</a></li>
+                        <li><a href="#n">구인구직</a></li>
+                        <li><a href="#n">회원공간</a></li>
+                    </ul>
+                </li>
+                <li class="sub-menu-depth02">
+                    <a href="#n" class="btn-sub-menu js-btn-sub-menu">사무국 안내</a>
+                    <ul>
+                        <li><a href="#n">인사말</a></li>
+                        <li><a href="#n">조직/임원</a></li>
+                        <li><a href="#n">연혁</a></li>
+                        <li><a href="#n">미션과 비전</a></li>
+                        <li><a href="#n">회칙</a></li>
+                        <li class="on"><a href="#n">사무국 안내</a></li>
+                        <li><a href="#n">학회 공지/소식</a></li>
+                        <li><a href="#n">관련사이트</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </article>
+
+    <article class="sub-contents">
+        <div class="sub-conbox inner-layer">
+    
+            <div class="contact-wrap">
+                <div class="map-conbox">
+                    <!-- * 카카오맵 - 지도퍼가기 -->
+                    <!-- 1. 지도 노드 -->
+                    <div id="daumRoughmapContainer1788315258170" class="root_daum_roughmap root_daum_roughmap_landing" style="width: 100%;"></div>
+                    <!--
+                        2. 설치 스크립트
+                        * 지도 퍼가기 서비스를 2개 이상 넣을 경우, 설치 스크립트는 하나만 삽입합니다.
+                    -->
+                    <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://ssl.daumcdn.net/dmaps/map_js_init/roughmapLoader.js"></script>
+                    <!-- 3. 실행 스크립트 -->
+                    <script charset="UTF-8">
+                        new daum.roughmap.Lander({
+                            "timestamp" : "1788315258170",
+                            "key" : "uzgj28r5pmn",
+                            // "mapWidth" : "640",
+                            // "mapHeight" : "350"
+                        }).render();
+                    </script>
+                </div>
+                <div class="bg-box type-contact">
+                    <span class="tit">사무국 주소</span> <span>서울특별시 동작구 보라매로5길 20 1동 2층 이비인후과</span>
+                </div>
+                <ul class="office-contact-list">
+                    <li class="tel">
+                        <strong>TEL</strong><br>
+                        02-3784-8551
+                    </li>
+                    <li class="fax">
+                        <strong>FAX</strong><br>
+                        0505-115-8551
+                    </li>
+                    <li class="email">
+                        <strong>E-mail</strong><br>
+                        <a href="mailto:kaudio2009@naver.com">kaudio2009@naver.com</a>
+                    </li>
+                </ul>
+            </div><!--// contact-wrap -->
+
+        </div>
+    </article>
+</section> 
+
+<footer id="footer"><!-- { load: include-footer.html } --></footer>
+</div><!--// wrap -->
+<!--// 퍼블 확인용 -->
+<script>
+    $(document).ready(function(){
+        $('header').load('/html/inc/include-header.html');
+        $('footer').load('/html/inc/include-footer.html');
+    });
+</script>
+</body>
+</html>

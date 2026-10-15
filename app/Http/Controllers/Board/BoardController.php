@@ -31,9 +31,19 @@ class BoardController extends Controller
         return view("board.{$this->boardConfig['skin']}.index", $this->boardServices->listService($request));
     }
 
+    public function link(Request $request)
+    {
+        return $this->boardServices->linkService($request);
+    }
+
     public function view(Request $request)
     {
-        return view("board.{$this->boardConfig['skin']}.view", $this->boardServices->viewService($request));
+        $view = "board.{$this->boardConfig['skin']}.view";
+        if (!view()->exists($view)) {
+            return redirect()->route('board', ['code' => $request->code]);
+        }
+
+        return view($view, $this->boardServices->viewService($request));
     }
 
     public function upsert(Request $request)

@@ -16,9 +16,19 @@ class AuthCheck
      */
     public function handle(Request $request, Closure $next)
     {
-        // 로그인 체크
-        return thisAuth()->check()
-            ? $next($request)
-            : authRedirect();
+        if (thisAuth()->check()) {
+            return $next($request);
+        }
+
+        if (checkUrl() != 'admin' && request()->isMethod('GET') && !request()->ajax()) {
+            session()->put('url.intended', request()->fullUrl());
+
+            return response()->view('page.login-guide', [
+                'main_menu' => 'M7',
+                'sub_menu' => 'S7',
+            ]);
+        }
+
+        return authRedirect();
     }
 }

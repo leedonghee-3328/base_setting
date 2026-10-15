@@ -26,7 +26,7 @@ class CreateBoardsTable extends Migration
             $table->string('notice_sDate')->nullable()->comment('공지 시작일');
             $table->string('notice_eDate')->nullable()->comment('공지 종료일');
             $table->enum('date_type', ['D', 'L'])->default('D')->comment('기간 타입 D: 하루, L: 기간');
-            $table->string('event_sDate')->nullable()->comment('행사 시작일');
+            $table->string('event_sDate')->nullable()->comment('행사 시작일. 웹진은 선택 년도를 YYYY-01-01로 저장');
             $table->string('event_eDate')->nullable()->comment('행사 종료일');
             $table->string('place')->nullable()->comment('장소');
             $table->string('realfile1')->nullable()->comment('단일 파일1 파일경로');

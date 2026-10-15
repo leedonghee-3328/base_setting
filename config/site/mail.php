@@ -1,10 +1,8 @@
 <?php
 
 return [
-    'eCareNo' => env('ECARE_NO'),
-
     // WiseU 실시간 발송 ECARE 번호
-    'eCareNumber' => env('ECARE_NUMBER'),
+    'eCareNo' => env('ECARE_NO'),
 
     // 파일 업로드 경로
     'directory' => 'mail',
@@ -14,6 +12,10 @@ return [
 
     // 기본 발송자 이메일
     'sender_email' => env('APP_EMAIL', ''),
+
+    // 임시 비밀번호 안내 메일 발신자
+    'password_sender_name' => '대한청각학회',
+    'password_sender_email' => 'kaudio2009@gmail.com',
 
     // 사무국 참조 수신 메일
     'secretariat_email' => env('MAIL_SECRETARIAT_ADDRESS', ''),

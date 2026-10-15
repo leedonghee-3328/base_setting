@@ -49,19 +49,19 @@
             <tr data-sid="{{ $row->sid }}">
                 <td>{{ $row->seq }}</td>
                 <td>
-                    {{ $userConfig['confirm'][$row->confirm ?? ''] ?? '' }}
+                    {{ $userConfig['confirm'][$row->confirm_yn ?? ''] ?? '' }}
                 </td>
                 <td>
                     {{ $userConfig['level'][$row->level ?? ''] ?? '' }}
                 </td>
                 <td>{{ $row->name_kr ?? '' }}</td>
-                <td>{{ $row->id ?? '' }}</td>
+                <td>{{ $row->uid ?? '' }}</td>
 
 
                 <td>{{ $row->email ?? '' }}</td>
                 <td>{{ $row->license_number ?? '' }}</td>
-                <td>{{ !empty($row->company_kr) ? $row->company_kr : ($row->company_en ?? '') }}</td>
-                <td>{{ $row->companyTel ?? '' }}</td>
+                <td>{{ $row->company_name ?? '' }}</td>
+                <td>{{ $row->company_tel ?? '' }}</td>
                 <td>{{ $row->phone ?? '' }}</td>
 
                 <td>

@@ -1,0 +1,491 @@
+/* =====================================
+
+	* 회원 검색 
+	
+====================================== */
+/* search */
+.sch-mem-wrap{
+    letter-spacing: -0.045em;
+}
+.sch-mem-wrap .sch-wrap{
+    padding: 40px;
+    margin-bottom: 30px;
+    background-color: #eff5ff;
+    text-align: center;
+    border-radius: 5px;
+}
+.sch-mem-wrap .sch-wrap .form-item{
+    height: 45px;
+    border-color: #dcdcdc;
+    background-color: #fff;
+    border-radius: 0;
+}
+.sch-mem-wrap .sch-wrap .sch-cate{
+    width: 200px;
+}
+.sch-mem-wrap .sch-wrap .sch-key{
+    width: 54%;
+    max-width: 700px;
+    margin-left: 5px;
+}
+.sch-mem-wrap .sch-wrap .btn-sch{
+    width: 90px;
+    height: 45px;
+    margin-left: -4px;
+    background-color: #0096E0;
+    color: #fff;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+.sch-mem-wrap .sch-info{
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+.sch-wrap .sch-info .icon{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 136px;
+    height: 136px;
+    background-color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 7px rgba(188,183,169,0.4)
+}
+.sch-wrap .sch-info .text-wrap{
+    text-align: left;
+}
+.sch-wrap .sch-info .tit{
+    font-size: 3rem;
+    font-weight: 700;
+    color: #144393;
+}
+.sch-wrap .sch-info ul{
+    margin-top: 10px;
+}
+.sch-wrap .sch-info .list-type > li{
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #545961;
+}
+.sch-wrap .sch-info .list-type > li:before{
+    top: 10px;
+    background-color: #545961;
+}
+
+/* list */
+.board-list{
+    width: 100%;
+    border-top: 2px solid #124F90;
+}
+.board-list > li{
+    display: table;
+    width: 100%;
+    border-bottom: 1px solid #BED3DF;
+    color: #333;
+    table-layout: fixed;
+}
+.board-list > li.active{
+    background-color: #fff9ef;
+}
+.board-list > li > div{
+    display: table-cell;
+    padding: 10px;
+    font-size: 1.7rem;
+    text-align: center;
+    vertical-align: middle;
+}
+.board-list .list-head{
+    border-color: #BED3DF;
+}
+.board-list .list-head > div{
+    position: relative;
+    padding: 13px 0;
+    background-color: #eff5ff;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #000;
+    text-align: center;
+}
+/* .board-list .list-head > div:not(:first-child):before{
+    display: block;
+    content: '';
+    clear: both;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 18px;
+    background-color: #BED3DF;
+} */
+.ic-notice:not(img){
+    display: inline-block;
+    padding: 3px 5px;
+    min-width: 36px;
+    border: 1px solid #367ded;
+    border-radius: 50px;
+    background-color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: #367ded;
+    line-height: 1;
+}
+.ic-reply{
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #e74c00;
+    letter-spacing: -0.05em;
+}
+.board-list .bbs-tit{
+    position: relative;
+    text-align: left;
+}
+.bbs-tit > a{
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: middle;
+}
+.board-list > li:not(.list-head) .bbs-tit{
+    text-align: left;
+}
+.board-list > li:not(.list-head) > div{
+    /* border-left: 1px solid #BED3DF; */
+}
+.board-list > li:not(.list-head) > div:first-child{
+    border-left: 0;
+}
+.ic-new{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #f35b33;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    vertical-align: middle;
+}
+.bbs-tit:has(.ic-new) > a{
+    max-width: calc(100% - 30px);
+}
+.ic-cnt{
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 20px;
+    min-width: 30px;
+    padding: 3px 5px;
+    border: 1px solid #bbbbbb;
+    background-color: #fff;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #7b7b7b;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    text-align: center;
+    vertical-align: middle;
+}
+.bbs-tit:has(.ic-cnt) > a{
+    width: calc(100% - 35px);
+}
+.bbs-tit:has(.ic-new):has(.ic-cnt) > a{
+    width: calc(100% - 65px);
+}
+.bbs-show .form-item{
+    width: 65px;
+    height: 27px;
+    padding: 0 5px;
+    font-size: 1.4rem;
+}
+.board-list .no-data{
+    padding: 30px;
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: #333333;
+    letter-spacing: -0.05em;
+}
+.board-list a{
+    word-break: break-all;
+}
+
+/* list::column width */
+.bbs-col-xs{
+    width: 6%;
+}
+.bbs-col-s{
+    width: 8%;
+}
+.bbs-col-m{
+    width: 10%;
+}
+.bbs-col-l{    
+    width: 15%;
+}
+.bbs-col-xl{
+    width: 20%;
+}
+
+/* list::paging */
+.type2.paging-wrap{
+    margin-top: 40px;
+    text-align: center;
+}
+.type2 .paging{
+    display: inline-block;
+    vertical-align: top;
+    text-align: center;
+}
+.type2 .paging > li{
+    overflow: hidden;
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin: 1px;
+    vertical-align: top;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+.type2 .paging > .num:hover,
+.type2 .paging > .num.on,
+.type2 .paging > .num:hover > a,
+.type2 .paging > .num.on > a{
+    background-color: #f3f3f3;
+    color: #000;
+    font-weight: 600;
+}
+.type2 .paging > li > a{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 3px 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #b3b3b3;
+    transition: 0.3s ease;
+}
+.type2 .paging > li:not(.num){
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: 0.3s ease;
+}
+.type2 .paging .first{
+    background-image: url('../image/board/notice/ic_first.png');
+}
+.type2 .paging .prev{
+    margin-right: 15px;
+    background-image: url('../image/board/notice/ic_prev.png');
+}
+.type2 .paging .next{
+    margin-left: 15px;
+    background-image: url('../image/board/notice/ic_next.png');
+}
+.type2 .paging .last{    
+    background-image: url('../image/board/notice/ic_last.png');
+}
+.type2 .paging .first:hover{    
+    background-image: url('/assets/image/board/notice/ic_first_on.png');
+}
+.type2 .paging .prev:hover{
+    background-image: url('/assets/image/board/notice/ic_prev_on.png');
+}
+.type2 .paging .next:hover{    
+    background-image: url('/assets/image/board/notice/ic_next_on.png');
+}
+.type2 .paging .last:hover{
+    background-image: url('/assets/image/board/notice/ic_last_on.png');
+}
+
+.sch-mem-wrap .board-list .no-data{
+    font-size: 1.7rem;
+    color: #444E5D;
+}
+.sch-mem-wrap .board-list .no-data > img {
+    display: block;
+    margin: 0 auto 10px;
+}
+
+
+
+/* =====================================
+
+	* responsive 
+	
+====================================== */
+@media screen and (max-width: 768px){
+    /* search */
+    .sch-mem-wrap .sch-wrap{
+        margin-bottom: 20px;
+        padding: 20px;
+    }
+    .sch-mem-wrap .sch-wrap .form-item{
+        height: 36px;
+    }
+    .sch-mem-wrap .sch-wrap .sch-cate{
+        width: 80px;
+    }
+    .sch-mem-wrap .sch-wrap .sch-key{
+        width: calc(100% - 160px);
+        max-width: none;
+    }
+    .sch-mem-wrap .sch-wrap .btn-sch{
+        width: 70px;
+        height: 36px;
+        font-size: 14px;
+    }
+    .sch-mem-wrap .sch-info{
+        justify-content: start;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .sch-wrap .sch-info .icon{
+        flex: 0 0 auto;
+        width: 60px;
+        height: 60px;
+    }
+    .sch-wrap .sch-info .icon img{
+        width: 30px;
+    }
+    .sch-wrap .sch-info .tit{
+        font-size: 16px;
+    }
+    .sch-wrap .sch-info ul{
+        margin-top: 5px;
+    }
+    .sch-wrap .sch-info .list-type > li{
+        font-size: 14px;
+    }
+    .sch-wrap .sch-info .list-type > li:before{
+        top: 9px;
+    }
+
+    /* list */
+    .board-list .list-head{
+        display: none;
+    }
+    .board-list > li:not(.list-head) > div{
+        border-left: 0;
+        text-align: left;
+    }
+    .board-list > li{
+        position: relative;
+        padding: 10px 0;
+    }
+    .board-list > li > div{
+        display: inline-block;
+        position: relative;
+        width: auto;
+        padding: 0 10px;
+        font-size: 14px;
+        vertical-align: middle;
+    }    
+    .board-list > li > div:before{
+        display: block;
+        content: '';
+        clear: both;
+        position: absolute;
+        top: 7px;
+        left: 0;
+        width: 1px;
+        height: 9px;
+        background-color: #bfbfbf;
+    }
+    .board-list > li .n-bar{
+        margin: 0;
+    }
+    .board-list > li .n-bar:before{
+        display: none;
+    }
+    .board-list > li .bbs-no,
+    .board-list > li .bbs-file,
+    .board-list > li .bbs-show,
+    .board-list > li .bbs-admin{
+        display: none;
+    }
+    .board-list > li .bbs-no:has(.ic-notice){
+        display: inline-block;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 10px;
+    }
+    .board-list > li:has(.ic-notice){
+        padding-left: 55px;
+    }
+    .ic-notice{
+        width: 20px;
+        margin: 0 5px;
+    }
+    .ic-notice:not(img){
+        padding: 3px 0;
+        margin: 0;
+        min-width: 31px;
+        font-size: 12px;
+    }
+    .board-list > li .bbs-name{
+        display: block;
+        width: 100%;
+        font-weight: 600;
+    }
+    .ic-reply{
+        padding-left: 20px;
+        background-repeat: no-repeat;
+        background-position: 0 center;
+        background-image: url('../image/board/ic_reply.png');
+        background-size: 13px;
+    }
+    .ic-new{
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+    }    
+    .ic-cnt{
+        position: static;
+        top: auto;
+        right: auto;
+        transform: none;
+        min-width: 28px;
+        font-size: 12px;
+    }
+    .bbs-tit:has(.ic-new):has(.ic-cnt) > a{
+        width: calc(100% - 60px);
+    }
+    .board-list .no-data{
+        padding: 25px 15px;
+        font-size: 14px;
+    }
+ 
+    /* list::paging */
+    .type2 .paging-wrap{
+        margin-top: 30px;
+    }
+    .type2 .paging > li{
+        width: 25px;
+        height: 25px;
+    }
+    .type2 .paging > li > a{
+        font-size: 14px;
+    }
+    .type2 .paging > li:not(.num){
+        background-size: auto 10px;
+    }
+    .type2 .paging .prev{
+        margin-right: 5px;
+    }
+    .type2 .paging .next{
+        margin-left: 5px;
+    }
+}

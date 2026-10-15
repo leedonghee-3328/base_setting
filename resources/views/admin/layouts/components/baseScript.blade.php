@@ -1,5 +1,5 @@
 {{-- Scripts --}}
-<script src="/assets/js/jquery-1.12.4.min.js"></script>
+<script src="/assets/js/jquery-3.7.1.min.js"></script>
 <script src="/assets/js/jquery-ui.min.js"></script>
 <script src="/assets/js/admin.common.js"></script>
 <script src="/assets/js/slick.min.js"></script>

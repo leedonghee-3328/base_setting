@@ -645,218 +645,6 @@
     vertical-align: middle;
 }
 
-/* =====================================
-
-	* responsive
-
-====================================== */
-@media screen and (max-width: 768px){
-    /* list */
-    .board-accordion-type1 .sch-wrap{
-        display: block;
-        margin-bottom: 15px;
-    }
-    .board-accordion-type1 .sch-wrap .cnt{
-        display: none;
-    }
-    .board-accordion-type1 .sch-wrap .form-item{
-        height: 36px;
-        font-size: 14px;
-    }
-    .board-accordion-type1 .sch-wrap .sch-cate{
-        width: 90px;
-    }
-    .board-accordion-type1 .sch-wrap .sch-key{
-        width: calc(100% - 137px);
-    }
-    .board-accordion-type1 .sch-wrap .btn-sch{
-        width: 36px;
-        height: 36px;
-        background-size: 15px;
-    }
-    .board-accordion-type1 .acco-list .acco-tit > a{
-        padding: 10px;
-        padding-right: 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type1 .acco-tit > a:before{
-        right: 10px;
-        font-size: 14px;
-    }
-    .board-accordion-type1 .ic-new,
-    .board-accordion-type1 .ic-notice{
-        margin: 0 3px;
-        margin-top: -3px;
-    }
-    .board-accordion-type1 .ic-new{
-        width: 16px;
-        height: 16px;
-        font-size: 10px;
-    }
-    .board-accordion-type1 .ic-notice{
-        padding: 4px 8px;
-        font-size: 11px;
-    }
-    .board-accordion-type1 .acco-list .acco-con{
-        padding: 20px 0;
-    }
-    .board-accordion-type1 .acco-list .view-contents{
-        padding: 0 15px;
-    }
-
-    /* button */
-    .board-accordion-type1 .btn-wrap{
-        margin-top: 20px;
-    }
-    .board-accordion-type1 .btn.btn-board{
-        min-width: initial;
-        padding: 7px 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type1 .board-view + .btn-wrap{
-        text-align: center;
-    }
-    .board-accordion-type1 .btn-board.btn-list{
-        float: none !important;
-    }
-    
-    /* paging */
-    .board-accordion-type1 .paging-wrap{
-        margin-top: 30px;
-    }
-    .board-accordion-type1 .paging > li{
-        width: 25px;
-        height: 25px;
-    }
-    .board-accordion-type1 .paging > li > a{
-        font-size: 14px;
-    }
-    .board-accordion-type1 .paging > li:not(.num){
-        background-size: auto 10px;
-    }
-    .board-accordion-type1 .paging .prev{
-        margin-right: 5px;
-    }
-    .board-accordion-type1 .paging .next{
-        margin-left: 5px;
-    }
-
-    /* view */
-    .board-accordion-type1 .view-tit{
-        font-size: 17px;
-        line-height: 1.3;
-    }
-    .board-accordion-type1 .view-contents{
-        min-height: 200px;
-        padding: 20px 15px;
-        font-size: 14px;
-        line-height: 1.5;
-    }
-    .board-accordion-type1 .view-attach{
-        margin: 15px 0;
-        border-radius: 5px;
-    }
-    .board-accordion-type1 .view-attach-con{
-        font-size: 14px;
-    }
-    .board-accordion-type1 .view-attach-con .tit{
-        width: 110px;
-        padding: 15px;
-        padding-right: 32px;
-        border-radius: 5px;
-        background-size: 17px;
-        background-position: right 15px bottom 15px;
-        font-size: 13px;
-    }
-    .board-accordion-type1 .view-attach-con .con{        
-        width: calc(100% - 110px);
-        padding: 15px;
-    }
-    .board-accordion-type1 .view-attach-con .con > a{
-        font-size: 12px;
-        line-height: 1.3;
-    }
-    .board-accordion-type1 .bbs-admin{
-        display: none;
-    }
-    .board-accordion-type1 .acco-list .no-data{
-        padding: 30px 15px;
-        font-size: 14px;
-    }
-
-    /* view::comment */
-    .board-accordion-type1 .comment-wrap{
-        margin-top: 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type1 .comment-write-wrap .form-item{
-        width: calc(100% - 80px);
-        height: 60px;
-        padding: 5px 10px;
-        border-radius: 3px;
-    }
-    .board-accordion-type1 .comment-write-wrap .btn-submit{
-        width: 80px;
-        height: 60px;
-        border-radius: 3px;
-        font-size: 14px;
-    }
-    .board-accordion-type1 .comment-list-wrap{
-        margin-top: 15px;
-        padding: 5px 20px;
-        border-radius: 3px;
-    }
-    .board-accordion-type1 .comment-list-wrap ul > li{
-        padding: 15px 0;
-    }
-    .board-accordion-type1 .comment-name{
-        width: 100%;
-    }
-    .board-accordion-type1 .comment-contents{
-        width: 100%;
-        margin-top: 5px;
-    }
-    .board-accordion-type1 .comment-list-wrap li > .btn-wrap{
-        margin-top: 10px;
-    }
-    .board-accordion-type1 .comment-date{
-        margin-right: 5px;
-        font-size: 12px;
-    }
-    .board-accordion-type1 .btn.btn-comment{
-        padding: 4px 10px;
-        border-radius: 3px;
-        font-size: 13px;
-    }
-    .board-accordion-type1 .comment-list-wrap li.comment-reply{
-        padding-left: 25px;
-        background-size: 10px;
-        background-position: 0 17px;
-    }
-    .board-accordion-type1 .comment-reply-write .comment-write-wrap .form-item{
-        width: calc(100% - 50px);
-        height: 40px;
-        padding: 10px;
-    }
-    .board-accordion-type1 .comment-reply-write .comment-write-wrap .btn-submit{
-        width: 50px;
-        height: 40px;
-    }
-
-    /* write */
-    .board-accordion-type1 .help-text{
-        font-size: 12px;
-    }
-    .board-accordion-type1 .write-wrap .form-tit,
-    .board-accordion-type1 .write-wrap .form-con{
-        text-align: left;
-    }
-    .board-accordion-type1 .write-wrap .form-con .btn-small{
-        padding: 4px 8px;
-        font-size: 12px;
-    }
-}
-
 
 /* =====================================
 
@@ -1469,242 +1257,6 @@
     font-weight: 600;
     color: #fff;
     vertical-align: middle;
-}
-
-/* =====================================
-
-	* responsive
-
-====================================== */
-@media screen and (max-width: 768px){
-    /* list */
-    .board-accordion-type2 .sch-wrap{
-        display: block;
-        margin-bottom: 15px;
-    }
-    .board-accordion-type2 .sch-wrap .cnt{
-        display: none;
-    }
-    .board-accordion-type2 .sch-wrap .form-item{
-        height: 36px;
-        font-size: 14px;
-    }
-    .board-accordion-type2 .sch-wrap .sch-cate{
-        width: 90px;
-    }
-    .board-accordion-type2 .sch-wrap .sch-key{
-        width: calc(100% - 137px);
-    }
-    .board-accordion-type2 .sch-wrap .btn-sch{
-        width: 36px;
-        height: 36px;
-        background-size: 15px;
-    }
-    .board-accordion-type2 .acco-list > li + li{
-        margin-top: 10px;
-    }
-    .board-accordion-type2 .acco-list > .no-data{
-        padding: 25px 15px;
-    }
-    .board-accordion-type2 .acco-list > .no-data > img{
-        width: 26px;
-        margin-bottom: 10px;
-    }
-    .board-accordion-type2 .acco-tit{
-        gap: 10px;
-        padding: 10px;
-        padding-right: 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type2 .acco-tit:before{
-        right: 10px;
-        width: 14px;
-    	height: 6px;
-    }
-    .board-accordion-type2 .acco-tit > p{
-        padding-right: 40px;
-    }
-    .board-accordion-type2 .acco-tit > .notice{
-        font-size: 1.2rem;
-    }
-    .board-accordion-type2 .acco-list .acco-con{
-        padding: 20px 15px;
-    }
-    .board-accordion-type2 .acco-list .acco-con:has(.btn-more){
-        padding-right: 40px;
-        padding-bottom: 40px;
-    }
-    .board-accordion-type2 .acco-con .btn-more{
-        right: 15px;
-        bottom: 10px;
-        width: 25px;
-        height: 25px;
-        border-radius: 3px;
-    }
-    .board-accordion-type2 .acco-con .btn-wrap .btn-small{
-        font-size: 12px;
-    }
-    .board-accordion-type2 .acco-con .bbs-admin{
-        display: none;
-    }
-    .board-accordion-type2 .ef01 .acco-tit,
-    .board-accordion-type2 .ef02 .acco-tit{
-        background-position: right 10px center;
-        background-size: auto 6px;
-    }
-
-    /* button */
-    .board-accordion-type2 .btn-wrap{
-        margin-top: 20px;
-    }
-    .board-accordion-type2 .btn.btn-board{
-        min-width: initial;
-        padding: 7px 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type2 .board-view + .btn-wrap{
-        text-align: center;
-    }
-    .board-accordion-type2 .btn-board.btn-list{
-        float: none !important;
-    }
-    
-    /* list::paging */
-    .board-accordion-type2 .paging-wrap{
-        margin-top: 30px;
-    }
-    .board-accordion-type2 .paging > li{
-        width: 25px;
-        height: 25px;
-        border-radius: 2px;
-    }
-    .board-accordion-type2 .paging > li > a{
-        font-size: 14px;
-    }
-    .board-accordion-type2 .paging > li:not(.num){
-        background-size: auto 10px;
-    }
-    .board-accordion-type2 .paging .prev{
-        margin-right: 5px;
-    }
-    .board-accordion-type2 .paging .next{
-        margin-left: 5px;
-    }
-
-    /* view */
-    .board-accordion-type2 .view-tit{
-        font-size: 17px;
-        line-height: 1.3;
-    }
-    .board-accordion-type2 .view-contents{
-        min-height: 200px;
-        padding: 20px 15px;
-        font-size: 14px;
-        line-height: 1.5;
-    }
-    .board-accordion-type2 .view-attach{
-        margin-top: 35px;
-        margin-bottom: 0;
-        padding: 10px 0;
-    }
-    .board-accordion-type2 .view-attach-con{
-        font-size: 14px;
-    }
-    .board-accordion-type2 .view-attach-con .tit{
-        width: 100px;
-    }
-    .board-accordion-type2 .view-attach-con .tit:before{
-        top: 6px;
-    }
-    .board-accordion-type2 .view-attach-con .tit img{
-        margin-top: -3px;
-        margin-right: 5px;
-        width: 14px;
-    }
-    .board-accordion-type2 .view-attach-con .con > a{
-        padding: 8px 35px;
-        font-size: 1.5rem;
-        background-size: 14px 12px;
-        background-position: 12px center;
-    }
-    .board-accordion-type2 .view-attach-con .con > a + a{
-        margin-top: 7px;
-    }
-
-    /* view::comment */
-    .board-accordion-type2 .comment-wrap{
-        margin-top: 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type2 .comment-write-wrap .form-item{
-        width: calc(100% - 80px);
-        height: 60px;
-        padding: 5px 10px;
-        border-radius: 3px;
-    }
-    .board-accordion-type2 .comment-write-wrap .btn-submit{
-        width: 80px;
-        height: 60px;
-        border-radius: 3px;
-        font-size: 14px;
-    }
-    .board-accordion-type2 .comment-list-wrap{
-        margin-top: 15px;
-        padding: 5px 20px;
-        border-radius: 3px;
-    }
-    .board-accordion-type2 .comment-list-wrap ul > li{
-        padding: 15px 0;
-    }
-    .board-accordion-type2 .comment-name{
-        width: 100%;
-    }
-    .board-accordion-type2 .comment-contents{
-        width: 100%;
-        margin-top: 5px;
-    }
-    .board-accordion-type2 .comment-list-wrap li > .btn-wrap{
-        margin-top: 10px;
-    }
-    .board-accordion-type2 .comment-date{
-        margin-right: 5px;
-        font-size: 12px;
-    }
-    .board-accordion-type2 .btn.btn-comment{
-        padding: 4px 10px;
-        border-radius: 3px;
-        font-size: 13px;
-    }
-    .board-accordion-type2 .comment-list-wrap li.comment-reply{
-        padding-left: 25px;
-        background-size: 10px;
-        background-position: 0 17px;
-    }
-    .board-accordion-type2 .comment-reply-write .comment-write-wrap .form-item{
-        width: calc(100% - 50px);
-        height: 40px;
-        padding: 10px;
-    }
-    .board-accordion-type2 .comment-reply-write .comment-write-wrap .btn-submit{
-        width: 50px;
-        height: 40px;
-    }
-
-    /* write */
-    .board-accordion-type2 .help-text{
-        font-size: 12px;
-    }
-    .board-accordion-type2 .write-wrap > li{
-        display: block;
-    }
-    .board-accordion-type2 .write-wrap .form-tit,
-    .board-accordion-type2 .write-wrap .form-con{
-        text-align: left;
-    }
-    .board-accordion-type2 .write-wrap .form-con .btn-small{
-        padding: 4px 8px;
-        font-size: 12px;
-    }
 }
 
 
@@ -2342,257 +1894,6 @@ background: rgba(185,31,36,0.3);
     color: #fff;
     vertical-align: middle;
 }
-.cst .radio-group input[type="radio"]:checked, 
-.cst .checkbox-group input[type="checkbox"]:checked{
-    border-color: #f86062;
-}
-.cst .checkbox-group input[type="checkbox"]:checked:before{
-    border-color: #f86062;
-}
-.cst .radio-group input[type="radio"]:checked:before{
-    background-color: #f86062;
-}
-
-
-/* =====================================
-
-	* responsive
-
-====================================== */
-@media screen and (max-width: 768px){
-    /* list */
-    .board-accordion-type3 .sch-wrap{
-        display: block;
-        margin-bottom: 15px;
-    }
-    .board-accordion-type3 .sch-wrap .cnt{
-        display: none;
-    }
-    .board-accordion-type3 .sch-wrap .form-item{
-        height: 36px;
-        font-size: 14px;
-    }
-    .board-accordion-type3 .sch-wrap .sch-cate{
-        width: 90px;
-    }
-    .board-accordion-type3 .sch-wrap .sch-key{
-        width: calc(100% - 137px);
-    }
-    .board-accordion-type3 .sch-wrap .btn-sch{
-        width: 36px;
-        height: 36px;
-        background-size: 15px;
-    }
-    .board-accordion-type3 .acco-list > li{
-        border-radius: 2px;
-    }
-    .board-accordion-type3 .acco-list > li + li{
-        margin-top: 10px;
-    }
-    .board-accordion-type3 .acco-list > .no-data{
-        padding: 30px 0;
-        font-size: 14px;
-    }
-    .board-accordion-type3 .acco-list > .no-data > img{
-        max-width: 33px;
-        margin-bottom: 15px;
-    }
-    .board-accordion-type3 .acco-tit > a{
-        padding: 15px 0;
-        padding-left: 55px;
-        padding-right: 70px;
-        font-size: 14px;
-    }
-    .board-accordion-type3 .acco-tit > a:before{
-        left: 15px;
-        width: 25px;
-        height: 25px;
-        font-size: 1.2rem;
-    }
-    .board-accordion-type3 .acco-tit > a:after{
-        right: 12px;
-        width: 20px;
-        height: 20px;
-        border-width: 2px;
-        border-radius: 2px;
-        background-size: 12px;
-    }
-    .board-accordion-type3 .acco-tit > p{
-        padding-right: 40px;
-    }
-    .board-accordion-type3 .acco-tit > .notice{
-        font-size: 1.2rem;
-    }
-    .board-accordion-type3 .acco-list .acco-con{
-        padding: 15px 12px;
-    }
-    .board-accordion-type3 .acco-con:before{
-        left: 15px;
-        width: 25px;
-        height: 25px;
-        font-size: 1.2rem;
-    }
-    .board-accordion-type3 .acco-list .view-contents{
-        min-height: initial;
-        padding: 0;
-        padding-left: 43px;
-        padding-right: 45px;
-        font-size: 14px;
-        line-height: 1.3;
-    }
-    .board-accordion-type3 .acco-con .btn-wrap .btn-small{
-        font-size: 12px;
-    }
-    .board-accordion-type3 .acco-con .bbs-admin{
-        display: none;
-    }
-
-    /* button */
-    .board-accordion-type3 .btn-wrap{
-        margin-top: 20px;
-    }
-    .board-accordion-type3 .btn.btn-board{
-        min-width: initial;
-        padding: 7px 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type3 .board-view+.btn-wrap{
-        text-align: center;
-    }
-    .board-accordion-type3 .btn-board.btn-list{
-        float: none !important;
-    }
-
-    /* list::paging */
-    .board-accordion-type3 .paging-wrap{
-        margin-top: 30px;
-    }
-    .board-accordion-type3 .paging > li{
-        width: 25px;
-        height: 25px;
-    }
-    .board-accordion-type3 .paging > li > a{
-        font-size: 15px;
-    }
-    .board-accordion-type3 .paging > li:not(.num){
-        background-size: auto 10px;
-    }
-    .board-accordion-type3 .paging .prev{
-        margin-right: 5px;
-    }
-    .board-accordion-type3 .paging .next{
-        margin-left: 5px;
-    }
-
-    /* view */
-    .board-accordion-type3 .view-tit{
-        font-size: 17px;
-        line-height: 1.3;
-    }
-    .board-accordion-type3 .view-contents{
-        min-height: 200px;
-        padding: 20px 15px;
-        font-size: 14px;
-        line-height: 1.5;
-    }
-    .board-accordion-type3 .view-attach{
-        margin-top: 35px;
-        margin-bottom: 0;
-        padding: 10px 0;
-    }
-    .board-accordion-type3 .view-attach-con{
-        font-size: 14px;
-    }
-    .board-accordion-type3 .view-attach-con .tit{
-        width: 100px;
-    }
-    .board-accordion-type3 .view-attach-con .tit:before{
-        top: 6px;
-    }
-    .board-accordion-type3 .view-attach-con .tit img{
-        margin-top: -3px;
-        margin-right: 5px;
-        width: 14px;
-    }
-    .board-accordion-type3 .view-attach-con .con > a{
-        padding: 2px 35px;
-        font-size: 1.5rem;
-        background-size: 14px;
-        background-position: 12px 6px;
-    }
-
-    /* view::comment */
-    .board-accordion-type3 .comment-wrap{
-        margin-top: 20px;
-        font-size: 14px;
-    }
-    .board-accordion-type3 .comment-write-wrap .form-item{
-        width: calc(100% - 80px);
-        height: 60px;
-        padding: 5px 10px;
-        border-radius: 3px;
-    }
-    .board-accordion-type3 .comment-write-wrap .btn-submit{
-        width: 80px;
-        height: 60px;
-        border-radius: 3px;
-        font-size: 14px;
-    }
-    .board-accordion-type3 .comment-list-wrap{
-        margin-top: 15px;
-        padding: 5px 20px;
-        border-radius: 3px;
-    }
-    .board-accordion-type3 .comment-list-wrap ul > li{
-        padding: 15px 0;
-    }
-    .board-accordion-type3 .comment-name{
-        width: 100%;
-    }
-    .board-accordion-type3 .comment-contents{
-        width: 100%;
-        margin-top: 5px;
-    }
-    .board-accordion-type3 .comment-list-wrap li > .btn-wrap{
-        margin-top: 10px;
-    }
-    .board-accordion-type3 .comment-date{
-        margin-right: 5px;
-        font-size: 12px;
-    }
-    .board-accordion-type3 .btn.btn-comment{
-        padding: 4px 10px;
-        border-radius: 3px;
-        font-size: 13px;
-    }
-    .board-accordion-type3 .comment-list-wrap li.comment-reply{
-        padding-left: 25px;
-        background-size: 10px;
-        background-position: 0 17px;
-    }
-    .board-accordion-type3 .comment-reply-write .comment-write-wrap .form-item{
-        width: calc(100% - 50px);
-        height: 40px;
-        padding: 10px;
-    }
-    .board-accordion-type3 .comment-reply-write .comment-write-wrap .btn-submit{
-        width: 50px;
-        height: 40px;
-    }
-
-    /* write */
-    .board-accordion-type3 .help-text{
-        font-size: 12px;
-    }
-    .board-accordion-type3 .write-wrap .form-tit,
-    .board-accordion-type3 .write-wrap .form-con{
-        text-align: left;
-    }
-    .board-accordion-type3 .write-wrap .form-con .btn-small{
-        padding: 4px 8px;
-        font-size: 12px;
-    }
-}
 
 
 /* =====================================
@@ -3175,6 +2476,677 @@ background: rgba(185,31,36,0.3);
 
 ====================================== */
 @media screen and (max-width: 768px){
+    /* Type A */
+    /* list */
+    .board-accordion-type1 .sch-wrap{
+        display: block;
+        margin-bottom: 15px;
+    }
+    .board-accordion-type1 .sch-wrap .cnt{
+        display: none;
+    }
+    .board-accordion-type1 .sch-wrap .form-item{
+        height: 36px;
+        font-size: 14px;
+    }
+    .board-accordion-type1 .sch-wrap .sch-cate{
+        width: 90px;
+    }
+    .board-accordion-type1 .sch-wrap .sch-key{
+        width: calc(100% - 137px);
+    }
+    .board-accordion-type1 .sch-wrap .btn-sch{
+        width: 36px;
+        height: 36px;
+        background-size: 15px;
+    }
+    .board-accordion-type1 .acco-list .acco-tit > a{
+        padding: 10px;
+        padding-right: 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type1 .acco-tit > a:before{
+        right: 10px;
+        font-size: 14px;
+    }
+    .board-accordion-type1 .ic-new,
+    .board-accordion-type1 .ic-notice{
+        margin: 0 3px;
+        margin-top: -3px;
+    }
+    .board-accordion-type1 .ic-new{
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+    .board-accordion-type1 .ic-notice{
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+    .board-accordion-type1 .acco-list .acco-con{
+        padding: 20px 0;
+    }
+    .board-accordion-type1 .acco-list .view-contents{
+        padding: 0 15px;
+    }
+
+    /* button */
+    .board-accordion-type1 .btn-wrap{
+        margin-top: 20px;
+    }
+    .board-accordion-type1 .btn.btn-board{
+        min-width: initial;
+        padding: 7px 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type1 .board-view + .btn-wrap{
+        text-align: center;
+    }
+    .board-accordion-type1 .btn-board.btn-list{
+        float: none !important;
+    }
+    
+    /* paging */
+    .board-accordion-type1 .paging-wrap{
+        margin-top: 30px;
+    }
+    .board-accordion-type1 .paging > li{
+        width: 25px;
+        height: 25px;
+    }
+    .board-accordion-type1 .paging > li > a{
+        font-size: 14px;
+    }
+    .board-accordion-type1 .paging > li:not(.num){
+        background-size: auto 10px;
+    }
+    .board-accordion-type1 .paging .prev{
+        margin-right: 5px;
+    }
+    .board-accordion-type1 .paging .next{
+        margin-left: 5px;
+    }
+
+    /* view */
+    .board-accordion-type1 .view-tit{
+        font-size: 17px;
+        line-height: 1.3;
+    }
+    .board-accordion-type1 .view-contents{
+        min-height: 200px;
+        padding: 20px 15px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .board-accordion-type1 .view-attach{
+        margin: 15px 0;
+        border-radius: 5px;
+    }
+    .board-accordion-type1 .view-attach-con{
+        font-size: 14px;
+    }
+    .board-accordion-type1 .view-attach-con .tit{
+        width: 110px;
+        padding: 15px;
+        padding-right: 32px;
+        border-radius: 5px;
+        background-size: 17px;
+        background-position: right 15px bottom 15px;
+        font-size: 13px;
+    }
+    .board-accordion-type1 .view-attach-con .con{        
+        width: calc(100% - 110px);
+        padding: 15px;
+    }
+    .board-accordion-type1 .view-attach-con .con > a{
+        font-size: 12px;
+        line-height: 1.3;
+    }
+    .board-accordion-type1 .bbs-admin{
+        display: none;
+    }
+    .board-accordion-type1 .acco-list .no-data{
+        padding: 30px 15px;
+        font-size: 14px;
+    }
+
+    /* view::comment */
+    .board-accordion-type1 .comment-wrap{
+        margin-top: 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type1 .comment-write-wrap .form-item{
+        width: calc(100% - 80px);
+        height: 60px;
+        padding: 5px 10px;
+        border-radius: 3px;
+    }
+    .board-accordion-type1 .comment-write-wrap .btn-submit{
+        width: 80px;
+        height: 60px;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+    .board-accordion-type1 .comment-list-wrap{
+        margin-top: 15px;
+        padding: 5px 20px;
+        border-radius: 3px;
+    }
+    .board-accordion-type1 .comment-list-wrap ul > li{
+        padding: 15px 0;
+    }
+    .board-accordion-type1 .comment-name{
+        width: 100%;
+    }
+    .board-accordion-type1 .comment-contents{
+        width: 100%;
+        margin-top: 5px;
+    }
+    .board-accordion-type1 .comment-list-wrap li > .btn-wrap{
+        margin-top: 10px;
+    }
+    .board-accordion-type1 .comment-date{
+        margin-right: 5px;
+        font-size: 12px;
+    }
+    .board-accordion-type1 .btn.btn-comment{
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-size: 13px;
+    }
+    .board-accordion-type1 .comment-list-wrap li.comment-reply{
+        padding-left: 25px;
+        background-size: 10px;
+        background-position: 0 17px;
+    }
+    .board-accordion-type1 .comment-reply-write .comment-write-wrap .form-item{
+        width: calc(100% - 50px);
+        height: 40px;
+        padding: 10px;
+    }
+    .board-accordion-type1 .comment-reply-write .comment-write-wrap .btn-submit{
+        width: 50px;
+        height: 40px;
+    }
+
+    /* write */
+    .board-accordion-type1 .help-text{
+        font-size: 12px;
+    }
+    .board-accordion-type1 .write-wrap .form-tit,
+    .board-accordion-type1 .write-wrap .form-con{
+        text-align: left;
+    }
+    .board-accordion-type1 .write-wrap .form-con .btn-small{
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    /* Type B */
+    /* list */
+    .board-accordion-type2 .sch-wrap{
+        display: block;
+        margin-bottom: 15px;
+    }
+    .board-accordion-type2 .sch-wrap .cnt{
+        display: none;
+    }
+    .board-accordion-type2 .sch-wrap .form-item{
+        height: 36px;
+        font-size: 14px;
+    }
+    .board-accordion-type2 .sch-wrap .sch-cate{
+        width: 90px;
+    }
+    .board-accordion-type2 .sch-wrap .sch-key{
+        width: calc(100% - 137px);
+    }
+    .board-accordion-type2 .sch-wrap .btn-sch{
+        width: 36px;
+        height: 36px;
+        background-size: 15px;
+    }
+    .board-accordion-type2 .acco-list > li + li{
+        margin-top: 10px;
+    }
+    .board-accordion-type2 .acco-list > .no-data{
+        padding: 25px 15px;
+    }
+    .board-accordion-type2 .acco-list > .no-data > img{
+        width: 26px;
+        margin-bottom: 10px;
+    }
+    .board-accordion-type2 .acco-tit{
+        gap: 10px;
+        padding: 10px;
+        padding-right: 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type2 .acco-tit:before{
+        right: 10px;
+        width: 14px;
+        height: 6px;
+    }
+    .board-accordion-type2 .acco-tit > p{
+        padding-right: 40px;
+    }
+    .board-accordion-type2 .acco-tit > .notice{
+        font-size: 1.2rem;
+    }
+    .board-accordion-type2 .acco-list .acco-con{
+        padding: 20px 15px;
+    }
+    .board-accordion-type2 .acco-list .acco-con:has(.btn-more){
+        padding-right: 40px;
+        padding-bottom: 40px;
+    }
+    .board-accordion-type2 .acco-con .btn-more{
+        right: 15px;
+        bottom: 10px;
+        width: 25px;
+        height: 25px;
+        border-radius: 3px;
+    }
+    .board-accordion-type2 .acco-con .btn-wrap .btn-small{
+        font-size: 12px;
+    }
+    .board-accordion-type2 .acco-con .bbs-admin{
+        display: none;
+    }
+    .board-accordion-type2 .ef01 .acco-tit,
+    .board-accordion-type2 .ef02 .acco-tit{
+        background-position: right 10px center;
+        background-size: auto 6px;
+    }
+
+    /* button */
+    .board-accordion-type2 .btn-wrap{
+        margin-top: 20px;
+    }
+    .board-accordion-type2 .btn.btn-board{
+        min-width: initial;
+        padding: 7px 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type2 .board-view + .btn-wrap{
+        text-align: center;
+    }
+    .board-accordion-type2 .btn-board.btn-list{
+        float: none !important;
+    }
+    
+    /* list::paging */
+    .board-accordion-type2 .paging-wrap{
+        margin-top: 30px;
+    }
+    .board-accordion-type2 .paging > li{
+        width: 25px;
+        height: 25px;
+        border-radius: 2px;
+    }
+    .board-accordion-type2 .paging > li > a{
+        font-size: 14px;
+    }
+    .board-accordion-type2 .paging > li:not(.num){
+        background-size: auto 10px;
+    }
+    .board-accordion-type2 .paging .prev{
+        margin-right: 5px;
+    }
+    .board-accordion-type2 .paging .next{
+        margin-left: 5px;
+    }
+
+    /* view */
+    .board-accordion-type2 .view-tit{
+        font-size: 17px;
+        line-height: 1.3;
+    }
+    .board-accordion-type2 .view-contents{
+        min-height: 200px;
+        padding: 20px 15px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .board-accordion-type2 .view-attach{
+        margin-top: 35px;
+        margin-bottom: 0;
+        padding: 10px 0;
+    }
+    .board-accordion-type2 .view-attach-con{
+        font-size: 14px;
+    }
+    .board-accordion-type2 .view-attach-con .tit{
+        width: 100px;
+    }
+    .board-accordion-type2 .view-attach-con .tit:before{
+        top: 6px;
+    }
+    .board-accordion-type2 .view-attach-con .tit img{
+        margin-top: -3px;
+        margin-right: 5px;
+        width: 14px;
+    }
+    .board-accordion-type2 .view-attach-con .con > a{
+        padding: 8px 35px;
+        font-size: 1.5rem;
+        background-size: 14px 12px;
+        background-position: 12px center;
+    }
+    .board-accordion-type2 .view-attach-con .con > a + a{
+        margin-top: 7px;
+    }
+
+    /* view::comment */
+    .board-accordion-type2 .comment-wrap{
+        margin-top: 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type2 .comment-write-wrap .form-item{
+        width: calc(100% - 80px);
+        height: 60px;
+        padding: 5px 10px;
+        border-radius: 3px;
+    }
+    .board-accordion-type2 .comment-write-wrap .btn-submit{
+        width: 80px;
+        height: 60px;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+    .board-accordion-type2 .comment-list-wrap{
+        margin-top: 15px;
+        padding: 5px 20px;
+        border-radius: 3px;
+    }
+    .board-accordion-type2 .comment-list-wrap ul > li{
+        padding: 15px 0;
+    }
+    .board-accordion-type2 .comment-name{
+        width: 100%;
+    }
+    .board-accordion-type2 .comment-contents{
+        width: 100%;
+        margin-top: 5px;
+    }
+    .board-accordion-type2 .comment-list-wrap li > .btn-wrap{
+        margin-top: 10px;
+    }
+    .board-accordion-type2 .comment-date{
+        margin-right: 5px;
+        font-size: 12px;
+    }
+    .board-accordion-type2 .btn.btn-comment{
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-size: 13px;
+    }
+    .board-accordion-type2 .comment-list-wrap li.comment-reply{
+        padding-left: 25px;
+        background-size: 10px;
+        background-position: 0 17px;
+    }
+    .board-accordion-type2 .comment-reply-write .comment-write-wrap .form-item{
+        width: calc(100% - 50px);
+        height: 40px;
+        padding: 10px;
+    }
+    .board-accordion-type2 .comment-reply-write .comment-write-wrap .btn-submit{
+        width: 50px;
+        height: 40px;
+    }
+
+    /* write */
+    .board-accordion-type2 .help-text{
+        font-size: 12px;
+    }
+    .board-accordion-type2 .write-wrap > li{
+        display: block;
+    }
+    .board-accordion-type2 .write-wrap .form-tit,
+    .board-accordion-type2 .write-wrap .form-con{
+        text-align: left;
+    }
+    .board-accordion-type2 .write-wrap .form-con .btn-small{
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    /* Type C */
+    /* list */
+    .board-accordion-type3 .sch-wrap{
+        display: block;
+        margin-bottom: 15px;
+    }
+    .board-accordion-type3 .sch-wrap .cnt{
+        display: none;
+    }
+    .board-accordion-type3 .sch-wrap .form-item{
+        height: 36px;
+        font-size: 14px;
+    }
+    .board-accordion-type3 .sch-wrap .sch-cate{
+        width: 90px;
+    }
+    .board-accordion-type3 .sch-wrap .sch-key{
+        width: calc(100% - 137px);
+    }
+    .board-accordion-type3 .sch-wrap .btn-sch{
+        width: 36px;
+        height: 36px;
+        background-size: 15px;
+    }
+    .board-accordion-type3 .acco-list > li{
+        border-radius: 2px;
+    }
+    .board-accordion-type3 .acco-list > li + li{
+        margin-top: 10px;
+    }
+    .board-accordion-type3 .acco-list > .no-data{
+        padding: 30px 0;
+        font-size: 14px;
+    }
+    .board-accordion-type3 .acco-list > .no-data > img{
+        max-width: 33px;
+        margin-bottom: 15px;
+    }
+    .board-accordion-type3 .acco-tit > a{
+        padding: 15px 0;
+        padding-left: 55px;
+        padding-right: 70px;
+        font-size: 14px;
+    }
+    .board-accordion-type3 .acco-tit > a:before{
+        left: 15px;
+        width: 25px;
+        height: 25px;
+        font-size: 1.2rem;
+    }
+    .board-accordion-type3 .acco-tit > a:after{
+        right: 12px;
+        width: 20px;
+        height: 20px;
+        border-width: 2px;
+        border-radius: 2px;
+        background-size: 12px;
+    }
+    .board-accordion-type3 .acco-tit > p{
+        padding-right: 40px;
+    }
+    .board-accordion-type3 .acco-tit > .notice{
+        font-size: 1.2rem;
+    }
+    .board-accordion-type3 .acco-list .acco-con{
+        padding: 15px 12px;
+    }
+    .board-accordion-type3 .acco-con:before{
+        left: 15px;
+        width: 25px;
+        height: 25px;
+        font-size: 1.2rem;
+    }
+    .board-accordion-type3 .acco-list .view-contents{
+        min-height: initial;
+        padding: 0;
+        padding-left: 43px;
+        padding-right: 45px;
+        font-size: 14px;
+        line-height: 1.3;
+    }
+    .board-accordion-type3 .acco-con .btn-wrap .btn-small{
+        font-size: 12px;
+    }
+    .board-accordion-type3 .acco-con .bbs-admin{
+        display: none;
+    }
+
+    /* button */
+    .board-accordion-type3 .btn-wrap{
+        margin-top: 20px;
+    }
+    .board-accordion-type3 .btn.btn-board{
+        min-width: initial;
+        padding: 7px 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type3 .board-view+.btn-wrap{
+        text-align: center;
+    }
+    .board-accordion-type3 .btn-board.btn-list{
+        float: none !important;
+    }
+
+    /* list::paging */
+    .board-accordion-type3 .paging-wrap{
+        margin-top: 30px;
+    }
+    .board-accordion-type3 .paging > li{
+        width: 25px;
+        height: 25px;
+    }
+    .board-accordion-type3 .paging > li > a{
+        font-size: 15px;
+    }
+    .board-accordion-type3 .paging > li:not(.num){
+        background-size: auto 10px;
+    }
+    .board-accordion-type3 .paging .prev{
+        margin-right: 5px;
+    }
+    .board-accordion-type3 .paging .next{
+        margin-left: 5px;
+    }
+
+    /* view */
+    .board-accordion-type3 .view-tit{
+        font-size: 17px;
+        line-height: 1.3;
+    }
+    .board-accordion-type3 .view-contents{
+        min-height: 200px;
+        padding: 20px 15px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .board-accordion-type3 .view-attach{
+        margin-top: 35px;
+        margin-bottom: 0;
+        padding: 10px 0;
+    }
+    .board-accordion-type3 .view-attach-con{
+        font-size: 14px;
+    }
+    .board-accordion-type3 .view-attach-con .tit{
+        width: 100px;
+    }
+    .board-accordion-type3 .view-attach-con .tit:before{
+        top: 6px;
+    }
+    .board-accordion-type3 .view-attach-con .tit img{
+        margin-top: -3px;
+        margin-right: 5px;
+        width: 14px;
+    }
+    .board-accordion-type3 .view-attach-con .con > a{
+        padding: 2px 35px;
+        font-size: 1.5rem;
+        background-size: 14px;
+        background-position: 12px 6px;
+    }
+
+    /* view::comment */
+    .board-accordion-type3 .comment-wrap{
+        margin-top: 20px;
+        font-size: 14px;
+    }
+    .board-accordion-type3 .comment-write-wrap .form-item{
+        width: calc(100% - 80px);
+        height: 60px;
+        padding: 5px 10px;
+        border-radius: 3px;
+    }
+    .board-accordion-type3 .comment-write-wrap .btn-submit{
+        width: 80px;
+        height: 60px;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+    .board-accordion-type3 .comment-list-wrap{
+        margin-top: 15px;
+        padding: 5px 20px;
+        border-radius: 3px;
+    }
+    .board-accordion-type3 .comment-list-wrap ul > li{
+        padding: 15px 0;
+    }
+    .board-accordion-type3 .comment-name{
+        width: 100%;
+    }
+    .board-accordion-type3 .comment-contents{
+        width: 100%;
+        margin-top: 5px;
+    }
+    .board-accordion-type3 .comment-list-wrap li > .btn-wrap{
+        margin-top: 10px;
+    }
+    .board-accordion-type3 .comment-date{
+        margin-right: 5px;
+        font-size: 12px;
+    }
+    .board-accordion-type3 .btn.btn-comment{
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-size: 13px;
+    }
+    .board-accordion-type3 .comment-list-wrap li.comment-reply{
+        padding-left: 25px;
+        background-size: 10px;
+        background-position: 0 17px;
+    }
+    .board-accordion-type3 .comment-reply-write .comment-write-wrap .form-item{
+        width: calc(100% - 50px);
+        height: 40px;
+        padding: 10px;
+    }
+    .board-accordion-type3 .comment-reply-write .comment-write-wrap .btn-submit{
+        width: 50px;
+        height: 40px;
+    }
+
+    /* write */
+    .board-accordion-type3 .help-text{
+        font-size: 12px;
+    }
+    .board-accordion-type3 .write-wrap .form-tit,
+    .board-accordion-type3 .write-wrap .form-con{
+        text-align: left;
+    }
+    .board-accordion-type3 .write-wrap .form-con .btn-small{
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    /* Type D */
     /* list */
     .board-accordion-type4 .sch-wrap{
         display: block;

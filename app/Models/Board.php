@@ -5,10 +5,11 @@ namespace App\Models;
 use App\Services\CommonServices;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Board extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $primaryKey = 'sid';
 
@@ -23,13 +24,14 @@ class Board extends Model
         'updated_at' => 'datetime',
         'event_sDate' => 'datetime',
         'event_eDate' => 'datetime',
+        'deleted_at' => 'datetime',
     ];
 
     protected static function booted()
     {
         parent::boot();
 
-        static::deleting(function ($board) {
+        static::forceDeleting(function ($board) {
             $board->popups()->delete();
 
             // 첨부파일 (plupload) 있을경우 하나씩 삭제
@@ -109,24 +111,18 @@ class Board extends Model
 
         if (empty($this->sid)) {
             $this->code = $data['code'];
-            $this->work_code = $data['work_code'] ?? null;
-            $this->user_sid = thisPK() ?? 0;
+            $this->u_sid = thisPK() ?? 0;
         }
 
-        $this->name = $data['name'] ?? null;
-        $this->gubun = $data['gubun'] ?? null;
-        $this->email = $data['email'] ?? null;
+        $gubun = $data['gubun'] ?? null;
+        $this->gubun = is_array($gubun) ? '|'.implode('|', $gubun).'|' : $gubun;
         $this->category = $data['category'] ?? null;
         $this->subject = $data['subject'];
         $this->contents = $data['contents'] ?? null;
         $this->link_url = $data['link_url'] ?? null;
-//        $this->notice_sDate = $data['notice_sDate'] ?? null;
-//        $this->notice_eDate = $data['notice_eDate'] ?? null;
         $this->date_type = $data['date_type'] ?? 'D';
-        $this->event_sDate = $data['event_sDate'] ?? null;
-        $this->event_sTime = $data['event_sTime'] ?? null;
-        $this->event_eDate = ($this->date_type == 'D') ? null : $data['event_eDate'];
-        $this->event_eTime = $data['event_eTime'] ?? null;
+        $this->event_sDate = $this->joinEventDateTime($data['event_sDate'] ?? null, $data['event_sTime'] ?? null);
+        $this->event_eDate = ($this->date_type == 'D') ? null : $this->joinEventDateTime($data['event_eDate'] ?? null, $data['event_eTime'] ?? null);
         $this->place = $data['place'] ?? null;
         $this->notice = $data['notice'] ?? 'N';
         $this->popup = $data['popup'] ?? 'N';
@@ -183,6 +179,25 @@ class Board extends Model
             $this->thumbnail_realfile = $uploadFile['realfile'];
             $this->thumbnail_filename = $uploadFile['filename'];
         }
+    }
+
+    private function joinEventDateTime($date, $time)
+    {
+        if (empty($date)) {
+            return null;
+        }
+
+        $date = substr((string) $date, 0, 10);
+        if (empty($time)) {
+            return $date;
+        }
+
+        return $date.' '.substr((string) $time, 0, 5).':00';
+    }
+
+    public function getUserSidAttribute()
+    {
+        return $this->attributes['u_sid'] ?? 0;
     }
 
     public function files()

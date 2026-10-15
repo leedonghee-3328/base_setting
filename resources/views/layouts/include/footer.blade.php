@@ -1,63 +1,26 @@
-<article class="sponsor-wrap">
-    <div class="sponsor-rolling-wrap js-sponsor-rolling inner-layer">
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_foster.png" alt="Foster"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_astra.png" alt="Astrazeneca"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_cinqair.png" alt="CINQAIR"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_monte.png" alt="몬테리진"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_novartis.png" alt="NOVARTIS"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_relvar.png" alt="RELVAR"></a>
-
-        <!-- repeat -->
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_foster.png" alt="Foster"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_astra.png" alt="Astrazeneca"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_cinqair.png" alt="CINQAIR"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_monte.png" alt="몬테리진"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_novartis.png" alt="NOVARTIS"></a>
-        <a href="#n" target="_blank"><img src="/assets/image/main/img_sponsor_relvar.png" alt="RELVAR"></a>
-    </div>
-</article>
 <footer id="footer">
-    <button type="button" class="btn-top js-btn-top">
-        <img src="/assets/image/common/ic_top.png" alt="">
-        <span>TOP</span>
-    </button>
-    <div class="footer-wrap inner-layer">
-        <ul class="footer-menu">
-            <li><a href="#n">학회 정관</a></li>
-            <li><a href="#n">개인정보 취급방침</a></li>
-            <li><a href="#n">이메일 무단 수집거부</a></li>
-        </ul>
-        <div class="footer-con">
-            <ul>
-                <li>
-                    <strong>상호 : </strong> {{ config('app.name') }}
-                </li>
-                <li>
-                    <strong>대표자 : </strong> {{ config('site.app.info.ceo') }}
-                </li>
-                <li>
-                    <strong>사업자등록번호 : </strong> {{ config('site.app.info.business_number') }}
-                </li>
-                <li class="wide">
-                    <p class="addr">{{ config('site.app.info.address') }}</p>
-                </li>
-                <li>
-                    <strong>전화 : </strong> <a href="tel:{{ config('site.app.info.tel') }}" target="_blank">{{ config('site.app.info.tel') }}</a>
-                </li>
-                <li>
-                    <strong>팩스 : </strong> {{ config('site.app.info.fax') }}
-                </li>
-                <li class="wide">
-                    <strong>E-mail : </strong> <a href="mailto:{{ config('site.app.info.email') }}" target="_blank">{{ config('site.app.info.email') }}</a>
-                </li>
-            </ul>
-        </div>
-    </div>
+	<button type="button" class="btn-top js-btn-top">
+		<img src="{{ asset('assets/image/common/ic_top.png') }}" alt="">
+		TOP
+	</button>
 
-    <p class="copy text-center">
-        Copyright {{ config('site.app.info.copyright') ?: config('app.name') }}. All Rights Reserved.
-    </p>
+	<div class="footer-wrap">
+		<div class="inner-layer">
+			<p class="footer-logo"><img src="{{ asset('assets/image/common/footer_logo.png') }}" alt=""></p>
+			<div class="footer-con">
+				<p class="footer-logo">대한청각학회</p>
+				<p>{{ config('site.app.info.address') }}</p>
+				<ul>
+					<li><span class="fw-600">TEL :</span> <a href="tel:{{ config('site.app.info.tel') }}">{{ config('site.app.info.tel') }}</a></li>
+					<li><span class="fw-600">FAX :</span> {{ config('site.app.info.fax') }}</li>
+					<li><span class="fw-600">E-mail :</span> <a href="mailto:{{ config('site.app.info.email') }}">{{ config('site.app.info.email') }}</a></li>
+				</ul>
+				<div class="copy">copyright @ 2007 THE KOREAN AUDIOLOGICAL SOCIETY. All rights reserved</div>
+			</div>
+			<div class="btn-wrap mt-0">
+				<a href="{{ $menuHref($menu['sub']['M8']['S3']) }}" class="btn btn-small btn-footer">개인정보취급방침</a>
+				<a href="{{ $menuHref($menu['sub']['M8']['S5']) }}" class="btn btn-small btn-footer">이메일주소 무단수집거부</a>
+			</div>
+		</div>
+	</div>
 </footer>
-</div>
-</body>
-</html>

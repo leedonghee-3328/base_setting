@@ -64,6 +64,10 @@ if (!function_exists('denyRedirect')) {
 if (!function_exists('authRedirect')) {
     function authRedirect()
     {
+        if (!request()->ajax() && request()->isMethod('GET')) {
+            session()->put('url.intended', request()->fullUrl());
+        }
+
         return errorRedirect('replace', 'auth');
     }
 }

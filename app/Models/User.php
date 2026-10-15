@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
-use Carbon\Carbon;
 
 class User extends Authenticatable
 {
@@ -28,120 +26,188 @@ class User extends Authenticatable
     ];
 
     protected $casts = [
+        'birthday' => 'date',
         'password_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',
-        'del_request_at' => 'datetime',
-        'login_at' => 'datetime',
-
-
+        'out_at' => 'datetime',
     ];
 
     protected static function booted()
     {
-        parent::boot();
-
         static::creating(function ($model) {
-            $model->timestamps = false; // updated_at 자동 생성 비활성화
-            $model->created_at = date('Y-m-d H:i:s'); // created_at 강제 생성
+            $model->timestamps = false;
+            if (empty($model->created_at)) {
+                $model->created_at = date('Y-m-d H:i:s');
+            }
         });
 
-//        static::created(function ($user) {
-//
-//        });
-
         static::deleting(function ($user) {
-            $user->timestamps = false; // 업데이트 시간 저장 안하려고 timestamps 값 false 로 변경
-            $user->del = 'Y';
-            $user->deleted_at = date('Y-m-d H:i:s');
-            $user->update();
-
-            $user->fees()->update(['del' => 'Y', 'deleted_at'=>date('Y-m-d H:i:s')]); // 회비 삭제 대신 상태 업데이트
-
-            $user->timestamps = true; // timestamps 다시 활성
+            $user->fees()->update(['del' => 'Y', 'deleted_at' => date('Y-m-d H:i:s')]);
         });
     }
 
     public function setByData($data)
     {
-        if (request()->route()->getName() != 'dbTransfer' /* 데이터 이전 작업아닐때 */){
+        $dataArr = is_array($data) ? $data : $data->all();
 
-            if(!empty($data->companyTel)){
-                $companyTel = implode("-", $data['companyTel']) ?? null;
-            }
-
-            if(empty($this->sid)) {
-                $this->id = $data['id'];
-                $this->password = Hash::make($data->password);
-                $this->password_at = now();
-            }
-
-        }else{
-///////////////////////DB이관////////////////////////////////////
-//            $this->sid = $data['sid'];
-////////////////////////DB이관///////////////////////////////////
+        if (array_key_exists('confirm', $dataArr) && !array_key_exists('confirm_yn', $dataArr)) {
+            $dataArr['confirm_yn'] = $dataArr['confirm'];
         }
 
-        if(!empty($data['level'])) $this->level = $data['level'] ?? null;
-        if(!empty($data['name_kr'])) $this->name_kr = $data['name_kr'] ?? null;
-        if(!empty($data['first_name'])) $this->first_name = $data['first_name'] ?? null;
-        if(!empty($data['last_name'])) $this->last_name = $data['last_name'] ?? null;
-        if(!empty($data['name_han'])) $this->name_han = $data['name_han'] ?? null;
-        if(!empty($data['is_national'])) $this->is_national = $data['is_national'] ?? null;
-        if(!empty($data['birth_date'])) $this->birth_date = $data['birth_date'] ?? null;
-        if(!empty($data['phone'])) $this->phone = $data['phone'] ?? null;
-        if(!empty($data['smsReception'])) $this->smsReception = $data['smsReception'] ?? null;
-        if(!empty($data['email'])) $this->email = $data['email'] ?? null;
-        if(!empty($data['emailReception'])) $this->emailReception = $data['emailReception'] ?? null;
+        if (empty($this->sid)) {
+            $this->uid = $dataArr['uid'] ?? ($dataArr['id'] ?? null);
+            if (!empty($dataArr['password'])) {
+                $this->password = Hash::make($dataArr['password']);
+                $this->password_at = now();
+                $this->imsi_password = 'N';
+            }
+            $this->level = $dataArr['level'] ?? 'W';
+            $this->confirm_yn = $dataArr['confirm_yn'] ?? 'N';
+            $this->is_admin = $dataArr['is_admin'] ?? 'N';
+        }
 
-        if(!empty($data['home_zipcode'])) $this->home_zipcode = $data['home_zipcode'] ?? null;
-        if(!empty($data['home_address'])) $this->home_address = $data['home_address'] ?? null;
-        if(!empty($data['home_address2'])) $this->home_address2 = $data['home_address2'] ?? null;
-        if(!empty($data['license_number'])) $this->license_number = $data['license_number'] ?? null;
-        if(!empty($data['major'])) $this->major = $data['major'] ?? null;
-        if(!empty($data['major_etc'])) $this->major_etc = $data['major_etc'] ?? null;
+        if (checkUrl() == 'admin') {
+            $this->applyAdminFields($dataArr);
+        }
 
-        if(!empty($data['special_number'])) $this->special_number = $data['special_number'] ?? null;
-        if(!empty($data['bun_number'])) $this->bun_number = $data['bun_number'] ?? null;
-        if(!empty($data['join_date'])) $this->join_date = $data['join_date'] ?? null;
-        if(!empty($data['graduate_date'])) $this->graduate_date = $data['graduate_date'] ?? null;
-        if(!empty($data['school'])) $this->school = $data['school'] ?? null;
-        if(!empty($data['position'])) $this->position = $data['position'] ?? null;
-
-        if(!empty($data['company_kr'])) $this->company_kr = $data['company_kr'] ?? null;
-        if(!empty($data['company_en'])) $this->company_en = $data['company_en'] ?? null;
-        if(!empty($data['company_zipcode'])) $this->company_zipcode = $data['company_zipcode'] ?? null;
-        if(!empty($data['company_address'])) $this->company_address = $data['company_address'] ?? null;
-        if(!empty($data['company_address2'])) $this->company_address2 = $data['company_address2'] ?? null;
-        if(!empty($data['companyTel'])) $this->companyTel = $companyTel ?? null;
-
-        if(!empty($data['memo'])) $this->memo = $data['memo'] ?? null;
+        $this->applyProfileFields($dataArr);
     }
 
+    public function scopeSignedUp($query)
+    {
+        return $query;
+    }
+
+    public function scopeActiveMember($query)
+    {
+        return $query->whereNull('out_at');
+    }
 
     public function fees()
     {
         return $this->hasMany(Fee::class, 'user_sid')->orderByDesc('year')->orderByDesc('sid');
     }
+
     public function lastFee()
     {
         return $this->hasOne(Fee::class, 'user_sid')->orderByDesc('year')->orderByDesc('sid')->limit('1');
     }
-    public function isLifeMember() // 종신회원
+
+    public function isLifeMember()
     {
-        return Fee::where(['user_sid'=>$this->sid, 'level'=>$this->level, 'category'=>'C', 'del'=>'N', 'payment_status'=>'Y'])->exists();
+        return Fee::where(['user_sid' => $this->sid, 'level' => $this->level, 'category' => 'C', 'del' => 'N', 'payment_status' => 'Y'])->exists();
     }
 
-//    public function addCustomData()
-//    {
-//        $user = $this;
-//        $user->getLevel = $this->getLevel();
-//        $user->isAge50OrOlder = false;
-//        if($this->gubun == 'N'){
-//            $user->isAge55OrOlder = self::isAge55OrOlder($this->birth);
-//        }
-//
-//        return $user;
-//    }
+    private function applyAdminFields(array $data): void
+    {
+        foreach (['level', 'gubun', 'confirm_yn', 'is_admin'] as $column) {
+            if (array_key_exists($column, $data)) {
+                $this->{$column} = $data[$column] == '' ? null : $data[$column];
+            }
+        }
+    }
+
+    private function applyProfileFields(array $data): void
+    {
+        foreach ($this->profileColumns() as $column) {
+            if (!array_key_exists($column, $data)) {
+                continue;
+            }
+            $this->{$column} = $data[$column] == '' ? null : $data[$column];
+        }
+
+        $this->applyRequestAliases($data);
+        $this->normalizeIntegerColumns();
+    }
+
+    private function normalizeIntegerColumns(): void
+    {
+        $columns = ['license_year', 'special_year'];
+
+        foreach (array_keys(getConfig('user')['education'] ?? []) as $code) {
+            $columns[] = $code.'_year';
+        }
+
+        foreach ($columns as $column) {
+            if ($this->{$column} == '' || $this->{$column} === null) {
+                continue;
+            }
+            $digits = preg_replace('/\D/', '', (string) $this->{$column});
+            $this->{$column} = $digits == '' ? null : $digits;
+        }
+    }
+
+    private function applyRequestAliases(array $data): void
+    {
+        if (!array_key_exists('name_eng', $data)) {
+            $eng = trim(($data['first_name'] ?? '') . ' ' . ($data['last_name'] ?? ''));
+            if ($eng != '') {
+                $this->name_eng = $eng;
+            }
+        }
+
+        if (array_key_exists('birthday', $data) || array_key_exists('birth_date', $data)) {
+            $this->birthday = self::normalizeDate($data['birthday'] ?? $data['birth_date']);
+        }
+
+        if (array_key_exists('smsReception', $data) && !array_key_exists('sms_yn', $data)) {
+            $this->sms_yn = $data['smsReception'] == '' ? null : $data['smsReception'];
+        }
+        if (array_key_exists('emailReception', $data) && !array_key_exists('mail_yn', $data)) {
+            $this->mail_yn = $data['emailReception'] == '' ? null : $data['emailReception'];
+        }
+        if (array_key_exists('company_kr', $data) && !array_key_exists('company_name', $data)) {
+            $this->company_name = $data['company_kr'] == '' ? null : $data['company_kr'];
+        }
+        if (!empty($data['companyTel']) && is_array($data['companyTel'])) {
+            $this->company_tel = implode('-', $data['companyTel']);
+        }
+        if (!empty($data['phone']) && is_array($data['phone'])) {
+            $this->phone = implode('-', $data['phone']);
+        }
+    }
+
+    private function profileColumns(): array
+    {
+        return array_merge([
+            'gubun', 'email', 'name_kr', 'name_eng', 'license_number', 'license_year',
+            'special_number', 'special_year', 'sex', 'phone', 'position', 'position_etc',
+            'company', 'company_name', 'company_zipcode', 'company_address', 'company_tel',
+            'company_fax', 'home_zipcode', 'home_address', 'home_tel', 'mail_pickup',
+        ], $this->educationColumns(), [
+            'origin_school', 'final_degree', 'major', 'experience', 'interest',
+            'sms_yn', 'mail_yn', 'unique_yn', 'search_yn',
+        ]);
+    }
+
+    private function educationColumns(): array
+    {
+        $columns = [];
+
+        foreach (array_keys(getConfig('user')['education'] ?? []) as $code) {
+            foreach (['university', 'depart', 'status', 'year'] as $field) {
+                $columns[] = $code.'_'.$field;
+            }
+        }
+
+        return $columns;
+    }
+
+    public static function normalizeDate($value): ?string
+    {
+        $value = trim((string) $value);
+        if ($value == '') {
+            return null;
+        }
+        if (preg_match('/^\d{8}$/', $value)) {
+            return substr($value, 0, 4) . '-' . substr($value, 4, 2) . '-' . substr($value, 6, 2);
+        }
+        if (preg_match('/^\d{4}-\d{2}-\d{2}/', $value)) {
+            return substr($value, 0, 10);
+        }
+
+        return null;
+    }
 }

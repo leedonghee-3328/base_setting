@@ -44,7 +44,7 @@
                                     회원등급
                                 </th>
                                 <td style="width: 355px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;line-height: 1.3;letter-spacing: -0.03em;">
-                                    {{ $userConfig['level'][$fee->user->level] ?? '' }}
+                                    {{ config('site.user.level')[$fee->level ?? ($fee->user->level ?? '')] ?? '' }}
                                 </td>
                             </tr>
                             <tr>
@@ -60,7 +60,7 @@
                                     아이디
                                 </th>
                                 <td style="width: 355px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;color: #444444;line-height: 1.3;letter-spacing: -0.03em;">
-                                    {{ $fee->user->id ?? '' }}
+                                    {{ $fee->user->uid ?? '' }}
                                 </td>
                             </tr>
                             <tr>
@@ -68,7 +68,7 @@
                                     근무처정보
                                 </th>
                                 <td style="width: 355px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;color: #444444;line-height: 1.3;letter-spacing: -0.03em;">
-                                    {{ $fee->user->company_kr ?? '' }}
+                                    {{ $fee->user->company_name ?? '' }}
                                 </td>
                             </tr>
                             <tr>
@@ -126,7 +126,7 @@
     </tr>
     <tr>
         <td>
-            <img src="{{ asset('assets/image/mail/mail_footer.jpg') }}" alt="{{ config('site.app.info.address') }} 전화 : {{ config('site.app.info.tel') }} | 팩스 : {{ config('site.app.info.fax') }} | E-mail : {{ config('site.app.info.email') }}. 사업자등록번호 : {{ config('site.app.info.business_number') }} | 상호 : {{ config('app.name') }}. © {{ config('site.app.info.copyright') ?: config('app.name') }}. All Rights Reserved." style="display: inline-block;border:0 none;vertical-align: top;" />
+            <img src="{{ asset('assets/image/mail/mail_footer.jpg') }}" alt="{{ config('site.app.info.address') }} 전화 : {{ config('site.app.info.tel') }} | 팩스 : {{ config('site.app.info.fax') }} | E-mail : {{ config('site.app.info.email') }}. 상호 : {{ config('app.name') }}. © {{ config('app.name') }}. All Rights Reserved." style="display: inline-block;border:0 none;vertical-align: top;" />
         </td>
     </tr>
     </tbody>

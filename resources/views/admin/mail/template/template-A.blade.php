@@ -43,7 +43,7 @@
 
     <tr>
         <td>
-            <img src="{{ asset('assets/image/mail/mail_footer.jpg') }}" alt="{{ config('site.app.info.address') }} 전화 : {{ config('site.app.info.tel') }} | 팩스 : {{ config('site.app.info.fax') }} | E-mail : {{ config('site.app.info.email') }}. 사업자등록번호 : {{ config('site.app.info.business_number') }} | 상호 : {{ config('app.name') }}. © {{ config('site.app.info.copyright') ?: config('app.name') }}. All Rights Reserved." style="display: inline-block;border:0 none;vertical-align: top;" />
+            <img src="{{ asset('assets/image/mail/mail_footer.jpg') }}" alt="{{ config('site.app.info.address') }} 전화 : {{ config('site.app.info.tel') }} | 팩스 : {{ config('site.app.info.fax') }} | E-mail : {{ config('site.app.info.email') }}. 상호 : {{ config('app.name') }}. © {{ config('app.name') }}. All Rights Reserved." style="display: inline-block;border:0 none;vertical-align: top;" />
         </td>
     </tr>
     </tbody>

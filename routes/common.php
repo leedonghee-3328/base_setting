@@ -26,6 +26,7 @@ Route::controller(\App\Http\Controllers\Controller::class)->prefix('common')->gr
 */
 Route::controller(\App\Http\Controllers\Board\BoardController::class)->middleware('board.check')->prefix('board/{code}')->group(function () {
     Route::get('/', 'index')->name('board');
+    Route::get('link/{sid}', 'link')->name('board.link');
     Route::get('view/{sid}', 'view')->name('board.view');
     Route::get('upsert/{sid?}', 'upsert')->name('board.upsert');
     Route::post('data', 'data')->name('board.data');

@@ -70,10 +70,10 @@
         <tbody>
         @forelse($list ?? [] as $row)
             <tr data-sid="{{ $row->sid }}">
-                <td>{{ $row->id }}</td>
+                <td>{{ $row->uid }}</td>
                 <td>{{ $userConfig['level'][$row->level ?? ''] ?? '' }}</td>
                 <td>{{ $row->name_kr ?? '' }}</td>
-                <td>{{ $row->company_kr ?? '' }}</td>
+                <td>{{ $row->company_name ?? '' }}</td>
                 <td>
                     <a href="javascript:void(0);" class="btn btn-small color-type2 user-select">
                         선택

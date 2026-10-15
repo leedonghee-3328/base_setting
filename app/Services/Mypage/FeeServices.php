@@ -21,10 +21,13 @@ class FeeServices extends AppServices
 {
     public function listService(Request $request)
     {
-        $this->data['user'] = thisUser();
-        $this->data['list'] = $this->data['user']->fees; // 전체 회비내역
-        $this->data['lastFee'] = $this->data['user']->lastFee; // 가장 최근 회비
-        $this->data['isLifeMember'] = $this->data['user']->isLifeMember(); // 종신회원 체크
+        $user = thisUser();
+        $this->feeConfig = getConfig('fee');
+        $this->data['user'] = $user;
+        $this->data['list'] = $this->feeRows($user->fees);
+        $this->data['lastFee'] = $user->lastFee;
+        $this->data['isLifeMember'] = $user->isLifeMember();
+        $this->data['feeGuide'] = (new AuthServices())->feeGuide();
 
         return $this->data;
     }
@@ -47,8 +50,75 @@ class FeeServices extends AppServices
         $this->data['title_arr'] = $title_arr;
         $this->data['price_arr'] = $price_arr;
         $this->data['tot_price'] = $tot_price;
+        $this->data['payMethod'] = $this->payMethod($request->method);
+        $this->data['feeSid'] = $request->sid ?? 0;
 
         return $this->data;
+    }
+
+    private function feeRows($list): array
+    {
+        $rows = [];
+        foreach ($list as $row) {
+            $rows[] = $this->feeRow($row);
+        }
+
+        return $rows;
+    }
+
+    private function feeRow($row): array
+    {
+        $status = $row->payment_status ?? 'N';
+
+        return [
+            'sid' => $row->sid,
+            'year' => $row->year,
+            'category' => $this->feeConfig['category'][$row->category ?? ''] ?? '',
+            'price' => $row->price ?? 0,
+            'payable' => $status == 'N',
+            'pay_text' => $this->feePayText($row),
+            'tid' => $row->tid ?? '',
+            'receipt' => in_array($status, $this->feeConfig['receipt_status'] ?? []),
+            'status_label' => $this->feeConfig['payment_status'][$status] ?? '',
+            'status_class' => $status == 'Y' ? 'blue' : ($status == 'N' ? 'red' : ''),
+        ];
+    }
+
+    private function feePayText($row): string
+    {
+        $method = $row->payment_method ?? '';
+        if ($method == 'F') {
+            return $this->feeConfig['payment_method']['F'] ?? '';
+        }
+        if (($row->payment_status ?? '') != 'Y') {
+            return '';
+        }
+
+        $label = $this->feeConfig['payment_method'][$method] ?? '';
+        $paidAt = $this->feePaidAt($row->payment_date ?? '');
+        if ($label == '' || $paidAt == '') {
+            return $label;
+        }
+
+        return $label.' / '.$paidAt;
+    }
+
+    private function feePaidAt($paymentDate): string
+    {
+        if (empty($paymentDate) || !isValidTimestamp($paymentDate)) {
+            return '';
+        }
+
+        return date('Y.m.d', strtotime($paymentDate));
+    }
+
+    private function payMethod($method): string
+    {
+        if (!in_array($method, ['C', 'B'])) {
+            return '';
+        }
+
+        return $method;
     }
     public function receiptService(Request $request)
     {
@@ -59,8 +129,9 @@ class FeeServices extends AppServices
         $fee_list = Fee::where([
             'tid' => $request->tid,
             'user_sid' => thisPK(),
-            'payment_status' => 'Y',
-        ])->get();
+        ])->whereIn('payment_status', $this->feeConfig['receipt_status'] ?? [])->get();
+
+        $this->countReceiptPrint($fee_list);
 
         $this->data['fee_list'] = $fee_list;
 
@@ -72,8 +143,20 @@ class FeeServices extends AppServices
         }
         $this->data['target_category'] = implode(',',$target_category);
         $this->data['target_price'] = $target_price;
+        $this->data['doc_no'] = 'Fee_receipt';
 
         return $this->data;
+    }
+
+    private function countReceiptPrint($feeList): void
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasColumn((new Fee())->getTable(), 'print_count')) {
+            return;
+        }
+
+        foreach ($feeList as $fee) {
+            $fee->increment('print_count');
+        }
     }
 
 

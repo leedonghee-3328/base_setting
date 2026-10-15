@@ -28,7 +28,7 @@
                             <div class="form-tit"><strong class="required">*</strong> 회원 아이디</div>
                             <div class="form-con">
                                 <div class="form-group has-btn">
-                                    <input type="text" id="id_span" class="form-item" value="{{ $user->id ?? '' }}" disabled>
+                                    <input type="text" id="id_span" class="form-item" value="{{ $user->uid ?? '' }}" disabled>
                                 </div>
                             </div>
                         </li>
@@ -47,7 +47,7 @@
                         <li>
                             <div class="form-tit">근무처 정보</div>
                             <div class="form-con">
-                                <span id="company_span">{{ $user->company_kr ?? ''  }}</span>
+                                <span id="company_span">{{ $user->company_name ?? ''  }}</span>
                             </div>
                         </li>
                     @else
@@ -55,7 +55,7 @@
                             <div class="form-tit"><strong class="required">*</strong> 회원 아이디</div>
                             <div class="form-con">
                                 <div class="form-group has-btn">
-                                    <input type="text" id="id_span" class="form-item" value="{{ $fee->user->id ?? '' }}" disabled>
+                                    <input type="text" id="id_span" class="form-item" value="{{ $fee->user->uid ?? '' }}" disabled>
                                     @if(empty($fee->sid))
                                         <a href="{{ route('member.popup.search') }}" class="btn btn-small color-type2 call-popup" data-width="1200" data-name="user-search">
                                             회원선택
@@ -79,7 +79,7 @@
                         <li>
                             <div class="form-tit">근무처 정보</div>
                             <div class="form-con">
-                                <span id="company_span">{{ empty($fee) ? '' : $fee->user->company_kr }}</span>
+                                <span id="company_span">{{ empty($fee) ? '' : $fee->user->company_name }}</span>
                             </div>
                         </li>
                     @endif

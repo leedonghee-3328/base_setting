@@ -55,21 +55,17 @@ class FeeServices extends AppServices
         }
 
         if ($level) {
-            $query->whereHas('user', function ($q) use($level) {
-                $q->where('level', $level);
-            });
+            $query->where('level', $level);
         }
         if ($name_kr) {
             $query->whereHas('user', function ($q) use($name_kr) {
                 $q->where('name_kr', 'like', "%{$name_kr}%")
-                    ->orWhere('first_name', 'like', "%{$name_kr}%")
-                    ->orWhere('last_name', 'like', "%{$name_kr}%")
-                    ->orWhere('name_han', 'like', "%{$name_kr}%");
+                    ->orWhere('name_eng', 'like', "%{$name_kr}%");
             });
         }
         if ($id) {
             $query->whereHas('user', function ($q) use($id) {
-                $q->where('id', 'like', "%{$id}%");
+                $q->where('uid', 'like', "%{$id}%");
             });
         }
         if ($request->license_number) {
@@ -155,8 +151,7 @@ class FeeServices extends AppServices
         $fee_list = Fee::where([
             'tid' => $request->tid,
             'user_sid' => $user_sid,
-            'payment_status' => 'Y',
-        ])->get();
+        ])->whereIn('payment_status', $this->feeConfig['receipt_status'] ?? [])->get();
 
         $this->data['fee_list'] = $fee_list;
 
@@ -168,6 +163,7 @@ class FeeServices extends AppServices
         }
         $this->data['target_category'] = implode(',',$target_category);
         $this->data['target_price'] = $target_price;
+        $this->data['doc_no'] = 'Fee_receipt';
 
         return $this->data;
     }
@@ -223,9 +219,9 @@ class FeeServices extends AppServices
             /**
              * tid가 없는 상태인데 넣으려할때 random값 넣기
              */
-            if(empty($fee->tid) && $request->payment_status == 'Y'){
+            if (empty($fee->tid) && in_array($request->payment_status, ['Y', 'E'])) {
                 $random = substr(Str::uuid(), 0, 15);
-                $fee->tid='admin'.$random;
+                $fee->tid = 'admin'.$random;
             }
             $fee->timestamps = false; // updated_at 자동 갱신 비활성화
             $fee->update();
@@ -253,10 +249,15 @@ class FeeServices extends AppServices
             /**
              * tid가 없는 상태인데 넣으려할때 random값 넣기
              */
-            if($request->payment_status == 'Y'){
+            if ($request->payment_status == 'Y') {
                 $random = substr(Str::uuid(), 0, 15);
-                $fee->tid='admin'.$random;
-            }else{
+                $fee->tid = 'admin'.$random;
+            } elseif ($request->payment_status == 'E') {
+                if (empty($fee->tid)) {
+                    $fee->tid = 'admin'.substr(Str::uuid(), 0, 15);
+                }
+                $fee->payment_date = null;
+            } else {
                 $fee->tid = null;
                 $fee->payment_date = null;
             }

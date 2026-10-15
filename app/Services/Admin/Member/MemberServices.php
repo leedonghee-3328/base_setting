@@ -33,40 +33,40 @@ class MemberServices extends AppServices
         $license_number = $request->license_number;
         $company = $request->company;
 
-        $query = User::where('create_status','Y')->where(['del'=>'N', 'del_request'=>'N'])->orderByDesc('sid'); // 삭제 제외 전체 회원 (승인 & 미승인)
+        $query = User::activeMember()->orderByDesc('sid');
 
         switch ($memberCase) {
-            case 'levelN' : // 대기자(미승인)
+            case 'levelW' : // 대기자(미승인)
                 $excelName = '대기자(미승인)';
-                $query = User::where('create_status','Y')->where(['del'=>'N', 'del_request'=>'N'])->where('level', 'N')->orderByDesc('created_at');
+                $query = User::activeMember()->where('level', 'W')->orderByDesc('created_at');
                 break;
             case 'levelA' : // 정회원
                 $excelName = '정회원';
-                $query = User::where('create_status','Y')->where(['del'=>'N', 'del_request'=>'N'])->where('level', 'A')->orderByDesc('created_at');
+                $query = User::activeMember()->where('level', 'A')->orderByDesc('created_at');
                 break;
             case 'levelB' : // 준회원
                 $excelName = '준회원';
-                $query = User::where('create_status','Y')->where(['del'=>'N', 'del_request'=>'N'])->where('level', 'B')->orderByDesc('created_at');
+                $query = User::activeMember()->where('level', 'B')->orderByDesc('created_at');
                 break;
             case 'levelC' : // 특별회원
                 $excelName = '특별회원';
-                $query = User::where('create_status','Y')->where(['del'=>'N', 'del_request'=>'N'])->where('level', 'C')->orderByDesc('created_at');
+                $query = User::activeMember()->where('level', 'C')->orderByDesc('created_at');
                 break;
             case 'levelD' : // 명예회원
                 $excelName = '명예회원';
-                $query = User::where('create_status','Y')->where(['del'=>'N', 'del_request'=>'N'])->where('level', 'D')->orderByDesc('created_at');
+                $query = User::activeMember()->where('level', 'D')->orderByDesc('created_at');
                 break;
             case 'withdraw' : // 탈퇴회원
                 $excelName = '탈퇴회원';
-                $query = User::where('create_status','Y')->where('del_request', 'Y')->orderByDesc('created_at');
+                $query = User::whereNotNull('out_at')->orderByDesc('created_at');
                 break;
             case 'elimination' : // 삭제회원
                 $excelName = '삭제회원';
-                $query = User::onlyTrashed()->where('create_status','Y')->where('del', 'Y')->orderByDesc('created_at');
+                $query = User::onlyTrashed()->signedUp()->orderByDesc('created_at');
                 break;
             case 'admin' : // 관리자
                 $excelName = '관리자';
-                $query = User::where('create_status','Y')->where(['del'=>'N', 'del_request'=>'N'])->where('is_admin', 'Y')->orderByDesc('created_at');
+                $query = User::activeMember()->where('is_admin', 'Y')->orderByDesc('created_at');
                 break;
         }
 
@@ -74,19 +74,17 @@ class MemberServices extends AppServices
             $query->where('level', $level);
         }
         if ($confirm) {
-            $query->where('confirm', $confirm);
+            $query->where('confirm_yn', $confirm);
         }
 
         if ($name_kr) {
             $query->where(function ($q) use($name_kr) {
                 $q->where('name_kr', 'like', "%{$name_kr}%")
-                    ->orWhere('first_name', 'like', "%{$name_kr}%")
-                    ->orWhere('last_name', 'like', "%{$name_kr}%")
-                    ->orWhere('name_han', 'like', "%{$name_kr}%");
+                    ->orWhere('name_eng', 'like', "%{$name_kr}%");
             });
         }
         if ($id) {
-            $query->where('id', 'like', "%{$id}%");
+            $query->where('uid', 'like', "%{$id}%");
         }
 
         if ($email) {
@@ -105,8 +103,8 @@ class MemberServices extends AppServices
 
         if ($company) {
             $query->where(function ($q) use($company) {
-                $q->where('company_kr', 'like', "%{$company}%")
-                    ->orWhere('company_en', 'like', "%{$company}%");
+                $q->where('company_name', 'like', "%{$company}%")
+                    ->orWhere('company', 'like', "%{$company}%");
             });
         }
 
@@ -124,7 +122,7 @@ class MemberServices extends AppServices
         $this->data['memberCase'] = empty($memberCase) ? [] : ['case' => $memberCase];
 
         // 레벨별 카운트
-        $this->data['levelCnt'] = User::where('create_status','Y')->get('level')->groupBy('level')
+        $this->data['levelCnt'] = User::signedUp()->get('level')->groupBy('level')
             ->map(function ($group) {
                 return $group->count();
             });
@@ -136,25 +134,25 @@ class MemberServices extends AppServices
          * 준회원: 회원등급이 준회원인 list (탈퇴회원 / 삭제회원 제외)
          * 특별회원: 회원등급이 특별회원인 list (탈퇴회원 / 삭제회원 제외)
          * 명예회원: 회원등급이 명예회원인 list (탈퇴회원 / 삭제회원 제외)
-         * 탈퇴회원 : 사용자 > 마이페이지 > 회원탈퇴 메뉴에서 탈퇴 완료한 list (del_request = 'Y')
-         * 삭제회원 : 관리자 > 회원관리에서 관리자가 직접 삭제한 사용자 list (del = 'Y')
+         * 탈퇴회원 : 탈퇴일이 있는 list (out_at)
+         * 삭제회원 : 관리자 > 회원관리에서 관리자가 직접 삭제한 사용자 list (deleted_at)
          */
 
         // 전체 유저 수 카운트
-        $this->data['levelCnt']['total'] = User::where('create_status','Y')->count();
+        $this->data['levelCnt']['total'] = User::signedUp()->count();
         // 탈퇴(요청)회원 카운트
-        $this->data['levelCnt']['withdraw'] = User::withTrashed()->where('create_status','Y')->where(['del_request'=>'Y'])->count();
+        $this->data['levelCnt']['withdraw'] = User::whereNotNull('out_at')->count();
         // 삭제회원 카운트
-        $this->data['levelCnt']['elimination'] = User::withTrashed()->where('create_status','Y')->where(['del'=>'Y'])->count();
+        $this->data['levelCnt']['elimination'] = User::onlyTrashed()->signedUp()->count();
         // 어드민회원 카운트
-        $this->data['levelCnt']['admin'] = User::withTrashed()->where('create_status','Y')->where(['is_admin'=>'Y'])->count();
+        $this->data['levelCnt']['admin'] = User::withTrashed()->signedUp()->where('is_admin', 'Y')->count();
 
         return $this->data;
     }
 
     public function upsertService(Request $request)
     {
-        $this->data['user'] = User::withTrashed()->where('create_status','Y')->findOrFail($request->sid);
+        $this->data['user'] = User::withTrashed()->signedUp()->findOrFail($request->sid);
         $this->data['captcha'] = (new CommonServices())->captchaMakeService();
 
         return $this->data;
@@ -166,28 +164,22 @@ class MemberServices extends AppServices
         $keyword = $request->keyword;
 
         if (!empty($field) && !empty($keyword)) {
-            $query = User::where('create_status','Y')->orderByDesc('sid'); // 삭제 제외 전체 회원 (승인 & 미승인)
+            $query = User::signedUp()->orderByDesc('sid');
 
             switch ($field) {
                 case 'id':
-                    $query->where('id', 'like', "%{$keyword}%");
+                    $query->where('uid', 'like', "%{$keyword}%");
                     break;
 
                 case 'name':
                     $query->where(function ($q) use ($keyword) {
                         $q->where('name_kr', 'like', "%{$keyword}%")
-                            ->orWhere('name_han', 'like', "%{$keyword}%")
-                            ->orWhere('first_name', 'like', "%{$keyword}%")
-                            ->orWhere('last_name', 'like', "%{$keyword}%");
+                            ->orWhere('name_eng', 'like', "%{$keyword}%");
                     });
                     break;
 
                 case 'company':
-                    $query->where('company', 'like', "%{$keyword}%");
-                    $query->where(function ($q) use ($keyword) {
-                        $q->where('company_kr', 'like', "%{$keyword}%")
-                            ->orWhere('company_en', 'like', "%{$keyword}%");
-                    });
+                    $query->where('company_name', 'like', "%{$keyword}%");
                     break;
 
             }
@@ -249,8 +241,8 @@ class MemberServices extends AppServices
                     $this->feeSetting($user->sid, $request->level);
                 }
             }
-            if($user->confirm != $request->confirm){
-                $user->confirm = $request->confirm;
+            if($user->confirm_yn != $request->confirm){
+                $user->confirm_yn = $request->confirm;
 
                 if($request->confirm == 'Y'){
                     // 메일 발송
@@ -337,8 +329,7 @@ class MemberServices extends AppServices
             $user = User::findOrFail($request->sid);
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
-            $user->del_request = 'N';
-            $user->del_request_at = null;
+            $user->out_at = null;
             $user->update();
 
 //            Fee::onlyTrashed()->where('user_sid', $user->sid)->restore(); // 회비 복구
@@ -366,6 +357,8 @@ class MemberServices extends AppServices
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
             $user->password = Hash::make($reset_pw);
+            $user->password_at = date('Y-m-d H:i:s');
+            $user->imsi_password = 'Y';
             $user->update();
 
             $this->dbCommit('관리자 회원 비밀번호 초기화');
@@ -387,7 +380,7 @@ class MemberServices extends AppServices
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
 
-            $user->confirm = $request->value;
+            $user->confirm_yn = $request->value;
             $user->update();
 
             if($request->value == 'Y'){

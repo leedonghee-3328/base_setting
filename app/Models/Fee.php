@@ -79,6 +79,7 @@ class Fee extends Model
 
         if (empty($this->sid)) {
             $this->user_sid = $data['user_sid'];
+            $this->level = $this->levelAtCreate($data);
         }
 
         $this->sDate = empty($data['sDate']) ? $this->makeSDATE() : $data['sDate'];
@@ -87,7 +88,6 @@ class Fee extends Model
 
         $this->year = $data['year'];
 
-        $this->level = $data['level'];
         $this->category = $data['category'];
         $this->price = $data['price'] ?? 0;
         $this->payment_method = $data['payment_method'] ?? null;
@@ -96,6 +96,18 @@ class Fee extends Model
         $this->depositor = $data['depositor'] ?? null;
         $this->deposit_date = $data['deposit_date'] ?? null;
         $this->memo = $data['memo'] ?? null;
+    }
+
+    private function levelAtCreate($data): ?string
+    {
+        if (!empty($data['level'])) {
+            return $data['level'];
+        }
+        if (empty($data['user_sid'])) {
+            return null;
+        }
+
+        return User::find($data['user_sid'])->level ?? null;
     }
 
     public function user()

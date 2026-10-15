@@ -16,8 +16,31 @@ class ViewShareMenu
      */
     public function handle(Request $request, Closure $next)
     {
+        $menuHref = function ($item) use (&$menuHref) {
+            if (!empty($item['route']) && \Illuminate\Support\Facades\Route::has($item['route'])) {
+                $href = route($item['route'], $item['param'] ?? []);
+            } else {
+                $href = !empty($item['url']) ? $item['url'] : 'javascript:;';
+            }
+
+            if ($href == 'javascript:;' && !empty($item['child'])) {
+                foreach ($item['child'] as $child) {
+                    if (!empty($child['continue'])) {
+                        continue;
+                    }
+                    $childHref = $menuHref($child);
+                    if ($childHref != 'javascript:;') {
+                        return $childHref;
+                    }
+                }
+            }
+
+            return $href;
+        };
+
         view()->share([
             'menu' => config('site.menu-' . checkUrl()) ?? [],
+            'menuHref' => $menuHref,
         ]);
 
         return $next($request);

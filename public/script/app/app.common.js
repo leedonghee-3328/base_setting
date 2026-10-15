@@ -129,6 +129,7 @@ const callDatePicker = () => {
             enableSeconds:false,
             altFormat: 'Y-m-d',
             dateFormat : "Y-m-d",
+            allowInput: !$(v).is('[readonly]'),
         });
     });
 

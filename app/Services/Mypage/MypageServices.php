@@ -2,6 +2,7 @@
 
 namespace App\Services\Mypage;
 
+use App\Models\Fee;
 use App\Models\User;
 use App\Services\AppServices;
 use App\Services\CommonServices;
@@ -23,23 +24,95 @@ class MypageServices extends AppServices
 
     public function upsertService(Request $request)
     {
-        $this->data['user'] = thisUser();
-        $this->data['gubun'] = $this->data['user']->gubun ?? '';
+        $user = thisUser();
+        $this->data['user'] = $user;
+        $this->data['gubun'] = $user->gubun ?? '';
+        $this->data['isRegular'] = substr((string) ($user->gubun ?? ''), 0, 1) == 'A';
+        $this->data['feeGuide'] = (new AuthServices())->feeGuide();
         $this->data['captcha'] = (new CommonServices())->captchaMakeService();
 
         return $this->data;
     }
 
-    public function certiService(Request $request)
+    public function memberSearchService(Request $request)
     {
-        $this->data['user'] = thisUser();
+        if (!$this->canSearchMembers(thisUser())) {
+            return errorRedirect(
+                'replace',
+                '회원 승인과 당해년도 연회비 완납 또는 평생회비 납부 후 이용할 수 있습니다.',
+                route('mypage.intro')
+            );
+        }
+
+        $field = $request->field ?? 'name';
+        if (!in_array($field, ['name', 'company', 'email'])) {
+            $field = 'name';
+        }
+
+        $keyword = trim((string) ($request->keyword ?? ''));
+        $this->data['field'] = $field;
+        $this->data['keyword'] = $keyword;
+        $this->data['searched'] = false;
+        $this->data['list'] = null;
+
+        if (!$request->exists('keyword')) {
+            return $this->data;
+        }
+
+        if (mb_strlen($keyword) < 1) {
+            setFlashData(['msg' => '검색어는 최소 1글자 이상 입력해주세요.']);
+            return $this->data;
+        }
+
+        $this->data['searched'] = true;
+        $this->data['list'] = setListSeq(
+            $this->memberSearchQuery($field, $keyword)->paginate(10)->appends($request->query())
+        );
+
         return $this->data;
     }
 
-    public function bookmarkService(Request $request)
+    private function canSearchMembers(User $user): bool
     {
-        $this->data['user'] = thisUser();
-        return $this->data;
+        if (($user->confirm_yn ?? '') != 'Y') {
+            return false;
+        }
+
+        $paidAnnual = Fee::where([
+            'user_sid' => $user->sid,
+            'category' => 'B',
+            'year' => date('Y'),
+            'payment_status' => 'Y',
+            'del' => 'N',
+        ])->exists();
+
+        if ($paidAnnual) {
+            return true;
+        }
+
+        return Fee::where([
+            'user_sid' => $user->sid,
+            'category' => 'C',
+            'payment_status' => 'Y',
+            'del' => 'N',
+        ])->exists();
+    }
+
+    private function memberSearchQuery(string $field, string $keyword)
+    {
+        $like = '%'.addcslashes($keyword, '%_\\').'%';
+        $query = User::activeMember()->where('search_yn', 'Y');
+
+        if ($field == 'company') {
+            return $query->where(function ($row) use ($like) {
+                $row->where('company_name', 'like', $like)
+                    ->orWhere('company_address', 'like', $like);
+            })->orderBy('name_kr')->orderBy('sid');
+        }
+
+        $column = $field == 'email' ? 'email' : 'name_kr';
+
+        return $query->where($column, 'like', $like)->orderBy('name_kr')->orderBy('sid');
     }
 
     public function dataAction(Request $request)
@@ -183,8 +256,7 @@ class MypageServices extends AppServices
         $this->transaction();
 
         try {
-            $user->del_request = 'Y'; /*삭제요청*/
-            $user->del_request_at = date('Y-m-d H:i:s');
+            $user->out_at = date('Y-m-d H:i:s');
             $user->update();
 
             if (auth('admin')->check() && (auth('admin')->id() == auth('web')->id())) {

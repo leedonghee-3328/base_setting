@@ -1,78 +1,62 @@
 @extends('layouts.web-layout')
 
-@section('addStyle')
-@endsection
-
 @section('contents')
-    @include('layouts.include.sub-menu-wrap')
+	@include('layouts.include.sub-menu-wrap')
 
-    <article class="sub-contents">
-                        <div class="sub-conbox inner-layer">
-                            <div class="confirm-wrap">
-                                <form id="forget-frm" action="" method="post" data-case="check-pw">
-                                    <input type="hidden" name="user_sid" value="{{ $user->sid ?? 0 }}" readonly>
-                                    <fieldset>
-                                        <legend class="hide">비밀번호 확인</legend>
-                                        <div class="confirm-info-box">
-                                            <img src="/assets/image/sub/img_confirm.png" alt="">
-                                            <p>
-                                                안전한 개인정보 확인을 위하여 <br>
-                                                접속하신 계정의 <span class="highlights">비밀번호를</span> 입력해주시기 바랍니다.
-                                            </p>
-                                        </div>
-                                        <ul class="write-wrap">
-                                            <li>
-                                                <div class="form-tit">아이디</div>
-                                                <div class="form-con">
-                                                    {{ $user->id ?? '' }}
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div class="form-tit">비밀번호</div>
-                                                <div class="form-con">
-                                                    <input type="password" name="password" id="password" class="form-item">
-                                                </div>
-                                            </li>
-                                        </ul>
-                                        <div class="btn-wrap text-center">
-                                            <a href="{{ route('main') }}" class="btn btn-type1 color-type4 ">취소</a>
-                                            <a href="javascript:$('#forget-frm').submit();" class="btn btn-type1 color-type1">확인</a>
-                                        </div>
-                                    </fieldset>
-                                </form>
-                            </div>
-                        </div>
-                    </article>
+	<article class="sub-contents">
+		<div class="sub-conbox inner-layer">
+			<div class="write-form-wrap">
+				<form id="forget-frm" action="" method="post" onsubmit="return false;" data-case="check-pw">
+					<input type="hidden" name="user_sid" value="{{ $user->sid ?? 0 }}" readonly>
+					<fieldset>
+						<legend class="hide">개인정보 관리</legend>
+						<div class="myinfo-form">
+							<div class="text-conbox text-center">
+								<img src="{{ asset('assets/image/sub/ic_myinfo01.png') }}" alt="">
+								<p>
+									안전한 개인정보 확인을 위하여 <br>
+									접속하신 계정의 비밀번호를 입력해주시기 바랍니다.
+								</p>
+							</div>
+							<div class="write-wrap">
+								<ul>
+									<li>
+										<div class="form-tit">아이디</div>
+										<div class="form-con">{{ $user->uid ?? '' }}</div>
+									</li>
+									<li>
+										<div class="form-tit">비밀번호</div>
+										<div class="form-con">
+											<input type="password" name="password" id="password" class="form-item">
+										</div>
+									</li>
+								</ul>
+							</div>
+							<div class="btn-wrap text-center">
+								<a href="{{ route('mypage.intro') }}" class="btn btn-type1 color-type1">취소</a>
+								<button type="submit" class="btn btn-type1 color-type2">확인</button>
+							</div>
+						</div>
+					</fieldset>
+				</form>
+			</div>
+		</div>
+	</article>
 @endsection
 
 @section('addScript')
-    <script>
-        const frm = '#forget-frm';
-        const dataUrl = '{{ route('mypage.data') }}';
+	<script>
+		const frm = '#forget-frm';
+		const dataUrl = '{{ route('mypage.data') }}';
 
-        defaultVaildation();
-
-        $(frm).validate({
-            rules: {
-                password: {
-                    isEmpty: true,
-                },
-            },
-            messages: {
-                password: {
-                    isEmpty: '비밀번호를 입력해주세요.',
-                },
-
-            },
-            submitHandler: function () {
-                boardSubmit();
-            }
-        });
-
-        const boardSubmit = () => {
-            let ajaxData = newFormData(frm);
-            callMultiAjax(dataUrl, ajaxData);
-        }
-
-    </script>
+		$(document).on('submit', frm, function () {
+			if (isEmpty($('#password').val())) {
+				alert('비밀번호를 입력해주세요.');
+				$('#password').focus();
+				return false;
+			}
+			callMultiAjax(dataUrl, newFormData(frm));
+			return false;
+		});
+	</script>
 @endsection

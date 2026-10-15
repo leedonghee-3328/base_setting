@@ -1,111 +1,129 @@
 <header id="header" class="js-header">
-    <div class="header-wrap inner-layer">
-        <ul class="sns-menu">
-            <li><a href="#n"><img src="/assets/image/common/ic_insta.png" alt="인스타그램"></a></li>
-            <li><a href="#n"><img src="/assets/image/common/ic_facebook.png" alt="페이스북"></a></li>
-            <li><a href="#n"><img src="/assets/image/common/ic_youtube.png" alt="유튜브"></a></li>
-        </ul>
-        <h1 class="header-logo">
-            <a href="/"><img src="/assets/image/common/h1_logo.png" alt="{{ config('app.name') }}"></a>
-        </h1>
+	<div class="util-menu-wrap">
+		<div class="inner-layer">
+			<div class="util-search-conbox">
+				<form action="" method="get" onsubmit="return false;">
+					<fieldset>
+						<legend class="hide">검색</legend>
+						<input type="text" name="keyword" class="form-item util-search" placeholder="검색어를 입력하세요.">
+						<button type="submit" class="btn-search"><span class="hide">검색</span></button>
+					</fieldset>
+				</form>
+				@if(!empty($menu['main']['M9']))
+					<a href="{{ $menuHref($menu['main']['M9']) }}" class="btn btn-small">{{ $menu['main']['M9']['name'] }}</a>
+				@endif
+			</div>
+			<div class="util-menu-conbox">
+				<ul class="util-menu type-sns">
+					<li><a href="#n" class="btn facebook">FACEBOOK</a></li>
+					<li><a href="#n" class="btn youtube">YOUTUBE</a></li>
+					<li><a href="#n" class="btn eng">ENGLISH</a></li>
+				</ul>
+				<ul class="util-menu type-join">
+					@guest('web')
+						<li><a href="{{ route('join') }}" class="btn join">회원가입</a></li>
+						<li><a href="{{ route('login') }}" class="btn login">로그인</a></li>
+					@endguest
+					@auth('web')
+						<li><a href="{{ route('mypage.intro') }}" class="btn mypage">마이페이지</a></li>
+						<li><a href="javascript:logout();" class="btn logout">로그아웃</a></li>
+					@endauth
+				</ul>
+			</div>
+		</div>
+	</div>
 
-        <ul class="util-menu">
-                <li class="lang"><a href="#n">ENGLISH</a></li>
-            @if(thisAuth()->check())
-                <li class="lang"><a href="javascript:logout();">LOGOUT</a></li>
-{{--                <li class="lang"><a href="">MYPAGE</a></li>--}}
-            @else
-                <li class="login"><a href="{{ route('login') }}">LOGIN</a></li>
-                <li class="signup"><a href="{{ route('join',['step'=>'1']) }}">회원가입 안내</a></li>
-            @endif
-            @auth('admin')
-                <li class="admin"><a href="{{ rtrim(config('app.url'), '/') }}/admin">ADMIN</a></li>
-            @endauth
-        </ul>
+	<div id="dim" class="js-dim"></div>
+	<div class="header-wrap inner-layer">
+		<h1 class="header-logo">
+			<a href="{{ route('main') }}"><img src="{{ asset('assets/image/common/h1_logo.png') }}" alt="대한청각학회"></a>
+		</h1>
+		<nav id="gnb">
+			<div class="m-gnb-header">
+				<div class="m-header-logo">
+					<a href="{{ route('main') }}"><img src="{{ asset('assets/image/common/h1_logo.png') }}" alt="대한청각학회"></a>
+				</div>
+				<ul class="util-menu cf">
+					<li class="eng"><a href="#n">ENGLISH</a></li>
+					@guest('web')
+						<li class="login"><a href="{{ route('login') }}">로그인</a></li>
+						<li class="join"><a href="{{ route('join') }}">회원가입</a></li>
+					@endguest
+					@auth('web')
+						<li class="logout"><a href="javascript:logout();">로그아웃</a></li>
+						<li class="mypage"><a href="{{ route('mypage.intro') }}">마이페이지</a></li>
+					@endauth
+				</ul>
+				@auth('admin')
+					<a href="{{ config('app.url') }}/admin" class="btn util-btn-admin" target="_blank">대한청각학회 관리자 페이지 이동 <span class="icon ml-10"><i class="fa-solid fa-chevron-right"></i></span></a>
+				@endauth
+			</div>
+			<div class="gnb-wrap inner-layer">
+				<ul class="gnb js-gnb">
+					@foreach($menu['main'] as $key => $val)
+						@continue(!empty($val['continue']) || in_array($key, ['M8', 'M9']))
+						<li>
+							<a href="{{ $menuHref($val) }}" @if(!empty($val['blank'])) target="_blank" rel="noopener" @endif>{{ $val['name'] }}</a>
+							@if(!empty($menu['sub'][$key]))
+								<ul @if($key == 'M5') class="type-wide-depth" @endif>
+									@if($key == 'M5')<li><ul>@endif
+									@foreach($menu['sub'][$key] as $sVal)
+										@continue(!empty($sVal['continue']))
+										<li>
+											<a href="{{ $menuHref($sVal) }}" @if(!empty($sVal['blank'])) target="_blank" rel="noopener" @endif>{{ $sVal['name'] }}</a>
+										</li>
+									@endforeach
+									@if($key == 'M5')</ul></li>@endif
+								</ul>
+							@endif
+						</li>
+					@endforeach
+				</ul>
+			</div>
+			<button type="button" class="btn btn-menu-close js-btn-menu-close"><span class="hide">메뉴 닫기</span></button>
+		</nav>
+		<button type="button" class="btn btn-menu-open sitemmap js-btn-sitemap-open">
+			<span class="line"></span>
+			<span class="line"></span>
+			<span class="line"></span>
+		</button>
+		<button type="button" class="btn btn-menu-open mo-gnb js-btn-menu-open">
+			<span class="line"></span>
+			<span class="line"></span>
+			<span class="line"></span>
+		</button>
+	</div>
 
-        <button type="button" class="btn btn-menu-open js-btn-menu-open" title="메뉴 열기">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-    </div>
-
-    <div id="dim" class="js-dim"></div>
-    <nav id="gnb">
-        <div class="m-gnb-header">
-            <ul class="util-menu">
-                @if(thisAuth()->check())
-                    <li class="logout"><a href="javascript:logout();"><img src="/assets/ko/assets/image/common/ic_util_logout.png" alt="">LOGOUT</a></li>
-                @else
-                    <li class="login"><a href="{{ route('login') }}">LOGIN</a></li>
-                    <li class="signup"><a href="{{ route('join',['step'=>'1']) }}">회원가입 안내</a></li>
-                @endif
-                @auth('admin')
-                    <li class="admin"><a href="{{ rtrim(config('app.url'), '/') }}/admin">ADMIN</a></li>
-                @endauth
-
-            </ul>
-        </div>
-
-        <div class="gnb-wrap inner-layer">
-            <ul class="gnb js-gnb">
-                @foreach($menu['main'] as $key => $val)
-                    @if($val['continue']) @continue @endif
-                    <li >
-                        <a href="{{ empty($val['url']) ? route($val['route'], $val['param']) : $val['url'] }}" ><span>{!! $val['name'] !!}</span></a>
-
-                        @if(!empty($menu['sub'][$key]))
-                            <ul>
-                            @foreach($menu['sub'][$key] ?? [] as $sKey => $sVal)
-                                @if($sVal['continue']) @continue @endif
-                                <li><a href="{{ empty($sVal['url']) ? route($sVal['route'], $sVal['param']) : $sVal['url'] }}" target="{{ $sVal['blank'] ? '_blank' : '' }}" >{!! $sVal['name'] !!}</a></li>
-                            @endforeach
-                            </ul>
-                        @endif
-                    </li>
-                @endforeach
-            </ul>
-
-            <button type="button" class="btn btn-allmenu js-allmenu-open" title="전체메뉴">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-
-        <ul class="sns-menu">
-            <li class="lang"><a href="#n">ENGLISH</a></li>
-            <li><a href="#n"><img src="/assets/image/common/ic_insta.png" alt="인스타그램"></a></li>
-            <li><a href="#n"><img src="/assets/image/common/ic_facebook.png" alt="페이스북"></a></li>
-            <li><a href="#n"><img src="/assets/image/common/ic_youtube.png" alt="유튜브"></a></li>
-        </ul>
-
-        <button type="button" class="btn btn-menu-close js-btn-menu-close"><span class="hide">메뉴 닫기</span></button>
-
-    </nav>
+	<div id="sitemap" class="popup-wrap" style="display: none;">
+		<div class="popup-contents">
+			<div class="popup-conbox inner-layer">
+				<div class="popup-contit-wrap">
+					<h2 class="sitemap-tit">SITE MAP</h2>
+				</div>
+				<div class="popup-con">
+					<ul class="sitemap-menu">
+						@foreach($menu['main'] as $key => $val)
+							@continue(!empty($val['continue']) || in_array($key, ['M8', 'M9']))
+							<li>
+								<a href="{{ $menuHref($val) }}" @if(!empty($val['blank'])) target="_blank" rel="noopener" @endif>{{ $val['name'] }}</a>
+								@if(!empty($menu['sub'][$key]))
+									<ul>
+										@foreach($menu['sub'][$key] as $sVal)
+											@continue(!empty($sVal['continue']))
+											<li>
+												<a href="{{ $menuHref($sVal) }}" @if(!empty($sVal['blank'])) target="_blank" rel="noopener" @endif>{{ $sVal['name'] }}</a>
+											</li>
+										@endforeach
+									</ul>
+								@endif
+							</li>
+						@endforeach
+					</ul>
+				</div>
+			</div>
+			<button type="button" class="btn btn-pop-close js-btn-sitemap-close">
+				<span class="hide">팝업 닫기</span>
+			</button>
+		</div>
+	</div>
 </header>
-
-<article id="allmenu" class="js-allmenu">
-    <div class="allmenu-wrap inner-layer">
-        <h3 class="tit">전체 메뉴</h3>
-        <ul>
-            @foreach($menu['main'] as $key => $val)
-                @if($val['continue']) @continue @endif
-                <li >
-                    <a href="{{ empty($val['url']) ? route($val['route'], $val['param']) : $val['url'] }}" ><span>{!! $val['name'] !!}</span></a>
-
-                    @if(!empty($menu['sub'][$key]))
-                        <ul>
-                            @foreach($menu['sub'][$key] ?? [] as $sKey => $sVal)
-                                @if($sVal['continue']) @continue @endif
-                                <li><a href="{{ empty($sVal['url']) ? route($sVal['route'], $sVal['param']) : $sVal['url'] }}" target="{{ $sVal['blank'] ? '_blank' : '' }}" >{!! $sVal['name'] !!}</a></li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </li>
-            @endforeach
-        </ul>
-        <button type="button" class="btn btn-allmenu-close js-allmenu-close"><span class="hide">메뉴 닫기</span></button>
-    </div>
-</article>
