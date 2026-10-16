@@ -25,12 +25,13 @@ class BoardPopup extends Model
     {
         if (empty($this->sid)) {
             $this->bsid = $b_sid;
-            $this->user_sid = thisPK() ?? 0;
+            $this->u_sid = thisPK() ?? 0;
         }
 
         $popup_select = $data['popup_select'];
         $popup_detail = $data['popup_detail'] ?? 'N';
         $popup_contents = ($popup_select == '1') ? $data['contents'] : $data['popup_contents'];
+        $popup_skin = $data['popup_skin'] ?? 'A';
 
         $this->width = $data['width'];
         $this->height = $data['height'];
@@ -38,7 +39,7 @@ class BoardPopup extends Model
         $this->position_y = $data['position_y'];
         $this->popup_sDate = $data['popup_sDate'];
         $this->popup_eDate = $data['popup_eDate'];
-        $this->popup_skin = $data['popup_skin'];
+        $this->popup_skin = ($popup_skin == 'none') ? 'N' : substr($popup_skin, 0, 1);
         $this->popup_link = ($popup_detail === 'N') ? null : $data['popup_link'];
         $this->popup_detail = $popup_detail;
         $this->popup_select = $popup_select;

@@ -1429,6 +1429,19 @@
         height: 100%;
         font-size: 14px;
     }
+    
+    /* Type 3 */
+    .sub-tab-menu.type3 {
+        max-width: 85%;
+        margin: 0 auto;
+    }
+    .sub-tab-menu.type3 > li {
+        max-width: unset;
+    }
+    .sub-tab-menu.type3 > li > a {
+        height: 100%;
+        font-size: 14px;
+    }
 
     /* 사전등록 탭타입 */
     .sub-tab-menu:has(li.full) {

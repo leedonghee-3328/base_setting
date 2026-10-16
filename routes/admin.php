@@ -16,7 +16,7 @@ Route::controller(\App\Http\Controllers\Admin\Main\MainController::class)->group
 
 // M1 member
 Route::controller(\App\Http\Controllers\Admin\Member\MemberController::class)->prefix('member')->group(function () {
-    Route::get('/{case?}', 'index')->where('case', 'levelW|levelA|levelB|levelC|levelD|withdraw|elimination|admin')->name('member');
+    Route::get('/{case?}', 'index')->where('case', 'admin|levelW|levelA|levelB|out')->name('member');
     Route::get('upsert/{sid}', 'upsert')->name('member.upsert');
     Route::get('popup/search', 'popupSearch')->name('member.popup.search');
     

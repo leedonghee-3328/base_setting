@@ -210,6 +210,31 @@ class Board extends Model
         return $this->hasOne(BoardPopup::class, 'bsid');
     }
 
+    public static function activePopups()
+    {
+        $except = [];
+        foreach ($_COOKIE as $key => $val) {
+            if (strpos($key, 'board-popup-') === 0 && $val == 'done') {
+                $except[] = (int) str_replace('board-popup-', '', $key);
+            }
+        }
+
+        $today = now()->format('Y-m-d');
+
+        return self::with(['popups', 'files'])
+            ->where('popup', 'Y')
+            ->where('hide', 'N')
+            ->whereHas('popups', function ($query) use ($today) {
+                $query->where('popup_sDate', '<=', $today)
+                    ->where('popup_eDate', '>=', $today);
+            })
+            ->when($except, function ($query) use ($except) {
+                $query->whereNotIn('sid', $except);
+            })
+            ->orderByDesc('sid')
+            ->get();
+    }
+
     public function downloadUrl($field) // 게시판 첨부 파일 다운로드
     {
         return route('download', [

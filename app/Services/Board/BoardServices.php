@@ -631,9 +631,10 @@ class BoardServices extends AppServices
 		];
 
 		$this->data['preview'] = true;
+		$this->data['rolling'] = false;
 
 		return $this->returnJsonData('append', [
-			$this->ajaxActionHtml('body', view("common.board.popup.template{$popupSkin}", $this->data)->render()),
+			$this->ajaxActionHtml('body', view('common.board.popup.preview', $this->data)->render()),
 		]);
 	}
 

@@ -48,7 +48,7 @@
 										@endif
 									</ul>
 								</div>
-								@if(auth('web')->check() && (thisUser()->is_admin ?? '') == 'Y')
+								@if(auth('web')->check() && isAdmin())
 									<div class="btn-admin text-right">
 										<a href="{{ route('hospital.write', ['sid' => $row->sid]) }}" class="btn btn-modify"><span class="hide">수정</span></a>
 										<button type="button" class="btn btn-delete" data-sid="{{ $row->sid }}"><span class="hide">삭제</span></button>

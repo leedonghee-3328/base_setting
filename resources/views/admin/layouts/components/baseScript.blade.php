@@ -1,8 +1,8 @@
 {{-- Scripts --}}
 <script src="/assets/js/jquery-3.7.1.min.js"></script>
-<script src="/assets/js/jquery-ui.min.js"></script>
-<script src="/assets/js/admin.common.js"></script>
-<script src="/assets/js/slick.min.js"></script>
+<script src="/assets_admin/js/jquery-ui.min.js"></script>
+<script src="/assets_admin/js/slick.min.js"></script>
+<script src="/assets_admin/js/common.js"></script>
 
 <script src="{{ asset('plugins/moment/js/moment.min.js') }}"></script>
 <script src="{{ asset('plugins/crypto-js/crypto-js.min.js') }}"></script>

@@ -25,6 +25,9 @@
 						<li><a href="{{ route('login') }}" class="btn login">로그인</a></li>
 					@endguest
 					@auth('web')
+						@if(isAdmin())
+							<li><a href="{{ config('site.app.admin.url') }}" class="btn admin" target="_blank" rel="noopener">관리자</a></li>
+						@endif
 						<li><a href="{{ route('mypage.intro') }}" class="btn mypage">마이페이지</a></li>
 						<li><a href="javascript:logout();" class="btn logout">로그아웃</a></li>
 					@endauth
@@ -54,8 +57,10 @@
 						<li class="mypage"><a href="{{ route('mypage.intro') }}">마이페이지</a></li>
 					@endauth
 				</ul>
-				@auth('admin')
-					<a href="{{ config('app.url') }}/admin" class="btn util-btn-admin" target="_blank">대한청각학회 관리자 페이지 이동 <span class="icon ml-10"><i class="fa-solid fa-chevron-right"></i></span></a>
+				@auth('web')
+					@if(isAdmin())
+						<a href="{{ config('site.app.admin.url') }}" class="btn util-btn-admin" target="_blank" rel="noopener">대한청각학회 관리자 페이지 이동 <span class="icon ml-10"><i class="fa-solid fa-chevron-right"></i></span></a>
+					@endif
 				@endauth
 			</div>
 			<div class="gnb-wrap inner-layer">

@@ -70,7 +70,7 @@ if (!function_exists('thisLevel')) {
 if (!function_exists('isAdmin')) {
     function isAdmin(): bool
     {
-        return ((thisUser()->is_admin ?? '') === 'Y');
+        return (thisUser()->level ?? '') == 'M';
     }
 }
 

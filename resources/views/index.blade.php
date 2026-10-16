@@ -7,3 +7,7 @@
 		</div>
 	</article>
 @endsection
+
+@section('popup')
+	@include('common.board.popup.rolling-popup', ['list' => $boardPopupList ?? collect()])
+@endsection

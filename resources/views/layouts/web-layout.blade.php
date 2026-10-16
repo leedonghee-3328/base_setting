@@ -21,6 +21,8 @@
 
 @include('layouts.components.spinner')
 
+@yield('popup')
+
 {{--addScript--}}
 @yield('addScript')
 </body>

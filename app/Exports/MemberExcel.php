@@ -137,8 +137,8 @@ class MemberExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithE
             $data->journalKor ?? '',
             $data->journalEng ?? '',
             $data->memo ?? '',
-            !empty($data->created_at) ? $data->created_at->format('Y-m-d') : '',
-            !empty($data->updated_at) ? $data->updated_at->format('Y-m-d') : '',
+            !empty($data->created_at) ? $data->created_at->format('Y-m-d H:i:s') : '',
+            $data->hasEditedAt() ? $data->updated_at->format('Y-m-d H:i:s') : '',
         ];
     }
 

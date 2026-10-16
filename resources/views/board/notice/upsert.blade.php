@@ -291,7 +291,7 @@
                                                 <div class="radio-wrap cst">
                                                     @foreach($boardConfig['options']['popup_skin'] as $key => $val)
                                                         <div class="radio-group">
-                                                            <input type="radio" name="popup_skin" id="popup_skin_{{ $key }}" value="{{ $key }}" {{ (($popup->popup_skin ?? 'none') == $key) ? 'checked' : '' }}>
+                                                            <input type="radio" name="popup_skin" id="popup_skin_{{ $key }}" value="{{ $key }}" {{ (($popup->popup_skin ?? 'none') == $key || ($key == 'none' && ($popup->popup_skin ?? '') == 'N')) ? 'checked' : '' }}>
                                                             <label for="popup_skin_{{ $key }}">{{ $val }}</label>
                                                         </div>
                                                     @endforeach
@@ -603,6 +603,7 @@
                 // if ($('.pop-layer').length > 0) {
                 //     $('.pop-layer').remove();
                 // }
+                $('.popup-wrap.preview').remove();
                 ajaxData.append('case', 'popup-preview');
                 ajaxData.append('contents', tinymce.get('contents').getContent());
                 ajaxData.append('popup_contents', tinymce.get('popup_contents').getContent());

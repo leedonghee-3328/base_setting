@@ -153,6 +153,6 @@ class HospitalServices extends AppServices
 
 	private function isSiteAdmin(): bool
 	{
-		return auth('web')->check() && (thisUser()->is_admin ?? '') == 'Y';
+		return auth('web')->check() && isAdmin();
 	}
 }

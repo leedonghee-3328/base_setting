@@ -258,6 +258,7 @@ class MypageServices extends AppServices
         try {
             $user->out_at = date('Y-m-d H:i:s');
             $user->update();
+            \App\Models\UserOut::requestFrom($user);
 
             if (auth('admin')->check() && (auth('admin')->id() == auth('web')->id())) {
                 auth('admin')->logout();

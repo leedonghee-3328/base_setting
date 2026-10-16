@@ -103,7 +103,6 @@ class AuthServices extends AppServices
             $user->setByData($request);
             $user->level = 'W';
             $user->confirm_yn = 'N';
-            $user->is_admin = 'N';
             $user->save();
 
             return $user;
