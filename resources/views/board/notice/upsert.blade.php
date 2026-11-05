@@ -318,27 +318,6 @@
                                         </li>
 
                                         <li class="popupBox" style="display: {{ $popupDisplay }}">
-                                            <div class="form-tit">팝업 사이즈</div>
-
-                                            <div class="form-con">
-                                                <div class="form-group-text">
-                                                    <span class="text">사이즈 :</span>
-                                                    <input type="text" name="width" id="width" class="form-item w-10p" value="{{ $popup->width ?? '600' }}" maxlength="4" onlyNumber>
-                                                    <span class="text">X</span>
-                                                    <input type="text" name="height" id="height" class="form-item w-10p" value="{{ $popup->height ?? '500' }}" maxlength="4" onlyNumber>
-                                                </div>
-                                                <div class="form-group-text mt-10">
-                                                    <span class="text">위치 : 위에서</span>
-                                                    <input type="text" name="position_y" id="position_y" class="form-item w-10p" value="{{ $popup->position_y ?? '0' }}" maxlength="4" onlyNumber>
-                                                    <span class="text">px, 왼쪽에서</span>
-                                                    <input type="text" name="position_x" id="position_x" class="form-item w-10p" value="{{ $popup->position_x ?? '0' }}" maxlength="4" onlyNumber>
-                                                    <span class="text">px</span>
-                                                </div>
-
-                                            </div>
-                                        </li>
-
-                                        <li class="popupBox" style="display: {{ $popupDisplay }}">
                                             <div class="form-tit">팝업 자세히 보기</div>
 
                                             <div class="form-con">
@@ -571,15 +550,8 @@
                     return;
                 }
 
-                if (parseInt($("#width").val()) < popupMinWidth) {
-                    alert(`${popupMinWidth} 이상 입력해주세요.`);
-                    $('#width').focus();
-                    return;
-                }
-
-                if (parseInt($("#height").val()) < popupMinHeight) {
-                    alert(`${popupMinHeight} 이상 입력해주세요.`);
-                    $('#height').focus();
+                if ($('input[name=popup_skin]:checked').val() == 'none') {
+                    alert('팝업 템플릿이 없습니다.');
                     return;
                 }
 
@@ -633,15 +605,6 @@
             // 팝업 옵션정보 체크
             $.validator.addMethod('popupCheckEmpty', function(value, element) {
                 return $(`input[name='${element.name}']:checked`).length > 0
-            });
-
-            // 팝업 사이즈 체크
-            $.validator.addMethod('popupSize', function(value, element) {
-                const size = (element.name === 'width')
-                    ? popupMinWidth
-                    : popupMinHeight;
-
-                return (parseInt(uncomma(value)) >= size);
             });
 
             // 팝업 자세히보기 링크 체크
@@ -717,36 +680,6 @@
                 popup_select: {
                     popupCheckEmpty: true,
                 },
-                width: {
-                    popupIsEmpty: {
-                        depends: function(element) {
-                            return $("input[name='popup']:checked").val()==='Y';
-                        },
-                    },
-                    popupSize: {
-                        depends: function(element) {
-                            return $("input[name='popup']:checked").val()==='Y';
-                        },
-                    },
-                },
-                height: {
-                    popupIsEmpty: {
-                        depends: function(element) {
-                            return $("input[name='popup']:checked").val()==='Y';
-                        },
-                    },
-                    popupSize: {
-                        depends: function(element) {
-                            return $("input[name='popup']:checked").val()==='Y';
-                        },
-                    },
-                },
-                position_x: {
-                    popupIsEmpty: true,
-                },
-                position_y: {
-                    popupIsEmpty: true,
-                },
                 popup_detail: {
                     popupCheckEmpty: true,
                 },
@@ -818,20 +751,6 @@
                 },
                 popup_select: {
                     popupCheckEmpty: '팝업 내용을 선택해주세요.',
-                },
-                width: {
-                    popupIsEmpty: '팝업 가로 사이즈를 입력해주세요.',
-                    popupSize: (popupMinWidth + ' 이상 입력해주세요.'),
-                },
-                height: {
-                    popupIsEmpty: '팝업 세로 사이즈를 입력해주세요.',
-                    popupSize: (popupMinHeight + ' 이상 입력해주세요.'),
-                },
-                position_x: {
-                    popupIsEmpty: '팝업 위에서 위치를 입력해주세요.',
-                },
-                position_y: {
-                    popupIsEmpty: '팝업 왼쪽에서 위치를 입력해주세요.',
                 },
                 popup_detail: {
                     popupCheckEmpty: '팝업 자세히 보기를 선택해주세요.',

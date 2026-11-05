@@ -17,6 +17,9 @@ class BoardCheck
     public function handle(Request $request, Closure $next)
     {
         $code = $request->code; // 게시판 code
+        if ($code == 'member-job') {
+            return redirect(str_replace('/board/member-job', '/board/job', $request->fullUrl()));
+        }
         $config = getConfig('board')[$code] ?? null; // 게시판 config
 
         if (is_null($config)) {

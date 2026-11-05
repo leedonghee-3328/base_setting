@@ -15,132 +15,147 @@ use Illuminate\Support\Facades\DB;
  */
 class StatServices extends AppServices
 {
-    public function indexService(Request $request)
-    {
-        $year = $request->year ?? now()->year;
-        $month = $request->month ?? now()->format('m');
-        $day = $request->day ?? (now()->format('Ym') === ($year . $month) ? now()->format('d') : '01');
+	// 방문 통계
+	public function indexService(Request $request)
+	{
+		$year = $request->year ?? now()->year;
+		$month = $request->month ?? now()->format('m');
+		$day = $request->day ?? (now()->format('Ym') === ($year . $month) ? now()->format('d') : '01');
 
-        // 월별 데이터
-        $monthData = Counter::selectRaw("
-                SUM(hit) AS hit, 
-                SUM(page) AS page, 
-                LPAD(MONTH(created_at), 2, '0') AS month
-            ")
-            ->whereYear('created_at', $year)
-            ->groupBy(DB::raw('MONTH(created_at)'))
-            ->get()
-            ->keyBy('month');
+		// 월별 데이터
+		$monthData = Counter::selectRaw("
+				SUM(hit) AS hit, 
+				SUM(page) AS page, 
+				LPAD(MONTH(created_at), 2, '0') AS month
+			")
+			->whereYear('created_at', $year)
+			->groupBy(DB::raw('MONTH(created_at)'))
+			->get()
+			->keyBy('month');
 
-        // 일별 데이터
-        $dayData = Counter::selectRaw("
-                SUM(hit) AS hit, 
-                SUM(page) AS page, 
-                LPAD(DAY(created_at), 2, '0') AS day
-            ")
-            ->whereYear('created_at', $year)
-            ->whereMonth('created_at', $month)
-            ->groupBy(DB::raw('DAY(created_at)'))
-            ->get()
-            ->keyBy('day');
+		// 일별 데이터
+		$dayData = Counter::selectRaw("
+				SUM(hit) AS hit, 
+				SUM(page) AS page, 
+				LPAD(DAY(created_at), 2, '0') AS day
+			")
+			->whereYear('created_at', $year)
+			->whereMonth('created_at', $month)
+			->groupBy(DB::raw('DAY(created_at)'))
+			->get()
+			->keyBy('day');
 
-        // 시간별 데이터 (그래프)
-        $graphData = Referer::selectRaw("
-                COUNT(sid) AS cnt, 
-                LPAD(HOUR(created_at), 2, '0') AS hour
-            ")
-            ->whereYear('created_at', $year)
-            ->whereMonth('created_at', $month)
-            ->whereDay('created_at', $day)
-            ->groupBy(DB::raw('HOUR(created_at)'))
-            ->get()
-            ->keyBy('hour');
+		// 시간별 데이터 (그래프)
+		$graphData = Referer::selectRaw("
+				COUNT(sid) AS cnt, 
+				LPAD(HOUR(created_at), 2, '0') AS hour
+			")
+			->whereYear('created_at', $year)
+			->whereMonth('created_at', $month)
+			->whereDay('created_at', $day)
+			->groupBy(DB::raw('HOUR(created_at)'))
+			->get()
+			->keyBy('hour');
 
-        $this->data['year'] = $year;
-        $this->data['month'] = $month;
-        $this->data['day'] = $day;
-        $this->data['daysInMonth'] = Carbon::createFromDate($year, $month)->daysInMonth;
+		$this->data['year'] = $year;
+		$this->data['month'] = $month;
+		$this->data['day'] = $day;
+		$this->data['daysInMonth'] = Carbon::createFromDate($year, $month)->daysInMonth;
 
-        $this->data['stat'] = [
-            'graph' => $graphData,
-            'month' => $monthData,
-            'day' => $dayData,
-        ];
+		$this->data['stat'] = [
+			'graph' => $graphData,
+			'month' => $monthData,
+			'day' => $dayData,
+		];
 
-        return $this->data;
-    }
+		return $this->data;
+	}
 
-    public function refererService(Request $request)
-    {
-        $year = $request->year ?? date('Y');
-        $month = $request->month ?? date('m');
-        $day = $request->day ?? '';
+	// 유입 경로 목록
+	public function refererService(Request $request)
+	{
+		$year = $request->year ?? date('Y');
+		$month = $request->month ?? date('m');
+		$day = $request->day ?? '';
 
-        $query = empty($day)
-            ? Referer::whereYear('created_at', $year)->whereMonth('created_at', $month)
-            : Referer::whereYear('created_at', $year)->whereMonth('created_at', $month)->whereDay('created_at', $day);
+		$query = empty($day)
+			? Referer::whereYear('created_at', $year)->whereMonth('created_at', $month)
+			: Referer::whereYear('created_at', $year)->whereMonth('created_at', $month)->whereDay('created_at', $day);
 
-        if ($request->search && $request->keyword) {
-            $query->where($request->search, 'LIKE', "%{$request->keyword}%");
-        }
+		$searchFields = ['referer', 'keyword', 'ip'];
+		if (in_array($request->search, $searchFields, true) && $request->filled('keyword')) {
+			$query->where($request->search, 'LIKE', '%' . trim((string) $request->keyword) . '%');
+		}
 
-        if ($request->sort) {
-            $query->orderBy($request->sort, ($request->orderby ?? 'DESC'));
-        }
+		$sortMap = [
+			'sid' => 'sid',
+			'ip' => 'ip',
+			'search' => 'browser',
+			'keyword' => 'keyword',
+			'os' => 'platform',
+			'agent' => 'browser',
+		];
+		$sort = $sortMap[$request->sort] ?? 'sid';
+		$order = $request->orderby == 'asc' ? 'asc' : 'desc';
+		$query->orderBy($sort, $order);
 
-        $list = $query->paginate($request->recnum ?? 10);
+		$recnums = array_map('strval', array_keys(getConfig('stat')['recnum']));
+		$recnum = in_array((string) $request->recnum, $recnums, true) ? (int) $request->recnum : 10;
 
-        $this->data['list'] = setListSeq($list);
-        $this->data['year'] = $year;
-        $this->data['month'] = $month;
-        $this->data['day'] = $day;
+		$list = $query->paginate($recnum)->appends($request->query());
 
-        return $this->data;
-    }
+		$this->data['list'] = setListSeq($list);
+		$this->data['year'] = $year;
+		$this->data['month'] = $month;
+		$this->data['day'] = $day;
 
-    public function setCountService()
-    {
-        $ip = request()->ip();
-        $cookie_ip = request()->cookie('mylogip');
+		return $this->data;
+	}
 
-        if (request()->server('HTTP_REFERER') && $cookie_ip == $ip) {
-//            Counter::whereDate('created_at', now()->toDateString())->increment('page');
-        } else {
-            if (is_null($cookie_ip)) {
-//                $this->setCounter();
-//                $this->setReferer();
-            }
-        }
+	// 방문 수 기록
+	public function setCountService()
+	{
+		$ip = request()->ip();
+		$cookie_ip = request()->cookie('mylogip');
 
-        setcookie('mylogip', $ip, 0, '/');
-    }
+		if (request()->headers->get('referer') && $cookie_ip == $ip) {
+			Counter::whereDate('created_at', now()->toDateString())->increment('page');
+		} elseif (is_null($cookie_ip)) {
+			$this->setCounter();
+			$this->setReferer();
+		}
 
-    private function setCounter()
-    {
-        $counter = Counter::whereDate('created_at', now()->toDateString())->first();
+		cookie()->queue(cookie('mylogip', $ip, 0));
+	}
 
-        if (is_null($counter)) {
-            $counter = new Counter();
-            $counter->setByData();
-            $counter->save();
-        } else {
-            $counter->increment('hit');
-            $counter->increment('page');
-        }
-    }
+	// 일별 방문 수 증가
+	private function setCounter()
+	{
+		$counter = Counter::whereDate('created_at', now()->toDateString())->first();
 
-    private function setReferer()
-    {
-        $referer = new Referer();
-        $referer->setByData();
-        $referer->save();
-    }
+		if (is_null($counter)) {
+			$counter = new Counter();
+			$counter->setByData();
+			$counter->save();
+		} else {
+			$counter->increment('hit');
+			$counter->increment('page');
+		}
+	}
 
-    public function dataAction(Request $request)
-    {
-        switch ($request->case) {
-            default:
-                return notFoundRedirect();
-        }
-    }
+	// 유입 경로 저장
+	private function setReferer()
+	{
+		$referer = new Referer();
+		$referer->setByData();
+		$referer->save();
+	}
+
+	public function dataAction(Request $request)
+	{
+		switch ($request->case) {
+			default:
+				return notFoundRedirect();
+		}
+	}
 }

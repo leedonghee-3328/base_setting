@@ -63,10 +63,25 @@
 												<div id="plupload"></div>
 											</div>
 										</li>
+										@if(($board->files_count ?? 0) > 0)
+											<li>
+												<div class="form-tit">첨부파일</div>
+												<div class="form-con">
+													@foreach($board->files as $key => $file)
+														<div style="display: flex; align-items: center">
+															<input type="checkbox" name="plupload_file_del[]" id="plupload_file_del{{ $key }}" value="{{ $file->sid }}">
+															<label for="plupload_file_del{{ $key }}" style="margin-left: 0.3rem; margin-right: 0.5rem;"> 삭제 - </label>
+															<a href="{{ $file->downloadUrl() }}">{{ $file->filename }}</a>
+															<span style="margin-left: 0.3rem;">(다운 : {{ number_format($file->download) }})</span>
+														</div>
+													@endforeach
+												</div>
+											</li>
+										@endif
 									</ul>
 								</div>
 								<div class="btn-wrap text-center">
-									<a href="{{ route('board', ['code' => $code]) }}" class="btn btn-board btn-cancel">취소</a>
+									<a href="{{ !empty($board->sid) ? route('board.view', ['code' => $code, 'sid' => $board->sid]) : route('board', ['code' => $code]) }}" class="btn btn-board btn-cancel">취소</a>
 									<button type="submit" class="btn btn-board btn-write">{{ empty($board->sid) ? '등록' : '수정' }}</button>
 								</div>
 							</fieldset>
@@ -84,7 +99,7 @@
 		$(document).on('click', '.btn-cancel', function (e) {
 			e.preventDefault();
 			if (confirm('작성을 취소하시겠습니까?')) {
-				location.replace('{{ route('board', ['code' => $code]) }}');
+				location.replace('{{ !empty($board->sid) ? route('board.view', ['code' => $code, 'sid' => $board->sid]) : route('board', ['code' => $code]) }}');
 			}
 		});
 		$(document).on('change', '#thumbnail', function () {

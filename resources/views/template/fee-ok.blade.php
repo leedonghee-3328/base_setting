@@ -94,7 +94,7 @@
                                     최종 결제일
                                 </th>
                                 <td style="width: 355px;padding: 10px 15px;border-top: 1px solid #dddddd;border-bottom: 1px solid #dddddd;border-left: 1px solid #dddddd;font-family: 'Malgun Gothic', '맑은고딕', '돋움', 'dotum', 'Arial', sans-serif;font-size: 14px;color: #444444;line-height: 1.3;letter-spacing: -0.03em;">
-                                    {{ !empty($fee->payment_date) ? $fee->payment_date : '' }}
+									{{ isValidTimestamp($fee->payment_date ?? null) ? $fee->payment_date->format('Y-m-d') : '' }}
                                 </td>
                             </tr>
                             </tbody>

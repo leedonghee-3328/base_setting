@@ -66,10 +66,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 35px 0;
+    padding: 20px 0;
 }
 .header-logo > a img{
-    height: 33px;
+    height: 50px;
 }
 .user-info{
     display: inline-block;
@@ -442,7 +442,7 @@
 }
 
 .sch-form-wrap{
-    margin-bottom: 100px;
+    margin-bottom: 20px;
 }
 .list-contop *{
     display: inline-block;
@@ -472,6 +472,11 @@
     font-size: 1.4rem;
     line-height: 1.1;
     word-break: break-word;
+}
+.list-table .btn-admin img{
+    width: 27px;
+    height: 27px;
+    vertical-align: middle;
 }
 .list-table .checkbox-wrap label,
 .list-table .radio-wrap label{

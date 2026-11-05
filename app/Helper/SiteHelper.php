@@ -179,9 +179,16 @@ if (!function_exists('priceKo')) {
 if (!function_exists('isValidTimestamp')) {
     function isValidTimestamp($timestamp)
     {
+        if ($timestamp instanceof DateTimeInterface) {
+            return (int) $timestamp->format('Y') > 0;
+        }
+        if ($timestamp === null || trim((string) $timestamp) == '') {
+            return false;
+        }
+
         try {
-            $date = new DateTime($timestamp);
-            return $date && $date->format('Y-m-d') !== '-0001-11-30';
+            $date = new DateTime((string) $timestamp);
+            return (int) $date->format('Y') > 0;
         } catch (Exception $e) {
             return false;
         }

@@ -10,21 +10,12 @@
 
 		<div class="sub-tab-wrap">
 			<ul class="sub-tab-menu cf">
-				<li class="{{ request()->case == 'admin' ? 'on' : '' }}">
-					<a href="{{ route('member', ['case' => 'admin']) }}">관리자</a>
-				</li>
-				<li class="{{ request()->case == 'levelW' ? 'on' : '' }}">
-					<a href="{{ route('member', ['case' => 'levelW']) }}">대기자</a>
-				</li>
-				<li class="{{ request()->case == 'levelA' ? 'on' : '' }}">
-					<a href="{{ route('member', ['case' => 'levelA']) }}">정회원</a>
-				</li>
-				<li class="{{ request()->case == 'levelB' ? 'on' : '' }}">
-					<a href="{{ route('member', ['case' => 'levelB']) }}">준회원</a>
-				</li>
-				<li class="{{ request()->case == 'out' ? 'on' : '' }}">
-					<a href="{{ route('member', ['case' => 'out']) }}">탈퇴·삭제회원</a>
-				</li>
+				@foreach($userConfig['list_case'] as $key => $item)
+					@php $case = $key == 'all' ? '' : $key; @endphp
+					<li class="{{ (request()->case ?? '') == $case ? 'on' : '' }}">
+						<a href="{{ $case == '' ? route('member') : route('member', ['case' => $case]) }}">{{ $item['name'] }}</a>
+					</li>
+				@endforeach
 			</ul>
 		</div>
 
@@ -111,38 +102,56 @@
 			</fieldset>
 		</form>
 
-		<div class="table-wrap mb-50">
-			<table class="cst-table abs-info-table">
-				<colgroup>
-					<col style="width: calc(100% / 7);">
-					<col style="width: calc(100% / 7);">
-					<col style="width: calc(100% / 7);">
-					<col style="width: calc(100% / 7);">
-					<col style="width: calc(100% / 7);">
-					<col style="width: calc(100% / 7);">
-					<col style="width: calc(100% / 7);">
-				</colgroup>
-
+		<div class="table-wrap mb-50" style="margin-top: 10px;">
+			<table class="cst-table list-table">
+				<caption class="hide">인원 통계</caption>
 				<thead>
 					<tr>
-						<th>구분</th>
-						<th>전체회원<br>(탈퇴/삭제 회원 제외)</th>
-						<th>대기자</th>
-						<th>정회원</th>
-						<th>준회원</th>
-						<th>탈퇴·삭제회원</th>
-						<th>관리자</th>
+						<th colspan="7" scope="col">
+							통계
+							<button type="button" class="btn btn-small btn-line color-type17" id="member-stat-toggle" style="padding: 4px 10px; margin-left: 10px; font-size: 1.2rem; vertical-align: middle;">열기</button>
+						</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<td>인원수</td>
-						<td><a href="{{ route('member') }}">{{ number_format($levelCnt['total']) }}</a></td>
-						<td><a href="{{ route('member', ['case' => 'levelW']) }}">{{ number_format($levelCnt['W'] ?? 0) }}</a></td>
-						<td><a href="{{ route('member', ['case' => 'levelA']) }}">{{ number_format($levelCnt['A'] ?? 0) }}</a></td>
-						<td><a href="{{ route('member', ['case' => 'levelB']) }}">{{ number_format($levelCnt['B'] ?? 0) }}</a></td>
-						<td><a href="{{ route('member', ['case' => 'out']) }}">{{ number_format($levelCnt['out'] ?? 0) }}</a></td>
-						<td><a href="{{ route('member', ['case' => 'admin']) }}">{{ number_format($levelCnt['admin'] ?? 0) }}</a></td>
+						<td colspan="7" style="padding: 0;">
+							<div id="member-stat" style="display: none;">
+								<table class="cst-table abs-info-table" style="width: 100%;">
+									<colgroup>
+										<col style="width: calc(100% / 7);">
+										<col style="width: calc(100% / 7);">
+										<col style="width: calc(100% / 7);">
+										<col style="width: calc(100% / 7);">
+										<col style="width: calc(100% / 7);">
+										<col style="width: calc(100% / 7);">
+										<col style="width: calc(100% / 7);">
+									</colgroup>
+									<thead>
+										<tr>
+											<th>구분</th>
+											<th>전체회원<br>(탈퇴/삭제 회원 제외)</th>
+											<th>대기자</th>
+											<th>정회원</th>
+											<th>준회원</th>
+											<th>탈퇴·삭제회원</th>
+											<th>관리자</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>인원수</td>
+											<td><a href="{{ route('member') }}">{{ number_format($levelCnt['total']) }}</a></td>
+											<td><a href="{{ route('member', ['case' => 'levelW']) }}">{{ number_format($levelCnt['W'] ?? 0) }}</a></td>
+											<td><a href="{{ route('member', ['case' => 'levelA']) }}">{{ number_format($levelCnt['A'] ?? 0) }}</a></td>
+											<td><a href="{{ route('member', ['case' => 'levelB']) }}">{{ number_format($levelCnt['B'] ?? 0) }}</a></td>
+											<td><a href="{{ route('member', ['case' => 'out']) }}">{{ number_format($levelCnt['out'] ?? 0) }}</a></td>
+											<td><a href="{{ route('member', ['case' => 'admin']) }}">{{ number_format($levelCnt['admin'] ?? 0) }}</a></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</td>
 					</tr>
 				</tbody>
 			</table>
@@ -168,6 +177,21 @@
 
 @section('addScript')
 	<script>
+		$(document).ready(function () {
+			$('#member-stat-toggle').on('click', function () {
+				const $wrapper = $('#member-stat');
+				const $btn = $(this);
+
+				if ($wrapper.is(':visible')) {
+					$wrapper.slideUp();
+					$btn.text('열기');
+				} else {
+					$wrapper.slideDown();
+					$btn.text('닫기');
+				}
+			});
+		});
+
 		const dataUrl = '{{ route('member.data') }}';
 
 		const getPK = (_this) => {

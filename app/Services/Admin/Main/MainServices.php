@@ -11,16 +11,16 @@ use Illuminate\Http\Request;
  */
 class MainServices extends AppServices
 {
-    public function indexService(Request $request)
-    {
-        return $this->data;
-    }
+	public function indexService(Request $request)
+	{
+		return $this->data;
+	}
 
-    public function dataAction(Request $request)
-    {
-        switch ($request->case) {
-            default:
-                return notFoundRedirect();
-        }
-    }
+	public function dataAction(Request $request)
+	{
+		switch ($request->case) {
+			default:
+				return notFoundRedirect();
+		}
+	}
 }

@@ -20,8 +20,8 @@
 						</div>
 					</div>
 					<div class="gall-view-wrap">
-						<img src="{{ $images[0] }}" alt="" id="big-img">
-						<a href="{{ $images[0] }}" target="_blank" class="btn-img-down" title="사진 다운로드" id="big-down"><img src="{{ asset('assets/image/board/gallery/ic_gall_down.png') }}" alt=""></a>
+						<img src="{{ $images[0]['src'] }}" alt="" id="big-img">
+						<a href="{{ $images[0]['down'] }}" class="btn-img-down" title="사진 다운로드" id="big-down" @if($images[0]['down'] != '') download @endif><img src="{{ asset('assets/image/board/gallery/ic_gall_down.png') }}" alt=""></a>
 					</div>
 					<div class="gall-rolling-wrap">
 						<div class="gall-cnt-wrap">
@@ -35,7 +35,7 @@
 								@foreach(array_chunk($images, 10) as $slide)
 									<div class="gall-view-con">
 										@foreach($slide as $image)
-											<a href="{{ $image }}"><img src="{{ $image }}" alt=""></a>
+											<a href="{{ $image['src'] }}" data-down="{{ $image['down'] }}"><img src="{{ $image['src'] }}" alt=""></a>
 										@endforeach
 									</div>
 								@endforeach
@@ -84,7 +84,7 @@
 				e.preventDefault();
 				var imgLink = $(this).children('img').attr('src');
 				$('#big-img').attr('src', imgLink);
-				$('#big-down').attr('href', imgLink);
+				$('#big-down').attr('href', $(this).data('down') || imgLink);
 			});
 		});
 	</script>

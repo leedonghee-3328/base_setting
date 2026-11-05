@@ -53,6 +53,52 @@
     * Type A
 
 ====================================== */
+.sch-wrap.type2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 2%;
+    background-color: #f6f8fc;
+}
+.sch-wrap.type2 .form-group:after{
+    display: block;
+    content: '';
+    clear: both;
+}
+.sch-wrap.type2 .form-item{
+    height: 40px;
+    margin: 0 5px;
+    border-color: #dcdcdc;
+    border-radius: 2px;
+    font-size: 1.5rem;
+    letter-spacing: -0.015em;
+}
+.sch-wrap.type2 .sch-cate{
+    width: 110px;
+}
+.sch-wrap.type2 .sch-key{
+    width: 300px;
+    margin: 0 5px;
+}
+.sch-wrap.type2 .btn-sch{
+    height: 40px;
+    width: 40px;
+    background-color: #144393;
+    background-repeat: no-repeat;
+    background-image: url('/assets/image/board/ic_sch.png');
+    background-position: center;
+    border-radius: 2px;
+}
+.sch-wrap.type2 .btn-reset{
+    height: 40px;
+    padding: 0 30px;
+    margin: 0 5px;
+    background-color: #fff;
+    border: 1px solid #144393;
+    border-radius: 2px;
+    font-size: 1.5rem;
+    color: #144393;
+}
 
 /* list */
 .board-notice-type1,
@@ -3457,6 +3503,47 @@
         background-size: 15px;
     }
 
+    .sch-wrap.type2{
+        display: block;
+        width: 100%;
+        padding: 20px;
+    }
+    .sch-wrap.type2 .form-group{
+        width: 100%;
+    }
+    .sch-wrap.type2 .form-item{
+        display: block;
+        float: left;
+        margin: 0;
+        font-size: 14px;
+        border-radius: 1px;
+    }
+    .sch-wrap.type2 .sch-cate{
+        /* width: calc((100% - 10px)/2); */
+        width: 100%;
+    }
+    .sch-wrap.type2 .sch-cate + .sch-cate{
+        margin-left: 10px;
+    }
+    .sch-wrap.type2 .sch-key{
+        width: calc(100% - 40px);
+        margin-top: 10px;
+    }
+    .sch-wrap.type2 .btn-sch{
+        width: 40px;
+        height: 40px;
+        margin-top: 10px;
+        margin-left: 0;
+        background-size: 20px;
+    }
+    .sch-wrap.type2 .btn-reset{
+        width: 100%;
+        margin: 0;
+        margin-top: 10px;
+        padding: 0 10px;
+        border-radius: 1px;
+        font-size: 14px;
+    }
     .board-notice-type1 .board-list .list-head{
         display: none;
     }

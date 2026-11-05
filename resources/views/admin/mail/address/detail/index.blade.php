@@ -25,10 +25,9 @@
                             <td class="text-left">
                                 <div style="display: flex">
                                     <select name="field" class="form-item" style="width: 15%; margin-right: 10px;">
-                                        <option value="">선택 해주세요.</option>
-                                        <option value="name" {{ (request()->field ?? '') === 'name' ? 'selected' : '' }}>이름</option>
-                                        <option value="email" {{ (request()->field ?? '') === 'email' ? 'selected' : '' }}>이메일</option>
-                                        <option value="office" {{ (request()->field ?? '') === 'office' ? 'selected' : '' }}>근무처명</option>
+                                        <option value="name" {{ (request()->field ?? 'name') == 'name' ? 'selected' : '' }}>이름</option>
+                                        <option value="email" {{ (request()->field ?? '') == 'email' ? 'selected' : '' }}>이메일</option>
+                                        <option value="mobile" {{ (request()->field ?? '') == 'mobile' ? 'selected' : '' }}>휴대폰 번호</option>
                                     </select>
 
                                     <input type="text" name="keyword" value="{{ request()->keyword ?? '' }}" class="form-item">
@@ -46,10 +45,11 @@
             </fieldset>
         </form>
 
-        <div class="text-right">
-            <a href="{{ route('mail.address.detail.upsert', ['ma_sid' => $address->sid, 'type' => 'individual']) }}" class="btn btn-small btn-type1 color-type8 call-popup" data-popup_name="address-upsert-individual" data-width="850" data-height="500">개별 등록</a>
-            <a href="{{ route('mail.address.detail.upsert', ['ma_sid' => $address->sid, 'type' => 'collective']) }}" class="btn btn-small btn-type1 color-type10 call-popup" data-popup_name="address-upsert-collective" data-width="1350" data-height="700">일괄 등록</a>
-            <a href="{{ route('mail.address') }}" class="btn btn-small btn-type1 color-type20">목록 으로</a>
+        <div class="list-contop text-right cf">
+            <a href="{{ route('mail.address') }}" class="btn btn-small btn-type1 color-type18">목록으로</a>
+            <a href="{{ route('mail.address.detail.upsert', ['ma_sid' => $address->sid, 'type' => 'collective']) }}" class="btn btn-small btn-type1 color-type10 call-popup" data-name="address-excel" data-width="1100" data-height="700">엑셀 업로드</a>
+            <a href="{{ route('mail.address.detail.upsert', ['ma_sid' => $address->sid, 'type' => 'individual']) }}" class="btn btn-small btn-type1 color-type8 call-popup" data-name="address-individual" data-width="720" data-height="480">직접입력</a>
+            <a href="{{ route('mail.address.detail.upsert', ['ma_sid' => $address->sid, 'type' => 'search']) }}" class="btn btn-small btn-type1 color-type20 call-popup" data-name="address-search" data-width="860" data-height="640">검색해서 입력</a>
         </div>
 
         <div class="table-wrap" style="margin-top: 10px;">
@@ -57,14 +57,11 @@
                 <caption class="hide">목록</caption>
 
                 <colgroup>
-                    <col style="width:5%;">
-                    <col style="width:10%;">
+                    <col style="width:8%;">
+                    <col style="width:16%;">
                     <col>
-                    <col style="width:15%;">
-                    <col style="width:15%;">
-
-                    <col style="width:10%;">
-                    <col style="width:5%;">
+                    <col style="width:18%;">
+                    <col style="width:12%;">
                 </colgroup>
 
                 <thead>
@@ -72,10 +69,7 @@
                     <th scope="col">No</th>
                     <th scope="col">이름</th>
                     <th scope="col">이메일</th>
-                    <th scope="col">휴대전화</th>
-                    <th scope="col">근무처명</th>
-
-                    <th scope="col">등록일</th>
+                    <th scope="col">휴대폰번호</th>
                     <th scope="col">관리</th>
                 </tr>
                 </thead>
@@ -87,21 +81,19 @@
                         <td>{{ $row->name }}</td>
                         <td>{{ $row->email }}</td>
                         <td>{{ $row->mobile }}</td>
-                        <td>{{ $row->office }}</td>
-                        <td>{{ $row->created_at }}</td>
                         <td>
-                            <a href="{{ route('mail.address.detail.upsert', ['ma_sid' => $address->sid, 'type' => 'individual', 'sid' => $row->sid]) }}" class="btn-admin call-popup" data-popup_name="address-upsert-individual" data-width="850" data-height="500">
-                                <img src="/assets/image/admin/ic_modify.png" alt="수정">
+                            <a href="{{ route('mail.address.detail.upsert', ['ma_sid' => $address->sid, 'type' => 'individual', 'sid' => $row->sid]) }}" class="btn-admin call-popup" data-name="address-individual" data-width="720" data-height="480">
+                                <img src="/assets_admin/image/ic_modify.png" alt="수정">
                             </a>
 
                             <a href="javascript:void(0);" class="btn-admin btn-del">
-                                <img src="/assets/image/admin/ic_del.png" alt="삭제">
+                                <img src="/assets_admin/image/ic_del.png" alt="삭제">
                             </a>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7">등록된 명단이 없습니다.</td>
+                        <td colspan="5">등록된 명단이 없습니다.</td>
                     </tr>
                 @endforelse
                 </tbody>

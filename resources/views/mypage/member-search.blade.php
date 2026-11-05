@@ -1,5 +1,17 @@
 @extends('layouts.web-layout')
 
+@section('addStyle')
+	<style>
+		@media screen and (min-width: 769px) {
+			.sch-mem-wrap .bbs-no { width: 8%; }
+			.sch-mem-wrap .bbs-name { width: 14%; }
+			.sch-mem-wrap .bbs-company { width: 28%; word-break: keep-all; }
+			.sch-mem-wrap .bbs-phone { width: 18%; }
+			.sch-mem-wrap .bbs-email { width: 32%; word-break: break-all; }
+		}
+	</style>
+@endsection
+
 @section('contents')
 	@include('layouts.include.sub-menu-wrap')
 
@@ -36,23 +48,23 @@
 						<ul class="board-list">
 							@if($list->total() > 0)
 								<li class="list-head">
-									<div class="bbs-no bbs-col-m n-bar">No</div>
-									<div class="bbs-name bbs-col-l n-bar">성명</div>
-									<div>근무처</div>
-									<div class="bbs-col-l">연락처</div>
-									<div class="bbs-col-xl">이메일</div>
+									<div class="bbs-no n-bar">No</div>
+									<div class="bbs-name n-bar">성명</div>
+									<div class="bbs-company">근무처</div>
+									<div class="bbs-phone">연락처</div>
+									<div class="bbs-email">이메일</div>
 								</li>
 								@foreach($list as $row)
 									<li>
-										<div class="bbs-no bbs-col-m n-bar">{{ $row->seq }}</div>
-										<div class="bbs-name bbs-col-l n-bar">{{ $row->name_kr }}</div>
-										<div>{{ $row->company_name != '' ? $row->company_name : $row->company_address }}</div>
-										<div class="bbs-col-l">
+										<div class="bbs-no n-bar">{{ $row->seq }}</div>
+										<div class="bbs-name n-bar">{{ $row->name_kr }}</div>
+										<div class="bbs-company">{{ $row->company_name != '' ? $row->company_name : $row->company_address }}</div>
+										<div class="bbs-phone">
 											@if($row->phone != '')
 												<p>{{ $row->phone }}</p>
 											@endif
 										</div>
-										<div class="bbs-col-xl">
+										<div class="bbs-email">
 											@if($row->email != '')
 												<a href="mailto:{{ $row->email }}">{{ $row->email }}</a>
 											@endif

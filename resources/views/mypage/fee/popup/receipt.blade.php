@@ -43,7 +43,6 @@
 	<div class="print-wrap">
 		<div class="print-contents">
 			<div class="print-conbox">
-				<p class="date">문서번호 {{ $doc_no ?? 'Fee_receipt' }}</p>
 				<h1 class="print-tit">영 수 증</h1>
 				<div class="detail-box">
 					<p class="name">To. <strong>{{ $user->name_kr ?? '' }}</strong> 선생님 귀하</p>
@@ -63,7 +62,31 @@
 		</div>
 		<div class="btn-wrap text-center">
 			<a href="javascript:self.close();" class="btn btn-type1 color-type1">닫기</a>
-			<button type="button" class="btn btn-type1 color-type4" onclick="window.print();">인쇄하기</button>
+			<button type="button" class="btn btn-type1 color-type4" id="receipt-print">출력</button>
 		</div>
 	</div>
+@endsection
+
+@section('addScript')
+	<script>
+		const printUrl = '{{ route('fee.data') }}';
+		const printTid = @json(optional($fee_list->first())->tid ?? '');
+		const printUserSid = @json($user->sid ?? '');
+
+		$(document).on('click', '#receipt-print', function () {
+			callbackAjax(printUrl, {
+				'case': 'fee-print',
+				'tid': printTid,
+				'user_sid': printUserSid,
+			}, function (data, error) {
+				if (error || !data || data.case != true) {
+					if (error) {
+						ajaxErrorData(error);
+					}
+					return false;
+				}
+				window.print();
+			});
+		});
+	</script>
 @endsection

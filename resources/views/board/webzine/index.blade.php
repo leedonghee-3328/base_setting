@@ -34,7 +34,7 @@
 							</div>
 							<div class="btn-wrap">
 								<div class="list-tit">
-									<span>{{ $row->subject }}</span><span>{{ $row->yearText }}</span>
+									<span>No.{{ $row->subject }} | {{ $row->yearText }}</span>
 								</div>
 								@if(isAdmin())
 									<div class="view-count">View {{ number_format($row->ref ?? 0) }}</div>

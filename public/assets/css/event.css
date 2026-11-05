@@ -608,6 +608,7 @@
 }
 .ev-wrap.type2 .ev-list .month{
     width: 10%;
+	background-color:#f5f5f5
 }
 .ev-wrap.type2 .ev-list .date{
     width: 17%;

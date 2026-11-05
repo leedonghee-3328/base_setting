@@ -82,6 +82,11 @@
         width: auto;
     }
 
+    /* 연혁 */
+    .executive-list-conbox .conbox-list > li {
+        width: calc(100% / 4);
+    }
+
 }
 
 @media screen and (max-width: 1024px){
@@ -709,6 +714,100 @@
     .council-list > li:nth-child(n+26):nth-child(-n+30),
     .council-list > li:nth-child(n+36):nth-child(-n+40) {
         background-color: #e9eff3;
+    }
+
+
+    /* 연혁 */
+    .history-contents .year-rolling-wrap{
+        width: 100%;
+    }
+    .history-contents .history-inner:before,
+    .history-contents .history-bar{
+        left: 200px;
+    }
+    .history-contents .history-conbox{
+        gap: 0;
+    }
+    .history-contents .history-conbox .year {
+        width: 200px;
+    }
+    .history-contents .history-con .date {
+        width: 180px;
+    }
+    .history-contents .year > span {
+        font-size: 4.5rem;
+    }
+    .history-contents .history-con {
+        padding-top: 10px;
+    }
+    .executive-list-conbox .conbox-list {
+        margin-left: 0;
+    }
+    .executive-list-conbox .conbox-list > li {
+        justify-content: flex-start;
+        width: calc(100% / 3);
+    }
+    .executive-list-conbox .tit {
+        width: 148px;
+    }
+    
+    /* 질환별 */
+    .organ-intro-list {
+        gap: 10px;
+        justify-content: flex-start;
+    }
+    .organ-intro-list > li {
+        width: calc((100% - 30px) / 4);
+    }
+    .selc-bar-box {
+        height: 75px;
+        padding: 0 20px;
+        margin-bottom: 30px;
+    }
+    .bg-box.type-disease {
+        padding: 30px 25px;
+    }
+    .btn-flex-box {
+        gap: 10px;
+    }
+    .btn-flex-box .btn {
+        width: calc((100% - 10px) / 2);
+        padding: 15px 20px;
+        padding-right: 60px;
+        background-position: right 15px center;
+        background-size: 38px;
+    }
+
+
+    /* 위원회 공간 */
+    .organ-intro-list.type-excutive > li {
+        width: calc((100% - 40px) / 3);
+    }
+    
+
+    /* 관련사이트 */
+    .related-site-list {
+        gap: 12px;
+    }
+    .related-site-list > li {
+        width: calc((100% - 24px) / 3);
+    }
+
+
+    /* Login */
+    .login-text-wrap {
+        padding: 25px;
+    }
+    .login-text-wrap.has-bg .img-wrap img {
+        width: 215px;
+    }
+    .login-text-wrap .tit > span {
+        background-size: 24px;
+        padding: 2px 0;
+        padding-left: 32px;
+    }
+    .login-text-wrap span {
+        font-size: 17px;
     }
 
 
@@ -1424,6 +1523,14 @@
         margin-bottom: 0;
     }
 
+    .sub-tab-menu.n4 {
+        flex-wrap: wrap;
+    }
+    .sub-tab-menu.n4 > li {
+        flex: unset;
+        width: calc((100% - 5px) / 2);
+    }
+
     /* Type 2 */
     .sub-tab-menu.type2 > li > a {
         height: 100%;
@@ -1561,6 +1668,36 @@
     }
     .btn.btn-signup .icon {
         margin-left: 30px;
+    }
+    .login-text-wrap {
+        line-height: 1.4;
+        font-size: 14px;
+    }
+    .login-text-wrap.has-bg {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 18px;
+    }
+    .login-text-wrap.has-bg .img-wrap img {
+        width: auto;
+        height: 70px;
+    }
+    .login-text-wrap .tit > span {
+        padding: 0;
+        padding-left: 24px;
+        background-size: 18px;
+        background-position: 0 1px;
+    }
+    .login-text-wrap p {
+        margin-bottom: 14px;
+        font-size: 16px;
+    }
+    .login-text-wrap:last-child p{
+        margin-bottom: 14px;
+    }
+    .login-warning-wrap {
+        flex-direction: column;
+        gap: 15px;
     }
 
     /* Sign-Up::Forgotten your ID? */
@@ -2034,6 +2171,198 @@
     }
 
 
+    /* 연혁 */
+    .history-contents .year-rolling-wrap{
+        margin-bottom: 30px;
+    }
+    .history-contents .year-rolling{
+        margin: 0 40px;
+    }
+    .history-contents .year-rolling:before{
+        top: 13px;
+        height: 3px;
+    }
+    .history-contents .year-rolling a{
+        padding-top: 30px;
+        font-size: 18px;
+    }
+    .history-contents .year-rolling a:before{
+        top: 13px;
+        height: 3px;
+    }
+    .history-contents .btn-year-arrow{
+        width: 30px;
+        height: 30px;
+        background-size: 100%;
+    }
+
+    .history-contents .history-inner:before, 
+    .history-contents .history-bar{
+        top: 10px;
+        left: 80px;
+        width: 3px;
+    }
+    .history-all-wrap .sub-tit-wrap {
+        margin-top: 80px;
+    }
+    .history-contents .history-inner + .history-inner {
+        margin-top: 60px;
+    }
+    .history-contents .history-conbox .year {
+        width: 80px;
+    }
+    .history-contents .history-conbox .year > span {
+        font-size: 24px;
+    }
+    .history-contents .year > span:before {
+        width: 37px;
+        height: 37px;
+    }
+    .history-contents .history-con{
+        padding-top: 0;
+    }
+    .history-contents .history-con li{
+        flex-direction: column;
+        gap: 0;
+        font-size: 14px;
+    }
+    .history-contents .history-con li + li{
+        margin-top: 20px;
+    }
+    .history-contents .history-con .date {
+        width: 100%;
+        padding-left: 20px;
+        font-size: 16px;
+    }
+    .history-contents .history-con .date:before{
+        top: 8px;
+        left: -3px;
+        width: 8px;
+        height: 8px;
+        border-width: 2px;
+    }
+    .history-contents .history-con .date br {
+        display: none;
+    }
+    .history-contents .history-con .con{
+        padding-left: 20px;
+    }
+
+    .executive-list-conbox {
+        flex-direction: column;
+        margin-bottom: 50px;
+    }
+    .executive-list-conbox .tit {
+        flex: 1;
+        padding: 15px;
+        width: 100%;
+        font-size: 16px;
+    }
+    .executive-list-conbox .conbox-list > li > span {
+        min-width: 65px;   
+    }
+
+
+    /* 질환별 */
+    .organ-intro-list > li {
+        width: calc((100% - 10px) / 2);
+        height: 80px;
+    }
+    .organ-intro-list > li > a {
+        padding: 0 10px;
+        font-size: 16px;
+    }
+    .organ-intro-list > li .more {
+        height: 22px;
+        margin-bottom: 2px;
+        background-size: 22px;
+    }
+    .selc-bar-box {
+        gap: 5px;
+        height: auto;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .selc-bar-box .form-item {
+        max-width: 100%;
+    }
+    .selc-bar-box .tit {
+        font-size: 16px;
+    }
+    .bg-box.type-disease {
+        padding: 20px 15px;
+    }
+    .bg-box.type-disease .tit {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+    .disease-img-box {
+        margin: 20px auto;
+    }
+    .disease-img-box .img-wrap {
+        padding: 3px;
+    }
+    .disease-img-box .caption {
+        font-size: 14px;
+    }
+    .sub-contit.type2 {
+        padding-left: 20px;
+        font-size: 18px;
+    }
+    .dot-text {
+        padding-left: 12px;
+    }
+    .dot-text::before {
+        top: 7px;
+        width: 4px;
+        height: 4px;
+    }
+    .flex-text-box {
+        display: block;
+    }
+
+
+    /* 청각FAQ */
+    .bg-box.type-faq {
+        padding: 20px 15px;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    .bg-box.type-faq .icon > img {
+        width: 33px;
+    }
+    .bg-box.type-faq strong {
+        font-size: 14px;
+    }
+
+
+    /* 위원회 공간 */
+    .organ-intro-list.type-excutive {
+        gap: 10px;
+    }
+    .organ-intro-list.type-excutive > li {
+        width: calc((100% - 10px) / 2);
+        height: 120px;
+    }
+    .type-excutive > li .view-more {
+        margin-top: 10px;
+        padding: 8px 22px;
+        font-size: 12px;
+    }
+
+
+    /* 관련사이트 */
+    .related-site-list {
+        gap: 8px;
+    }
+    .related-site-list > li {
+        width: calc((100% - 8px) / 2);
+    }
+
+
+
+
+
 }
 
 @media screen and (max-width: 480px){
@@ -2041,6 +2370,19 @@
     .executive-list > li,
     .executive-list.col3 > li {
         width: 100%;
+    }
+
+    /* 연혁 */
+    .executive-list-conbox .conbox-list {
+        padding: 15px;
+    }
+    .executive-list-conbox .conbox-list > li {
+        width: calc(100% / 2);
+    }
+
+    /* 질환별 */
+    .organ-intro-list > li > a {
+        font-size: 14px;
     }
 }
 

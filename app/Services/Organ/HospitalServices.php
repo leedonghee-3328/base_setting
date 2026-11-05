@@ -32,6 +32,10 @@ class HospitalServices extends AppServices
 
 	public function formService(Request $request)
 	{
+		if (!auth('web')->check()) {
+			return authRedirect();
+		}
+
 		$hospital = null;
 		if (!empty($request->sid)) {
 			$hospital = Hospital::findOrFail($request->sid);
@@ -54,8 +58,13 @@ class HospitalServices extends AppServices
 		};
 	}
 
+	// 수련병원 저장
 	private function hospitalSave(Request $request)
 	{
+		if (!auth('web')->check()) {
+			return authRedirect();
+		}
+
 		$hospital = null;
 		if ($request->case == 'hospital-update') {
 			if (!$this->isSiteAdmin()) {
@@ -82,6 +91,7 @@ class HospitalServices extends AppServices
 		});
 	}
 
+	// 수련병원 삭제
 	private function hospitalDelete(Request $request)
 	{
 		if (!$this->isSiteAdmin()) {
@@ -95,6 +105,7 @@ class HospitalServices extends AppServices
 		});
 	}
 
+	// 선택된 지역 처리
 	private function selectedArea(Request $request): array
 	{
 		$region = (string) $request->region;
@@ -111,6 +122,7 @@ class HospitalServices extends AppServices
 		return [$region, $district];
 	}
 
+	// 지역 적용
 	private function applyArea($query, string $region, string $district): void
 	{
 		if ($region == '') {
@@ -136,6 +148,7 @@ class HospitalServices extends AppServices
 		$query->where('address', 'regexp', $pattern);
 	}
 
+	// 수련병원 체크
 	private function checkHospital(Request $request): ?string
 	{
 		if (trim((string) $request->name) == '') {
@@ -151,6 +164,7 @@ class HospitalServices extends AppServices
 		return null;
 	}
 
+	// 관리자 체크
 	private function isSiteAdmin(): bool
 	{
 		return auth('web')->check() && isAdmin();

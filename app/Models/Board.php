@@ -93,7 +93,7 @@ class Board extends Model
 
             // 첨부파일 (plupload) 삭제
             if (!empty($plupload_file_del)) {
-                foreach ($board->files()->whereIn('bsid', $plupload_file_del)->get() as $plFile) {
+				foreach ($board->files()->whereIn('sid', (array) $plupload_file_del)->get() as $plFile) {
                     $plFile->delete();
                 }
             }
@@ -226,7 +226,8 @@ class Board extends Model
             ->where('hide', 'N')
             ->whereHas('popups', function ($query) use ($today) {
                 $query->where('popup_sDate', '<=', $today)
-                    ->where('popup_eDate', '>=', $today);
+                    ->where('popup_eDate', '>=', $today)
+                    ->where('popup_skin', '!=', 'N');
             })
             ->when($except, function ($query) use ($except) {
                 $query->whereNotIn('sid', $except);

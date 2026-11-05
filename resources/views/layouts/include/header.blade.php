@@ -2,22 +2,23 @@
 	<div class="util-menu-wrap">
 		<div class="inner-layer">
 			<div class="util-search-conbox">
-				<form action="" method="get" onsubmit="return false;">
+				<form action="{{ route('search') }}" method="get">
 					<fieldset>
 						<legend class="hide">검색</legend>
-						<input type="text" name="keyword" class="form-item util-search" placeholder="검색어를 입력하세요.">
+						<input type="text" name="keyword" value="{{ request()->routeIs('search') ? request('keyword') : '' }}" class="form-item util-search" placeholder="검색어를 입력하세요.">
 						<button type="submit" class="btn-search"><span class="hide">검색</span></button>
 					</fieldset>
 				</form>
-				@if(!empty($menu['main']['M9']))
+				{{-- 위원회 회원으로 로그인 할 경우 노출하는 버튼 --}}
+				@if(!empty($committeeSpace) && !empty($menu['main']['M9']))
 					<a href="{{ $menuHref($menu['main']['M9']) }}" class="btn btn-small">{{ $menu['main']['M9']['name'] }}</a>
 				@endif
 			</div>
 			<div class="util-menu-conbox">
 				<ul class="util-menu type-sns">
-					<li><a href="#n" class="btn facebook">FACEBOOK</a></li>
-					<li><a href="#n" class="btn youtube">YOUTUBE</a></li>
-					<li><a href="#n" class="btn eng">ENGLISH</a></li>
+					<li><a href="https://www.facebook.com/audiosoc/" target="_blank" rel="noopener" class="btn facebook">FACEBOOK</a></li>
+					<li><a href="https://www.youtube.com/@KoreanAudiologicalSociety" target="_blank" rel="noopener" class="btn youtube">YOUTUBE</a></li>
+					<li><a href="https://www.audiosociety.kr/" target="_blank" rel="noopener" class="btn eng">ENGLISH</a></li>
 				</ul>
 				<ul class="util-menu type-join">
 					@guest('web')

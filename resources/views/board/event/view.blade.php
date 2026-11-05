@@ -20,7 +20,7 @@
 									<li>일자 : {{ $board->eventViewDate }}</li>
 								@endif
 								@if(!empty($board->place))
-									<li>장소 : {{ $board->place }}</li>
+									<li>{{ $board->place }}</li>
 								@endif
 							</ul>
 							@if(!empty($board->link_url))

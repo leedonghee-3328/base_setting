@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
  */
 class BoardServices extends AppServices
 {
+	// 공지 목록
 	private function getNoticeList($code)
 	{
 		$noticeQuery = Board::where([
@@ -30,6 +31,7 @@ class BoardServices extends AppServices
 		return $noticeQuery->limit('10');
 	}
 
+	// 게시판 코드 조건
 	private function applyBoardCode($query, string $code, array $boardConfig)
 	{
 		$gubunItem = $boardConfig['gubun']['item'] ?? [];
@@ -45,6 +47,7 @@ class BoardServices extends AppServices
 		});
 	}
 
+	// 목록 표시값
 	private function attachBoardView($list, string $code, array $boardConfig)
 	{
 		$this->data['showCategory'] = !empty($boardConfig['use']['category']);
@@ -61,6 +64,7 @@ class BoardServices extends AppServices
 		}
 	}
 
+	// 게시글 표시값
 	private function fillBoardRow($row, string $code, array $boardConfig)
 	{
 		$fallback = $code == 'album' ? 'assets/image/board/gallery/no_image.png' : 'assets/image/board/brochure/no_image.png';
@@ -75,6 +79,7 @@ class BoardServices extends AppServices
 		$this->fillEventDate($row);
 	}
 
+	// 행사 일정 표시
 	private function fillEventDate($row)
 	{
 		$start = $row->event_sDate;
@@ -92,6 +97,7 @@ class BoardServices extends AppServices
 		$row->gcalUrl = $this->googleCalendarUrl($row, $start, $end);
 	}
 
+	// 시간 표기
 	private function eventTimeParen($row, string $column)
 	{
 		$time = $this->eventTimeText($row, $column);
@@ -102,9 +108,10 @@ class BoardServices extends AppServices
 		return ' ('.$time.')';
 	}
 
+	// 목록용 일정
 	private function eventListPeriod($row, $start, $end)
 	{
-		$text = $start->format('Y-m-d').$this->eventTimeParen($row, 'event_sDate');
+		$text = $start->format('Y-m-d');
 		if (empty($end)) {
 			return $text;
 		}
@@ -117,17 +124,18 @@ class BoardServices extends AppServices
 			$text .= $end->format('Y-m-d');
 		}
 
-		return $text.$this->eventTimeParen($row, 'event_eDate');
+		return $text;
 	}
 
+	// 상세용 일정
 	private function eventRangeText($row, $start, $end)
 	{
-		$startText = $start->format('j').'일('.getYoil($start->format('Y-m-d')).')'.$this->eventTimeParen($row, 'event_sDate');
+		$startText = $start->format('j').'일('.getYoil($start->format('Y-m-d')).')';
 		if (empty($end)) {
 			return $startText;
 		}
 
-		$endDay = $end->format('j').'일('.getYoil($end->format('Y-m-d')).')'.$this->eventTimeParen($row, 'event_eDate');
+		$endDay = $end->format('j').'일('.getYoil($end->format('Y-m-d')).')';
 		if ($start->format('Ym') == $end->format('Ym')) {
 			return $startText.' - '.$endDay;
 		}
@@ -135,11 +143,13 @@ class BoardServices extends AppServices
 		return $startText.' – '.$end->format('n').'월 '.$endDay;
 	}
 
+	// 시간 포함 여부
 	private function eventHasTime($row, string $column)
 	{
 		return (bool) preg_match('/\d{2}:\d{2}/', (string) $row->getRawOriginal($column));
 	}
 
+	// 구글 캘린더 링크
 	private function googleCalendarUrl($row, $start, $end)
 	{
 		$finish = !empty($end) ? $end->copy() : $start->copy();
@@ -162,17 +172,19 @@ class BoardServices extends AppServices
 			.'&details='.rawurlencode($details);
 	}
 
+	// 갤러리 이미지
 	private function galleryImages($board)
 	{
 		$images = [];
 		if (!empty($board->thumbnail_realfile)) {
-			$images[] = asset($board->thumbnail_realfile);
+			$src = asset($board->thumbnail_realfile);
+			$images[] = ['src' => $src, 'down' => $src];
 		}
 		foreach ($board->files as $file) {
-			$images[] = asset($file->realfile);
+			$images[] = ['src' => asset($file->realfile), 'down' => $file->downloadUrl()];
 		}
 		if (empty($images)) {
-			$images[] = asset('assets/image/board/gallery/no_image.png');
+			$images[] = ['src' => asset('assets/image/board/gallery/no_image.png'), 'down' => ''];
 		}
 
 		return $images;
@@ -188,6 +200,7 @@ class BoardServices extends AppServices
 		return date('Y');
 	}
 
+	// 웹진 년도 목록
 	private function webzineYears($board)
 	{
 		$max = (int) date('Y');
@@ -208,6 +221,7 @@ class BoardServices extends AppServices
 		return $years;
 	}
 
+	// 웹진 썸네일 확인
 	private function checkWebzineThumbnail(Request $request)
 	{
 		if ($request->code != 'webzine' || empty($request->file('thumbnail'))) {
@@ -222,15 +236,23 @@ class BoardServices extends AppServices
 		return null;
 	}
 
+	// 선택된 구분
 	private function selectedGubun($board)
 	{
-		if (empty($board->sid)) {
-			return [];
+		if (!empty($board->sid)) {
+			return array_values(array_filter(explode('|', (string) ($board->gubun ?? ''))));
 		}
 
-		return array_values(array_filter(explode('|', (string) ($board->gubun ?? ''))));
+		$code = (string) request()->code;
+		$items = getConfig('board')[$code]['gubun']['item'] ?? [];
+		if (array_key_exists($code, $items)) {
+			return [$code];
+		}
+
+		return [];
 	}
 
+	// 상세 일정 문구
 	private function eventViewDateText($board)
 	{
 		if (empty($board->event_sDate)) {
@@ -238,7 +260,7 @@ class BoardServices extends AppServices
 		}
 
 		$start = $board->event_sDate;
-		$text = $start->format('Y.m.d').$this->eventTimeParen($board, 'event_sDate');
+		$text = $start->format('Y.m.d');
 		if ($board->date_type != 'L' || empty($board->event_eDate)) {
 			return $text;
 		}
@@ -253,9 +275,10 @@ class BoardServices extends AppServices
 			$text .= $end->format('d');
 		}
 
-		return $text.$this->eventTimeParen($board, 'event_eDate');
+		return $text;
 	}
 
+	// 일정 날짜
 	private function eventDateText($board, string $column)
 	{
 		if (empty($board->{$column})) {
@@ -265,6 +288,7 @@ class BoardServices extends AppServices
 		return $board->{$column}->format('Y-m-d');
 	}
 
+	// 일정 시간
 	private function eventTimeText($board, string $column)
 	{
 		if (empty($board) || !$this->eventHasTime($board, $column)) {
@@ -274,6 +298,7 @@ class BoardServices extends AppServices
 		return $board->{$column}->format('H:i');
 	}
 
+	// 일정 기간 조건
 	private function applyEventRange($query, $year, $month)
 	{
 		$monthNum = (int) $month;
@@ -292,17 +317,70 @@ class BoardServices extends AppServices
 		});
 	}
 
+	// 저장 후 이동 주소
 	private function afterSaveUrl($board)
 	{
 		$code = request()->code;
-		$skin = getConfig('board')[$code]['skin'] ?? '';
-		if ($skin == 'event' || $skin == 'conference') {
+		$boardConfig = getConfig('board')[$code] ?? [];
+		$skin = $boardConfig['skin'] ?? '';
+		if ($skin == 'event' || $skin == 'conference' || $skin == 'gallery') {
 			return route('board.view', ['code' => $code, 'sid' => $board->sid]);
 		}
 
-		return $this->listUrl();
+		$params = ['code' => $code];
+		if (!empty($boardConfig['use']['category']) && !empty(request()->category)) {
+			$params['category'] = request()->category;
+		}
+		$page = $this->listPageFor($board, $boardConfig);
+		if ($page > 1) {
+			$params['page'] = $page;
+		}
+
+		return route('board', $params);
 	}
 
+	// 저장된 글이 들어가는 목록 페이지
+	private function listPageFor($board, array $boardConfig)
+	{
+		$perPage = (int) ($boardConfig['paginate'] ?? 10);
+		if ($perPage < 1) {
+			$perPage = 10;
+		}
+		if (!empty($boardConfig['use']['notice']) && ($board->notice ?? '') == 'Y') {
+			return 1;
+		}
+
+		$query = $this->applyBoardCode(Board::query(), $board->code, $boardConfig);
+		if (!isAdmin()) {
+			$query->where('hide', 'N');
+		}
+		if (!empty($boardConfig['use']['notice'])) {
+			$query->where(function ($inner) {
+				$inner->where('notice', '!=', 'Y')->orWhereNull('notice');
+			});
+		}
+		if (!empty($boardConfig['use']['category']) && !empty(request()->category)) {
+			$query->where('category', request()->category);
+		}
+
+		if ($board->code == 'webzine') {
+			$ahead = (clone $query)->where(function ($inner) use ($board) {
+				$inner->where('event_sDate', '>', $board->event_sDate)
+					->orWhere(function ($same) use ($board) {
+						$same->where('event_sDate', $board->event_sDate)
+							->where('sid', '>', $board->sid);
+					});
+			})->count();
+		} elseif (!empty($boardConfig['use']['date'])) {
+			$ahead = (clone $query)->where('event_sDate', '>', $board->event_sDate)->count();
+		} else {
+			$ahead = (clone $query)->where('sid', '>', $board->sid)->count();
+		}
+
+		return (int) floor($ahead / $perPage) + 1;
+	}
+
+	// 게시글 목록
 	public function listService(Request $request)
 	{
 		$code = $request->code;
@@ -315,7 +393,22 @@ class BoardServices extends AppServices
 			return $this->eventSchedule($request);
 		}
 
-		$query = $this->applyBoardCode(Board::withCount('files'), $code, $boardConfig);
+		$categories = $boardConfig['category']['item'] ?? [];
+		if (($boardConfig['skin'] ?? '') == 'accordion' && !isset($categories[$category])) {
+			$category = (string) array_key_first($categories);
+			$request->merge(['category' => $category]);
+			$request->query->set('category', $category);
+		}
+		if (empty($boardConfig['use']['category'])) {
+			$category = null;
+		}
+
+		$posts = Board::withCount('files');
+		if (($boardConfig['skin'] ?? '') == 'accordion') {
+			$posts->with('files');
+		}
+
+		$query = $this->applyBoardCode($posts, $code, $boardConfig);
 
 		if ($code == 'webzine') {
 			// event_sDate는 웹진 년도(YYYY-01-01). 최신 년도가 먼저 온다.
@@ -367,6 +460,7 @@ class BoardServices extends AppServices
 		return $this->data;
 	}
 
+	// 행사 일정
 	public function eventSchedule(Request $request)
 	{
 		$code = $request->code;
@@ -392,7 +486,7 @@ class BoardServices extends AppServices
 		if (!empty($gubun)) {
 			$query->where('gubun', $gubun);
 		}
-		if (!empty($category)) {
+		if (!empty($boardConfig['use']['category']) && !empty($category)) {
 			$query->where('category', $category);
 		}
 
@@ -409,6 +503,7 @@ class BoardServices extends AppServices
 		return $this->data;
 	}
 
+	// 게시글 등록·수정 화면
 	public function upsertService(Request $request)
 	{
 		$sid = $request->sid ?? null;
@@ -426,6 +521,7 @@ class BoardServices extends AppServices
 		return $this->data;
 	}
 
+	// 외부 링크 이동
 	public function linkService(Request $request)
 	{
 		$board = Board::where('code', $request->code)->find($request->sid);
@@ -442,6 +538,7 @@ class BoardServices extends AppServices
 		return redirect()->away($board->link_url);
 	}
 
+	// 게시글 상세
 	public function viewService(Request $request)
 	{
 		$board = Board::with('files')->withCount('files')->findOrFail($request->sid);
@@ -484,14 +581,20 @@ class BoardServices extends AppServices
 		}
 	}
 
+	// 목록 주소
 	private function listUrl()
 	{
-		if(!empty(request()->category)){
-			return route('board', ['code' => request()->code, 'category'=>request()->category ]);
+		$code = request()->code;
+		$boardConfig = getConfig('board')[$code] ?? [];
+		$params = ['code' => $code];
+		if (!empty($boardConfig['use']['category']) && !empty(request()->category)) {
+			$params['category'] = request()->category;
 		}
-		return route('board', ['code' => request()->code]);
+
+		return route('board', $params);
 	}
 
+	// 게시글 등록
 	private function boardCreate(Request $request)
 	{
 		if (!isAdmin()) {
@@ -522,6 +625,7 @@ class BoardServices extends AppServices
 		}
 	}
 
+	// 게시글 수정
 	private function boardUpdate(Request $request)
 	{
 		if (!isAdmin()) {
@@ -551,6 +655,7 @@ class BoardServices extends AppServices
 		}
 	}
 
+	// 게시글 삭제
 	private function boardDelete(Request $request)
 	{
 		if (!isAdmin()) {
@@ -575,6 +680,7 @@ class BoardServices extends AppServices
 		}
 	}
 
+	// 게시글 항목 변경
 	private function dbChange(Request $request)
 	{
 		if (!isAdmin()) {
@@ -600,10 +706,15 @@ class BoardServices extends AppServices
 		}
 	}
 
+	// 팝업 미리보기
 	private function popupPreview(Request $request)
 	{
-		$files = [];
 		$popupSkin = $request->popup_skin;
+		if ($popupSkin == 'none' || $popupSkin == 'N') {
+			return $this->buildAlert('팝업 템플릿이 없습니다.');
+		}
+
+		$files = [];
 
 		if ($request->sid != 0) {
 			foreach (BoardFile::where('bsid', $request->sid)->whereNotIn('sid', $request->plupload_file_del ?? [])->get() as $row) {
@@ -638,6 +749,7 @@ class BoardServices extends AppServices
 		]);
 	}
 
+	// 조회수 증가
 	private function refCounter(Request $request)
 	{
 		// ip 기준으로 조회수 하루에 한번씩

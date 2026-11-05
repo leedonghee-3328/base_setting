@@ -1,5 +1,24 @@
 @extends('layouts.web-layout')
 
+@section('addStyle')
+	<style>
+		.fee-pay-layer {
+			position: fixed;
+			top: 0;
+			left: 0;
+			z-index: 1000;
+			width: 100%;
+			height: 100%;
+		}
+		.fee-pay-layer iframe {
+			width: 100%;
+			height: 100%;
+			border: 0;
+			background: transparent;
+		}
+	</style>
+@endsection
+
 @section('contents')
 	@include('layouts.include.sub-menu-wrap')
 
@@ -107,6 +126,12 @@
 	</article>
 @endsection
 
+@section('popup')
+	<div id="fee-pay-layer" class="fee-pay-layer" style="display: none;">
+		<iframe id="fee-pay-frame" name="fee-pay-frame" title="회비 납부"></iframe>
+	</div>
+@endsection
+
 @section('addScript')
 	<script>
 		$(document).on('click', '.call-custom-popup', function (e) {
@@ -132,13 +157,15 @@
 				popupUrl += '&method=' + method;
 			}
 
-			const popupHeight = isEmpty($(this).data('height')) ? 800 : $(this).data('height');
-			const popupWidth = isEmpty($(this).data('width')) ? 950 : $(this).data('width');
-			const popName = isEmpty($(this).data('popup_name')) ? 'fee-popup' : $(this).data('popup_name');
-			const popupY = (window.screen.height / 2) - (popupHeight / 2);
-			const popupX = (window.screen.width / 2) - (popupWidth / 2);
-
-			window.open(popupUrl, popName, 'status=no, height=' + popupHeight + ', width=' + popupWidth + ', left=' + popupX + ', top=' + popupY);
+			$('#fee-pay-frame').attr('src', popupUrl);
+			$('#fee-pay-layer').show();
+			$('html, body').addClass('ovh');
 		});
+
+		function closeFeePayLayer() {
+			$('#fee-pay-frame').attr('src', 'about:blank');
+			$('#fee-pay-layer').hide();
+			$('html, body').removeClass('ovh');
+		}
 	</script>
 @endsection

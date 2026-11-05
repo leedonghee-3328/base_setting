@@ -475,6 +475,24 @@
 }
 
 
+/* 이메일무단수집 */
+.popup-wrap:not(.win-popup-wrap).type-email .popup-contents {
+    max-width: 750px;
+}
+.popup-wrap.type3.type-email .popup-tit-wrap {
+    padding: 20px 30px;
+    border-bottom: 2px solid #BED3DF;
+}
+.popup-wrap.type3.type-email .popup-con img {
+    border: 0;
+}
+.popup-wrap.type3.type-email .popup-con {
+    word-break: keep-all;
+}
+.popup-wrap.type3.type-email .tit {
+    font-size: 2.4rem;
+}
+
 
 
 /*---- Site Map ----*/
@@ -814,6 +832,15 @@
     }
     .type-fee .popup-con .fee-total {
         font-size: 18px;
+    }
+
+
+    /* 이메일무단수집 */
+    .popup-wrap.type3.type-email .popup-con img {
+        width: 60px;
+    }
+    .popup-wrap.type3.type-email .tit {
+        font-size: 20px;
     }
 
 }

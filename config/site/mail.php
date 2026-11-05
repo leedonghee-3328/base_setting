@@ -28,9 +28,9 @@ return [
 
     // 메일 발송 타입
     'send_type' => [
-        '1' => '회원등급',
-        '2' => '주소록발송',
-        '9' => '테스트발송',
+        '1' => '회원발송',
+        '2' => '주소록 발송',
+        '9' => '테스트 발송',
     ],
 
     // 메일 발송 상태
@@ -42,21 +42,28 @@ return [
 
     // 버튼 사용
     'use_btn' => [
-        '1' => '자세히 보기',
+        '1' => '자세히보기',
         '2' => '바로가기',
-        '9' => '사용 안함',
+        '9' => '사용안함',
     ],
+
+    // 등록 화면에서 고르는 메일폼
+    'form_template' => ['A', 'none'],
 
     // 메일 템플릿 (관리자용)
     'admin_template' => [
-//        'none' => [
-//            'name' => '템플릿 없음',
-//            'path' => 'admin.mail.template.none',
-//        ],
+        'basic' => [
+            'name' => '기본',
+            'path' => 'admin.mail.template.template-basic',
+        ],
          'A' => [
-             'name' => 'TYPE-A',
+             'name' => '템플릿A',
              'path' => 'admin.mail.template.template-A',
          ],
+        'none' => [
+            'name' => '템플릿 없음',
+            'path' => 'admin.mail.template.none',
+        ],
         'B' => [
             'name' => 'TYPE-B',
             'path' => 'admin.mail.template.template-B',

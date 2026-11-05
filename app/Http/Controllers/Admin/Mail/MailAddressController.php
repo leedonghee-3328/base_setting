@@ -45,4 +45,9 @@ class MailAddressController extends Controller
     {
         return $this->mailAddressServices->dataAction($request);
     }
+
+    public function failExcel(Request $request)
+    {
+        return $this->mailAddressServices->failExcelService($request);
+    }
 }

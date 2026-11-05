@@ -322,11 +322,14 @@ const ajaxSuccessData = (obj) => {
     }
 
     if (obj.winClose) {
-        if (obj.winClose.reload) {
-            opener.location.reload();
+        if (window.parent && window.parent !== window) {
+            window.parent.location.reload();
+        } else {
+            if (obj.winClose.reload && window.opener) {
+                window.opener.location.reload();
+            }
+            window.close();
         }
-
-        window.close();
     }
 
     if (obj.parentsReload) {

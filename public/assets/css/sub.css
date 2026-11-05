@@ -362,6 +362,19 @@
     line-height: 1.3;
     vertical-align: top;
 } 
+.sub-tit-wrap.has-btn {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.sub-tit-wrap.has-btn .btn {
+    margin-left: auto;
+}
+.sub-tit-wrap.has-btn .btn.btn-small {
+    padding: 10px 20px;
+}
 
 
 /* Sign-Up::Login */
@@ -374,7 +387,7 @@
     letter-spacing: -0.04em;
 }
 .login-form{
-    width: 48%;
+    width: 50%;
 }
 .login-form form{
     max-width: 400px;
@@ -421,7 +434,7 @@
     color: #fff;
 }
 .login-info{
-    width: 52%;
+    width: 50%;
     padding: 70px 20px;
     background-repeat: no-repeat;
     background-position: center;
@@ -464,6 +477,48 @@
 .btn.btn-signup .icon {
     margin-left: 40px;
 }
+/* 26.11.05 추가 */
+.login-text-wrap {
+	padding: 35px;
+	font-size: 1.8rem;
+	line-height: 1.7;
+}
+.login-text-wrap.has-bg {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background-color: rgba(62, 166, 217, 0.05);
+}
+.login-warning-wrap {
+	display: flex;
+	align-items: stretch;
+	gap: 20px;
+	margin: 22px 0;
+}
+.login-warning-wrap > div {
+	flex: 1;
+	text-align: center;
+	border: 1px solid #CBCBCB;
+}
+.login-text-wrap p {
+	font-size: 2.2rem;
+	font-weight: 500;
+	color: #124F90;
+	margin-bottom: 26px;
+}
+.login-text-wrap .tit > span {
+    padding: 3px 0;
+	padding-left: 42px;
+	color: #0096E0;
+	background-repeat: no-repeat;
+	background-image: url('../image/sub/ic_login_warning.png');
+	background-position: 0 0;
+}
+.login-text-wrap:last-child p{
+    margin-bottom: 31px;
+}
+
+
 
 
 /* Sign-Up::Forgotten your ID */
@@ -1116,6 +1171,9 @@ p.term-tit {
     margin: 0 5px;
 }
 .sch-wrap.type-hospital .btn-sch{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: auto;
     height: 40px;
     padding: 0 20px;
@@ -1127,6 +1185,9 @@ p.term-tit {
     background-image: none;
 }
 .sch-wrap.type-hospital .btn-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-left: 2px;
     width: auto;
     height: 40px;
@@ -1509,4 +1570,620 @@ p.term-tit {
 }
 .greeting-wrap .text-conbox p.sign {
     margin-top: 40px;
+}
+
+
+/* 연혁 */
+.history-contents .year-rolling-wrap{
+    position: relative;
+    width: 82%;
+    margin: 0 auto;
+    margin-bottom: 60px;
+}
+.history-contents .btn-year-arrow{
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.history-contents .btn-year-prev{
+    left: 0;
+    background-image: url('../image/sub/ic_year_prev.png');
+}
+.history-contents .btn-year-next{
+    right: 0;
+    background-image: url('../image/sub/ic_year_next.png');
+}
+.history-contents .year-rolling{
+    position: relative;
+    margin: 0 55px;
+}
+.history-contents .year-rolling:before{
+    display: block;
+    content: '';
+    clear: both;
+    position: absolute;
+    z-index: -1;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: #e8e7f1;
+}
+.history-contents .year-rolling a{
+    position: relative;
+    padding-top: 60px;
+    font-size: 2.2rem;
+    color: #c2bfd3;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-align: center;
+    transition: 0.3s ease;
+}
+.history-contents .year-rolling a:before{
+    display: block;
+    content: '';
+    clear: both;
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 5px;
+    transition: 0.3s ease;
+}
+.history-contents .year-rolling .current:before{
+    width: 100%;
+    background: linear-gradient(to right, #008bd1, #794597);
+}
+.history-contents .year-rolling a span{
+    padding-bottom: 3px;
+}
+.history-contents .year-rolling .current > span{
+    display: inline-block;
+    color: #6663ad;
+    font-weight: 600;
+    box-shadow: inset 0 -10px #f1eeff;
+    vertical-align: top;
+    transition: 0.3s ease;
+}
+
+.history-contents .history-wrap + .history-wrap {
+    margin-top: 100px;
+}
+.history-contents .history-inner + .history-inner {
+    margin-top: 100px;
+}
+.history-contents .history-inner{
+    position: relative;
+}
+.history-contents .history-inner:before{
+    display: block;
+    content: '';
+    clear: both;
+    position: absolute;
+    top: 30px;
+    left: 250px;
+    width: 4px;
+    height: 100%;
+    background-color: #BED3DF;
+}
+.history-contents .js-bar{
+    position: absolute;
+    top: 30px;
+    left: 250px;
+    width: 4px;
+    height: 0;
+    background-color: #0096E0;
+}
+.history-inner.no-bar:before {
+    display: none;
+}
+.history-inner.no-bar .js-bar {
+    display: none;
+}
+
+
+.history-contents .history-conbox{
+    display: flex;
+    gap: 50px;
+}
+.history-contents .history-conbox + .history-conbox{
+    margin-top: 60px;
+}
+.history-contents .year {
+    flex: 0 0 auto;
+    width: 200px;
+}
+.history-contents .year > span {
+    position: relative;
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #0096E0;
+}
+.history-contents .year > span:before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -15px;
+    top: -18px;
+    width: 57px;
+    height: 57px;
+    border-radius: 100%;
+    background-color: #FDFF82;
+}
+.history-contents .history-con{
+    padding-top: 20px;
+}
+.history-contents .history-con > li{
+    display: flex;
+    gap: 15px;
+    font-size: 1.7rem;
+    color: #636B85;
+    word-break: keep-all;
+}
+.history-contents .history-con > li + li{
+    margin-top: 40px;
+}
+.history-contents .history-con .date{
+    position: relative;
+    flex: 0 0 auto;
+    width: 250px;
+    padding-left: 30px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #000;
+}
+.history-contents .history-con .date:before{
+    display: block;
+    content: '';
+    clear: both;
+    position: absolute;
+    top: 4px;
+    left: -8px;
+    width: 20px;
+    height: 20px;
+    border: 5px solid #0096E0;
+    border-radius: 50%;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.history-all-wrap .sub-tit-wrap {
+    margin-top: 140px;
+}
+.history-all-wrap .sub-tit {
+    color: #0096E0;
+}
+.executive-list-conbox {
+    display: flex;
+    margin-bottom: 100px;
+    border-radius: 5px;
+    background-color: #F1F4FD;
+}
+.executive-list-conbox .tit {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 186px;
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #fff;
+    border-radius: 5px;
+    background: linear-gradient(120deg, #4D97D0 4.93%, #414592 95.07%);
+}
+.executive-list-conbox .conbox-list {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 0;
+    padding: 20px 0;
+    margin-left: 3vw;
+}
+.executive-list-conbox .conbox-list > li {
+    display: flex;
+    justify-content: flex-start;
+    width: calc(100% / 5);
+    line-height: 1;
+    word-break: keep-all;
+}
+.executive-list-conbox .conbox-list > li > span {
+    min-width: 80px;
+    padding-right: 10px;
+    margin-right: 8px;
+    border-right: 2px solid #242424;
+    font-weight: 600;
+    line-height: 1;
+    text-align: right;
+}
+
+
+/* 질환별 */
+.organ-intro-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.organ-intro-list > li {
+    position: relative;
+    width: calc((100% - 80px) / 5);
+    height: 120px;
+}
+.organ-intro-list > li > a {
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #000;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px solid #BED3DF;
+    background: #FFF;
+}
+.organ-intro-list > li:hover > a {
+    background: linear-gradient(105deg, #6554A6 10%, #5BA1C3 90%);
+    color: #fff;
+}
+.organ-intro-list > li .more {
+    display: none;
+    width: 100%;
+    height: 42px;
+    margin-bottom: 5px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url(../image/sub/ic_organ_intro.png);
+    transition: all 0.2s ease;
+}
+.organ-intro-list > li:hover .more {
+    display: block;
+}
+
+.selc-bar-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    height: 95px;
+    margin-bottom: 45px;
+    padding: 0 36px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #4A74A1 0%, #6F8BBE 100%);
+}
+.selc-bar-box .tit {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #fff;
+}
+.selc-bar-box .form-item {
+    max-width: 260px;
+    width: 100%;
+}
+
+.bg-box.type-disease {
+    padding: 50px 34px;
+    word-break: keep-all;
+    background-color: #F1F4FD;
+}
+.bg-box.type-disease .tit {
+    margin-bottom: 20px;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+.sub-contit.type2 {
+    padding-top: 0;
+    padding-left: 38px;
+    font-size: 2.8rem;
+    background-position: left center;
+    background-image: url(../image/sub/ic_sub_contit02.png);
+}
+.dot-text {
+    position: relative;
+    padding-left: 16px;
+}
+.dot-text::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 100%;
+    background-color: #0096E0;
+}
+.dot-text + .dot-text {
+    margin-top: 10px;
+}
+.disease-img-box {
+    margin: 40px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1000px;
+    text-align: center;
+}
+.disease-img-box .img-wrap {
+    padding: 5px;
+}
+.disease-img-box .caption {
+    margin-top: 5px;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: #368EB7;
+    text-align: center;
+    word-break: keep-all;
+}
+.board-accordion-type2.type-disease .acco-list > li {
+    border-color: #BED3DF;
+    border-radius: 5px;
+}
+.board-accordion-type2.type-disease .acco-tit {
+    padding: 20px;
+    font-size: 1.7rem;
+    font-weight: 400;
+    border-radius: 5px;
+}
+.board-accordion-type2.type-disease .acco-list > li.on .acco-tit {
+    font-weight: 600;
+    color: #0096E0;
+    background-color: #F5FAFD ;
+}
+.board-accordion-type2.type-disease .acco-tit::before {
+    width: 14px;
+    height: 8px;
+    background-image: url(../image/sub/ic_acco_arrow_type_disease.png);
+}
+.board-accordion-type2.type-disease .acco-list .acco-con {
+    border-top: 0;
+    border-radius: 5px;
+    background-color: #fff;
+}
+.board-accordion-type2.type-disease .acco-list .acco-con p + p {
+    margin-top: 10px;
+}
+.type-disease .acco-list .acco-con .ref-conbox {
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 13px;
+    color: #666;
+    border-radius: 5px;
+    background-color: #fafafa;
+}
+.type-disease .acco-list .acco-con .ref-conbox .tit {
+    font-size: 14px;
+    font-weight: 600;
+}
+.type-disease .acco-list .acco-con .ref-conbox .list-type-bar > li {
+    padding-left: 10px;
+}
+.type-disease .acco-list .acco-con .ref-conbox .list-type-bar > li:before {
+    top: 9px;
+    width: 4px;
+    background-color: #777;
+}
+.age-check-box {
+    display: flex;
+    gap: 30px;
+}
+.age-check-box + .age-check-box {
+    margin-top: 30px;
+}
+.age-check-box .circle-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    border-radius: 100%;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #fff;
+}
+.age-check-box .circle-text strong {
+    font-size: 3.4rem;
+    font-weight: 600;
+}
+.age-check-box .list-type-check > li + li {
+    margin-top: 2px;
+}
+.age-check-box .list-type-check > li {
+    padding-left: 22px;
+    font-size: 1.7rem;
+}
+.age-check-box.type1 .circle-text {
+    background-color: #E99724;
+}
+.age-check-box.type1 .list-type-check > li:before {
+    color: #E99724;
+}
+.age-check-box.type2 .circle-text {
+    background-color: #86B927;
+}
+.age-check-box.type2 .list-type-check > li:before {
+    color: #86B927;
+}
+.age-check-box.type3 .circle-text {
+    background-color: #4FC0AE;
+}
+.age-check-box.type3 .list-type-check > li:before {
+    color: #4FC0AE;
+}
+.age-check-box.type4 .circle-text {
+    background-color: #4CA2D7;
+}
+.age-check-box.type4 .list-type-check > li:before {
+    color: #4CA2D7;
+}
+.age-check-box.type5 .circle-text {
+    background-color: #C962AA;
+}
+.age-check-box.type5 .list-type-check > li:before {
+    color: #C962AA;
+}
+.bg-box.type-age {
+    display: flex;
+    gap: 14px;
+    margin-top: 80px;
+    padding: 15px 30px;
+    color: #CA1D38;
+    border-radius: 5px;
+    background-color: #FEEBEE;
+}
+.round-tit > span {
+    display: inline-block;
+    padding: 8px 25px;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 100px;
+    background-color: #368EB7;
+}
+.type-disease .em-text {
+    font-weight: 600;
+    color: #368EB7;
+}
+.bg-box.type-ready {
+    background-color: #F9F9F9;
+}
+.btn-flex-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.btn-flex-box .btn {
+    display: flex;
+    align-items: center;
+    width: calc((100% - 20px) / 2);
+    min-height: 80px;
+    padding: 20px 30px;
+    padding-right: 100px;
+    line-height: 1.2;
+    word-break: keep-all;
+    border-radius: 5px;
+    background-color: #EDF2FF;
+    background-repeat: no-repeat;
+    background-position: right 30px center;
+}
+.btn-flex-box .btn.pdf {
+    background-image: url(../image/sub/ic_file_pdf.png);
+}
+.btn-flex-box .btn.excel {
+    background-image: url(../image/sub/ic_file_excel.png);
+}
+.flex-text-box {
+    display: flex;
+    gap: 20px;
+}
+.flex-text-box .disease-img-box {
+    flex: 1 0 auto;
+    margin-top: 0;
+}
+
+/* 청각FAQ */
+.bg-box.type-faq {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 35px;
+    padding: 30px 48px;
+    margin-bottom: 35px;
+    border-radius: 5px;
+}
+.bg-box.type-faq strong {
+    display: block;
+    font-size: 1.8rem;
+}
+
+/* 위원회 공간 */
+.organ-intro-list.type-excutive {
+    justify-content: flex-start;
+    gap: 20px;
+}
+.organ-intro-list.type-excutive > li {
+    width: calc((100% - 60px) / 4);
+    height: 150px;
+}
+.type-excutive > li .view-more {
+    margin-top: 15px;
+    padding: 12px 28px;
+    font-size: 1.4rem;
+    font-weight: 400;
+    border-radius: 80px;
+    background-color: #F1F4FD;
+}
+.type-excutive > li:hover .view-more {
+    color: #000;
+}
+
+
+/* 관련사이트 */
+.related-site-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.related-site-list > li {
+    width: calc((100% - 48px) / 4);
+}
+.related-site-list > li > a {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px solid #BED3DF;
+}
+.related-site-list > li > a img {
+    max-width: 100%;
+    object-fit: cover;
+}
+.related-site-list > li:hover > a {
+    
+}
+.related-site-list > li > a:before {
+    content: '바로가기';
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 4px 22px;
+    font-size: 1.4rem;
+    background-color: #fff;
+    border-radius: 50px;
+    display: none;
+}
+.related-site-list > li:hover > a:before {
+    display: inline-block;
+}
+.related-site-list > li > a:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(105deg, #6554A6 10%, #5BA1C3 90%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.related-site-list > li > a:hover:after {
+    opacity: 1;
 }

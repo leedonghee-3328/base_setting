@@ -1,7 +1,7 @@
 @extends('layouts.popup-layout')
 
 @section('contents')
-	<div id="pop-presentation" class="popup-wrap type2 type-fee" style="display: block;">
+	<div id="pop-presentation" class="popup-wrap type2 type-fee" style="display: flex;">
 		<div class="popup-contents">
 			<div class="popup-conbox">
 				<div class="popup-contit-wrap text-left">
@@ -10,8 +10,29 @@
 				<div class="scroll-y">
 					<div class="popup-con">
 						<div class="write-form-wrap">
-							<form id="regFrm" method="post" data-sid="{{ $feeSid ?? 0 }}" action="{{ route('fee.data') }}" data-case="payment-create" onsubmit="return false;">
+							<form id="regFrm" name="order_info" method="post" data-sid="{{ $feeSid ?? 0 }}" action="{{ route('fee.data') }}" data-case="payment-create" onsubmit="return false;">
+								@csrf
 								<input type="hidden" name="price" value="{{ $tot_price ?? 0 }}" readonly>
+								@if(!empty($kcpOrder))
+									<input type="hidden" name="ordr_idxx" value="{{ $kcpOrder['ordr_idxx'] }}">
+									<input type="hidden" name="good_name" value="{{ $kcpOrder['good_name'] }}">
+									<input type="hidden" name="good_mny" value="{{ $kcpOrder['good_mny'] }}">
+									<input type="hidden" name="buyr_name" value="{{ $kcpOrder['buyr_name'] }}">
+									<input type="hidden" name="buyr_tel2" value="{{ $kcpOrder['buyr_tel2'] }}">
+									<input type="hidden" name="buyr_mail" value="{{ $kcpOrder['buyr_mail'] }}">
+									<input type="hidden" name="site_cd" value="{{ $kcpOrder['site_cd'] }}">
+									<input type="hidden" name="site_name" value="{{ $kcpOrder['site_name'] }}">
+									<input type="hidden" name="pay_method" value="100000000000">
+									<input type="hidden" name="quotaopt" value="12">
+									<input type="hidden" name="res_cd" value="">
+									<input type="hidden" name="res_msg" value="">
+									<input type="hidden" name="enc_info" value="">
+									<input type="hidden" name="enc_data" value="">
+									<input type="hidden" name="tran_cd" value="">
+									<input type="hidden" name="param_opt_1" value="{{ $kcpOrder['param_opt_1'] }}">
+									<input type="hidden" name="param_opt_2" value="{{ $kcpOrder['param_opt_2'] }}">
+									<input type="hidden" name="param_opt_3" value="{{ $kcpOrder['param_opt_3'] }}">
+								@endif
 								@if($payMethod != '')
 									<input type="hidden" name="payment_method" value="{{ $payMethod }}">
 								@endif
@@ -88,8 +109,12 @@
 									</div>
 
 									<div class="btn-wrap text-center">
-										<a href="javascript:self.close();" class="btn btn-type1 color-type1">취소</a>
-										<button type="submit" class="btn btn-type1 color-type2">확인</button>
+										<a href="javascript:closeFeePay();" class="btn btn-type1 color-type1">취소</a>
+										@if($payMethod == 'C')
+											<button type="button" class="btn btn-type1 color-type2" id="kcp-pay">카드결제</button>
+										@else
+											<button type="submit" class="btn btn-type1 color-type2">확인</button>
+										@endif
 									</div>
 								</fieldset>
 							</form>
@@ -97,16 +122,42 @@
 					</div>
 				</div>
 			</div>
-			<button type="button" class="btn btn-pop-close" onclick="self.close();"><span class="hide">팝업 닫기</span></button>
+			<button type="button" class="btn btn-pop-close" onclick="closeFeePay();"><span class="hide">팝업 닫기</span></button>
 		</div>
 	</div>
 @endsection
 
 @section('addScript')
+	@if(!empty($kcpOrder) && empty($kcpMobile))
+		<script>
+			function m_Completepayment(FormOrJson, closeEvent) {
+				var frm = document.order_info;
+				GetField(frm, FormOrJson);
+				if (frm.res_cd.value == '0000') {
+					frm.action = @json(route('fee.kcp'));
+					frm.submit();
+				} else {
+					alert('[' + frm.res_cd.value + '] ' + frm.res_msg.value);
+					closeEvent();
+				}
+			}
+		</script>
+		<script src="{{ $kcpOrder['js_url'] }}"></script>
+	@endif
 	<script>
+		function closeFeePay() {
+			if (window.parent && window.parent !== window && typeof window.parent.closeFeePayLayer == 'function') {
+				window.parent.closeFeePayLayer();
+				return;
+			}
+			window.close();
+		}
+
 		const form = '#regFrm';
 		const dataUrl = '{{ route('fee.data') }}';
 		const presetMethod = '{{ $payMethod }}';
+		const kcpMobile = {{ !empty($kcpMobile) ? 'true' : 'false' }};
+		const kcpTradeUrl = @json(route('fee.kcp.trade'));
 
 		const paymentMethod = () => {
 			if (presetMethod != '') {
@@ -126,6 +177,10 @@
 				$('input[name="payment_method"]').first().focus();
 				return false;
 			}
+			if (method == 'C') {
+				kcpPay();
+				return false;
+			}
 			if (method == 'B') {
 				if (isEmpty($('#depositor').val())) {
 					alert('입금자명을 입력해주세요.');
@@ -142,8 +197,40 @@
 				$('#deposit_date').val('');
 			}
 
-			callMultiAjax(dataUrl, newFormData(form));
+			$.getJSON('{{ route('fee.csrf') }}', function (res) {
+				if (!res || res.token == '') {
+					alert('{{ errorMsg('419') }}');
+					return;
+				}
+				$('meta[name="csrf-token"]').attr('content', res.token);
+				$.ajaxSetup({ headers: { 'X-CSRF-TOKEN': res.token } });
+				const formData = newFormData(form);
+				formData.delete('_token');
+				callMultiAjax(dataUrl, formData);
+			}).fail(function () {
+				alert('{{ errorMsg('419') }}');
+			});
 			return false;
+		});
+
+		function kcpPay() {
+			if ({{ (int) ($tot_price ?? 0) }} < 1) {
+				alert('결제할 회비가 없습니다.');
+				return;
+			}
+			const payForm = document.order_info;
+			if (kcpMobile) {
+				payForm.action = kcpTradeUrl;
+				payForm.submit();
+				return;
+			}
+			try {
+				KCP_Pay_Execute_Web(payForm);
+			} catch (e) {}
+		}
+
+		$(document).on('click', '#kcp-pay', function () {
+			kcpPay();
 		});
 	</script>
 @endsection

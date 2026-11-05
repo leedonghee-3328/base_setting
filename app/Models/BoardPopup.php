@@ -33,10 +33,10 @@ class BoardPopup extends Model
         $popup_contents = ($popup_select == '1') ? $data['contents'] : $data['popup_contents'];
         $popup_skin = $data['popup_skin'] ?? 'A';
 
-        $this->width = $data['width'];
-        $this->height = $data['height'];
-        $this->position_x = $data['position_x'];
-        $this->position_y = $data['position_y'];
+        $this->width = 600;
+        $this->height = 500;
+        $this->position_x = 0;
+        $this->position_y = 0;
         $this->popup_sDate = $data['popup_sDate'];
         $this->popup_eDate = $data['popup_eDate'];
         $this->popup_skin = ($popup_skin == 'none') ? 'N' : substr($popup_skin, 0, 1);

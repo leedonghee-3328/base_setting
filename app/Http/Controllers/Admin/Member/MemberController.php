@@ -22,7 +22,15 @@ class MemberController extends Controller
 
     public function index(Request $request)
     {
-        view()->share(['sub_key' => 'S1']);
+        $cases = getConfig('user')['list_case'];
+        $case = (string) ($request->case ?? '');
+        $current = $cases[$case == '' ? 'all' : $case] ?? $cases['all'];
+
+        view()->share([
+            'sub_key' => $current['menu'],
+            'sub_title' => $current['name'],
+        ]);
+
         return view('admin.member.index', $this->memberServices->indexService($request));
     }
 
@@ -34,6 +42,11 @@ class MemberController extends Controller
     public function popupSearch(Request $request)
     {
         return view('admin.member.popup.search', $this->memberServices->popupSearchService($request));
+    }
+
+    public function popupStatus(Request $request)
+    {
+        return view('admin.member.popup.status', $this->memberServices->popupStatusService($request));
     }
     
     public function excel(Request $request)

@@ -47,9 +47,14 @@ class MailList extends Model
 
             $ml_sid = $mail->sid;
 
-            if (!empty($plupload_file)) {
-                /* 첨부파일 (plupload) */
-                foreach (json_decode($plupload_file, true) as $row) {
+            $uploadRows = json_decode((string) $plupload_file, true);
+
+            if (is_array($uploadRows)) {
+                foreach ($uploadRows as $row) {
+                    if (!is_array($row) || empty($row['realfile']) || empty($row['filename'])) {
+                        continue;
+                    }
+
                     $file = new MailFile();
                     $file->setByData($row, $ml_sid);
                     $file->save();

@@ -265,6 +265,13 @@ body.ovh{
 	left: 0;
 	top: 0;
 }
+.list-type-decimal.type2 > li::before {
+	content: '(' counter(number) ')';
+	counter-increment: number 1;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
 .list-type-bar > li{
     padding-left: 15px;
 }

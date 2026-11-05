@@ -11,8 +11,9 @@
 @endsection
 
 @section('contents')
+    <div id="upload-panel">
     <div class="sub-tit-wrap">
-        <h3 class="sub-tit">명단 일괄 등록</h3>
+        <h3 class="sub-tit">엑셀 업로드</h3>
     </div>
 
     <div style="font-weight: bold; padding-bottom: 15px;">
@@ -26,10 +27,37 @@
         </div>
 
         <div class="btn-wrap text-center">
-            <a href="javascript:window.close();" class="btn btn-type1 color-type6">취소</a>
             <button type="submit" class="btn btn-type1 color-type3" id="submit">등록</button>
+            <a href="javascript:window.close();" class="btn btn-type1 color-type6">닫기</a>
         </div>
     </form>
+    </div>
+
+    <div id="fail-panel" style="display: none;">
+        <div class="sub-tit-wrap">
+            <h3 class="sub-tit">등록 실패 목록</h3>
+        </div>
+        <p id="fail-summary" style="font-size: 1.5rem; font-weight: 700; padding-bottom: 12px;"></p>
+        <div class="table-wrap">
+            <table class="cst-table list-table">
+                <thead>
+                    <tr>
+                        <th scope="col">이름</th>
+                        <th scope="col">이메일</th>
+                        <th scope="col">휴대폰번호</th>
+                        <th scope="col">등록실패이유</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <form id="fail-excel" method="post" action="{{ route('mail.address.fail-excel') }}" class="btn-wrap text-center">
+            @csrf
+            <input type="hidden" name="rows" id="fail-rows">
+            <button type="button" class="btn btn-type1 color-type3 js-fail-excel">엑셀 다운로드</button>
+            <a href="javascript:window.close();" class="btn btn-type1 color-type6">닫기</a>
+        </form>
+    </div>
 @endsection
 
 @section('addScript')
@@ -42,18 +70,16 @@
         const hadsonHeaers = [
             '<b class="handson-headers">이름</b>',
             '<b class="handson-headers">이메일</b>',
-            '휴대전화',
-            '근무처명',
+            '휴대폰',
         ];
 
         const handson = new Handsontable(document.getElementById('handsontable'), {
             colHeaders: hadsonHeaers,
-            colWidths: [250, 450, 250, 250],
+            colWidths: [250, 450, 250],
             data: [{
                 name: '',
                 name1: '',
                 name2: '',
-                name3: '',
             }],
             licenseKey: 'non-commercial-and-evaluation',
             rowHeaders: "✚",
@@ -64,6 +90,10 @@
 
         $(document).on('submit', form, function(e) {
             e.preventDefault();
+
+            if (!confirm('정말 등록하시겠습니까?')) {
+                return false;
+            }
 
             const resText = exportPlugin.exportAsString('csv', {
                 exportHiddenRows: true,     // default false, exports the hidden rows
@@ -87,7 +117,6 @@
                     name: excelData[0],
                     email: excelData[1],
                     mobile: excelData[2],
-                    office: excelData[3],
                 }
 
                 if(isEmpty(excelData.name)) {
@@ -102,12 +131,6 @@
                     return false;
                 }
 
-                if(!emailCheck(excelData.email)) {
-                    submitCheck = false;
-                    alert('올바른 이메일 형식이 아닙니다.');
-                    return false;
-                }
-
                 formData.push(excelData)
             });
 
@@ -116,8 +139,49 @@
                 ajaxData.append('ma_sid', $(form).data('ma_sid'));
                 ajaxData.append('data', JSON.stringify(formData));
 
-                callMultiAjax(dataUrl, ajaxData);
+                callbackMultiAjax(dataUrl, ajaxData, function (data, error) {
+                    if (!data) {
+                        ajaxErrorData(error);
+                        return;
+                    }
+
+                    if (data.failList && data.failList.length) {
+                        alert(data.alert && data.alert.msg ? data.alert.msg : '');
+                        showFailList(data);
+                        return;
+                    }
+
+                    ajaxSuccessData(data);
+                });
             }
+        });
+
+        const showFailList = (data) => {
+            const saved = parseInt(data.savedCount, 10) || 0;
+            const $tbody = $('#fail-panel tbody').empty();
+
+            $.each(data.failList, function (_, row) {
+                $tbody.append(
+                    $('<tr>')
+                        .append($('<td>').text(row.name || ''))
+                        .append($('<td>').text(row.email || ''))
+                        .append($('<td>').text(row.mobile || ''))
+                        .append($('<td>').text(row.reason || ''))
+                );
+            });
+
+            $('#fail-summary').text('성공: ' + saved + '건 / 실패: ' + data.failList.length + '건');
+            $('#fail-rows').val(JSON.stringify(data.failList));
+            $('#upload-panel').hide();
+            $('#fail-panel').show();
+
+            if (saved > 0 && window.opener) {
+                window.opener.location.reload();
+            }
+        };
+
+        $(document).on('click', '.js-fail-excel', function () {
+            document.getElementById('fail-excel').submit();
         });
     </script>
 @endsection

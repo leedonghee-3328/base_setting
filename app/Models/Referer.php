@@ -9,38 +9,40 @@ use Jenssegers\Agent\Agent;
 
 class Referer extends Model
 {
-    use HasFactory;
+	use HasFactory;
 
-    protected $primaryKey = 'sid';
+	protected $primaryKey = 'sid';
 
-    protected $guarded = [
-        'sid',
-    ];
+	protected $guarded = [
+		'sid',
+	];
 
-    private function getKeyWord($request)
-    {
-        $keyword = [];
+	private function getKeyWord($referer)
+	{
+		$query = [];
+		parse_str((string) parse_url((string) $referer, PHP_URL_QUERY), $query);
 
-        if ($request->header('HTTP_REFERER')) {
-            foreach ($request->all() as $key => $val) {
-                $keyword[] = $val;
-            }
-        }
+		foreach (['q', 'query', 'keyword', 'kwd'] as $key) {
+			if (!empty($query[$key]) && is_string($query[$key])) {
+				return mb_substr(trim($query[$key]), 0, 255);
+			}
+		}
 
-        return implode(', ', $keyword);
-    }
+		return null;
+	}
 
-    public function setByData()
-    {
-        $agent = new Agent();
-        $request = request();
+	public function setByData()
+	{
+		$agent = new Agent();
+		$request = request();
+		$referer = $request->headers->get('referer');
 
-        $this->lang = 'ko';
-        $this->ip = $request->ip();
-        $this->u_sid = thisAuth()->check() ? thisPK() : null;
-        $this->referer = $request->header('HTTP_REFERER') ?? '직접접속';
-        $this->browser = $agent->browser();
-        $this->platform = $agent->platform();
-        $this->keyword = self::getKeyword($request);
-    }
+		$this->lang = 'ko';
+		$this->ip = $request->ip();
+		$this->u_sid = thisAuth()->check() ? thisPK() : null;
+		$this->referer = $referer ? mb_substr($referer, 0, 255) : '직접접속';
+		$this->browser = (string) ($agent->browser() ?: '-');
+		$this->platform = (string) ($agent->platform() ?: '-');
+		$this->keyword = $this->getKeyWord($referer);
+	}
 }

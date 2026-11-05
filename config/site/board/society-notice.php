@@ -23,7 +23,7 @@ return [
         'date_type' => ['D' => '하루', 'L' => '장기'], // 기간 타입
         'popup_contents' => ['1' => '공지 내용과 동일', '2' => '팝업 내용 새로 작성'], // 팝업내용
         'popup_detail' => ['N' => '설정안함', 'Y' => '설정함'], // 팝업 상세보기 링크 사용여부
-        'popup_skin' => ['none' => '없음', 'A' => 'TYPE A', 'B' => 'TYPE B', 'C' => 'TYPE C'], // 팝업 스킨
+        'popup_skin' => ['none' => '없음', 'A' => 'TYPE A'], // 팝업 스킨
         'popup_yn' => ['N' => '미사용', 'Y' => '사용'], // 팝업 사용여부
     ],
 
@@ -44,7 +44,7 @@ return [
         'popup' => true, // 팝업
         'secret' => false, // 비밀글
         'gubun' => false, // 구분
-        'category' => true, // 카테고리
+        'category' => false, // 카테고리
         'date' => false, // 기간설정
         'place' => false, // 장소
         'thumbnail' => false, // 썸네일파일

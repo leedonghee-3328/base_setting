@@ -31,9 +31,11 @@
 			</div>
 
 			<div id="board" class="board-wrap board-notice-type1">
-				<div class="btn-wrap text-right">
-					<a href="{{ route('hospital.write') }}" class="btn btn-board btn-write">등록</a>
-				</div>
+				@if(auth('web')->check())
+					<div class="btn-wrap text-right">
+						<a href="{{ route('hospital.write') }}" class="btn btn-board btn-write">등록</a>
+					</div>
+				@endif
 				<div class="hospital-list-wrap mt-10">
 					<ul class="search-result-list">
 						@forelse($list as $row)

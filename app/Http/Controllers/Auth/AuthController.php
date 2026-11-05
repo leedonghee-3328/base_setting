@@ -106,6 +106,13 @@ class AuthController extends Controller
         return view('auth.forget-pw');
     }
 
+    public function privacy()
+    {
+        view()->share(['sub_menu' => 'S3']);
+
+        return view('auth.privacy');
+    }
+
     public function data(Request $request)
     {
         return $this->authServices->dataAction($request);

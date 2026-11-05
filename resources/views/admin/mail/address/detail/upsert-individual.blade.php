@@ -5,10 +5,10 @@
 
 @section('contents')
     <div class="sub-tit-wrap">
-        <h3 class="sub-tit">명단 개별 {{ empty($addressDetail->sid) ? '등록' : '수정' }}</h3>
+        <h3 class="sub-tit">{{ empty(optional($addressDetail)->sid) ? '직접입력' : '명단 수정' }}</h3>
     </div>
 
-    <form id="individual-frm" method="post" action="{{ route('mail.address.data') }}" data-ma_sid="{{ request()->ma_sid }}" data-sid="{{ $addressDetail->sid ?? 0 }}" data-case="individual-{{ empty($addressDetail->sid) ? 'create' : 'update' }}">
+    <form id="individual-frm" method="post" action="{{ route('mail.address.data') }}" data-ma_sid="{{ request()->ma_sid }}" data-sid="{{ optional($addressDetail)->sid ?? 0 }}" data-case="individual-{{ empty(optional($addressDetail)->sid) ? 'create' : 'update' }}">
         <div class="write-wrap">
             <ul>
                 <li>
@@ -26,24 +26,17 @@
                 </li>
 
                 <li>
-                    <div class="form-tit">휴대전화</div>
+                    <div class="form-tit">휴대폰</div>
                     <div class="form-con">
                         <input type="text" name="mobile" id="mobile" value="{{ $addressDetail->mobile ?? '' }}" class="form-item" phoneHyphen>
-                    </div>
-                </li>
-
-                <li>
-                    <div class="form-tit">근무처명</div>
-                    <div class="form-con">
-                        <input type="text" name="office" id="office" value="{{ $addressDetail->office ?? '' }}" class="form-item">
                     </div>
                 </li>
             </ul>
         </div>
 
         <div class="btn-wrap text-center">
-            <a href="javascript:window.close();" class="btn btn-type1 color-type6">취소</a>
-            <button type="submit" class="btn btn-type1 color-type3" id="submit">{{ empty($addressDetail->sid) ? '등록' : '수정' }}</button>
+            <button type="submit" class="btn btn-type1 color-type3" id="submit">{{ empty(optional($addressDetail)->sid) ? '등록' : '수정' }}</button>
+            <a href="javascript:window.close();" class="btn btn-type1 color-type6">닫기</a>
         </div>
     </form>
 @endsection

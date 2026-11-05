@@ -54,12 +54,10 @@
 											<div class="form-group n2">
 												<div class="form-group-text">
 													<input type="text" name="event_sDate" id="event_sDate" class="form-item" value="{{ $eventStart }}" autocomplete="off" datepicker>
-													<input type="text" name="event_sTime" id="event_sTime" class="form-item timepicker" value="{{ $eventStartTime }}" autocomplete="off">
 													<span class="text eDate-display">~</span>
 												</div>
 												<div class="form-group-text eDate-display">
 													<input type="text" name="event_eDate" id="event_eDate" class="form-item" value="{{ $eventEnd }}" autocomplete="off" datepicker>
-													<input type="text" name="event_eTime" id="event_eTime" class="form-item timepicker" value="{{ $eventEndTime }}" autocomplete="off">
 												</div>
 											</div>
 										</div>
@@ -102,7 +100,7 @@
 							</div>
 							<div class="btn-wrap text-center">
 								<button type="submit" class="btn btn-type1 color-type2">{{ empty($board->sid) ? '등록' : '수정' }}</button>
-								<a href="{{ route('board', ['code' => $code]) }}" class="btn btn-type1 color-type1 btn-cancel">취소</a>
+								<a href="{{ !empty($board->sid) ? route('board.view', ['code' => $code, 'sid' => $board->sid]) : route('board', ['code' => $code]) }}" class="btn btn-type1 color-type1 btn-cancel">취소</a>
 							</div>
 						</fieldset>
 					</form>
@@ -129,23 +127,14 @@
 			$('.eDate-display').toggle(type == 'L');
 			if (type != 'L') {
 				clearPicker('event_eDate');
-				clearPicker('event_eTime');
 			}
 		};
 		toggleEndDate();
 		$(document).on('click', 'input[name=date_type]', toggleEndDate);
-		flatpickr('.timepicker', {
-			enableTime: true,
-			noCalendar: true,
-			dateFormat: 'H:i',
-			time_24hr: true,
-			allowInput: false,
-			locale: 'ko',
-		});
 		$(document).on('click', '.btn-cancel', function (e) {
 			e.preventDefault();
 			if (confirm('게시글 작성을 취소 하시겠습니까?')) {
-				history.back();
+				location.replace('{{ !empty($board->sid) ? route('board.view', ['code' => $code, 'sid' => $board->sid]) : route('board', ['code' => $code]) }}');
 			}
 		});
 		pluploadInit({

@@ -68,7 +68,7 @@
 						@endif
 					</td>
 					<td>
-						<a href="javascript:void(0);" class="btn btn-small color-type1">회비/참석현황</a>
+						<a href="{{ route('member.popup.status', ['sid' => $row->sid]) }}" class="btn btn-small color-type1 call-popup" data-name="member-status" data-width="1400" data-height="800">회비/참석현황</a>
 					</td>
 					<td>
 						<a href="javascript:void(0);" class="btn btn-small color-type5 user-login">로그인</a>

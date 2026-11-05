@@ -60,19 +60,28 @@ class FeeExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithEven
         $feeConfig = $this->feeConfig;
         $user = $data->user;
 
+        $levelCode = (string) ($data->level ?? ($user->level ?? ''));
+        $level = $userConfig['level'][$levelCode] ?? ($feeConfig['level'][$levelCode] ?? '');
+        $gubunCode = (string) ($user->gubun ?? '');
+        $detail = $userConfig['gubun'][substr($gubunCode, 0, 1)][substr($gubunCode, 1)] ?? '';
+        $grade = $level;
+        if ($detail != '') {
+            $grade = $level == '' ? $detail : $level.'-'.$detail;
+        }
+
         return [
             $this->total - ($this->row++),
-            $userConfig['level'][$data->level ?? ($user->level ?? '')] ?? '',
+            $grade,
             $user->name_kr ?? '',
             $user->uid ?? '',
-            $user->company ?? '',
+            $user->company_name ?? '',
 
             $data->year,
             $feeConfig['category'][$data->category ?? ''] ?? '',
             number_format($data->price),
             $feeConfig['payment_method'][$data->payment_method ?? ''] ?? '',
             $feeConfig['payment_status'][$data->payment_status ?? ''] ?? '',
-            !empty($data->payment_date) && isValidTimestamp($data->payment_date) ? $data->payment_date : '',
+            isValidTimestamp($data->payment_date) ? $data->payment_date->format('Y-m-d') : '',
             $data->memo ?? '',
         ];
     }

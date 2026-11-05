@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware\Site;
 
+use App\Models\OfficerMember;
 use Closure;
 use Illuminate\Http\Request;
 
@@ -38,9 +39,15 @@ class ViewShareMenu
             return $href;
         };
 
+        $committeeSpace = false;
+        if (checkUrl() == 'web' && thisPK()) {
+            $committeeSpace = OfficerMember::hasCommitteeSpace(thisPK());
+        }
+
         view()->share([
             'menu' => config('site.menu-' . checkUrl()) ?? [],
             'menuHref' => $menuHref,
+            'committeeSpace' => $committeeSpace,
         ]);
 
         return $next($request);

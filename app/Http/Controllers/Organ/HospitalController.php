@@ -27,7 +27,12 @@ class HospitalController extends Controller
 
     public function write(Request $request)
     {
-        return view('organ.hospital-write', $this->hospitalServices->formService($request));
+        $data = $this->hospitalServices->formService($request);
+        if (!is_array($data)) {
+            return $data;
+        }
+
+        return view('organ.hospital-write', $data);
     }
 
     public function data(Request $request)

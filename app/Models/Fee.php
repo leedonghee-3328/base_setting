@@ -27,6 +27,7 @@ class Fee extends Model
         'deleted_at' => 'datetime',
         'payment_date' => 'datetime',
         'deposit_date' => 'datetime',
+        'printed_at' => 'datetime',
 
 
     ];
@@ -92,10 +93,19 @@ class Fee extends Model
         $this->price = $data['price'] ?? 0;
         $this->payment_method = $data['payment_method'] ?? null;
         $this->payment_status = $data['payment_status'] ?? 'N';
-        $this->payment_date = $data['payment_date'] ?? null;
+        $this->payment_date = $this->blankDate($data['payment_date'] ?? null);
         $this->depositor = $data['depositor'] ?? null;
-        $this->deposit_date = $data['deposit_date'] ?? null;
+        $this->deposit_date = $this->blankDate($data['deposit_date'] ?? null);
         $this->memo = $data['memo'] ?? null;
+    }
+
+    private function blankDate($value)
+    {
+        if ($value === null || trim((string) $value) == '') {
+            return null;
+        }
+
+        return $value;
     }
 
     private function levelAtCreate($data): ?string
@@ -108,6 +118,40 @@ class Fee extends Model
         }
 
         return User::find($data['user_sid'])->level ?? null;
+    }
+
+    public function recordPrint(): void
+    {
+        $dates = $this->printDateList();
+        $dates[] = now()->format('Y-m-d');
+        $this->printed_dates = implode(',', $dates);
+        $this->print_count = ((int) $this->print_count) + 1;
+        $this->printed_at = now();
+        $this->save();
+    }
+
+    public function printHistoryText(): string
+    {
+        $count = (int) $this->print_count;
+        $labels = [];
+        foreach ($this->printDateList() as $date) {
+            $labels[] = Carbon::parse($date)->format('y.m.d');
+        }
+        if ($labels == []) {
+            return number_format($count);
+        }
+
+        return number_format($count).'회<br>('.implode('/<wbr>', $labels).')';
+    }
+
+    private function printDateList(): array
+    {
+        $dates = array_values(array_filter(array_map('trim', explode(',', (string) $this->printed_dates))));
+        if ($dates == [] && isValidTimestamp($this->printed_at)) {
+            $dates[] = $this->printed_at->format('Y-m-d');
+        }
+
+        return $dates;
     }
 
     public function user()

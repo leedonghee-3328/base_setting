@@ -16,6 +16,8 @@ $(function (e) {
         fileUpload();
         imgMap();
 		scrollFixed();
+		moveYearTypeD();
+		historyScrollTypeD();
 
 		if(wWidth < 1025){		
 		}else{		
@@ -555,4 +557,159 @@ function scrollFixed(){
             });
         });
     }
+}
+
+function moveYearTypeD(){
+    const $slider = $('.history-contents .js-year');
+    const $contentSlider = $('.js-history-rolling');
+
+    if ($slider.length && $contentSlider.length) {
+        // 1. 초기 인덱스 구하기 (.current가 붙은 항목의 인덱스)
+        let currentIndex = $slider.find('.current').index();
+        if (currentIndex === -1) currentIndex = 0;
+
+        // 2. 연도 슬라이더 초기화
+        if (!$slider.hasClass('slick-initialized')) {
+            $slider.slick({
+                arrows: false,
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                infinite: false,
+                centerMode: true,
+                accessibility: false,
+                centerPadding: '0px',
+                initialSlide: currentIndex,
+                asNavFor: '.js-history-rolling',
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+        }
+
+        // 3. 본문 컨텐츠 슬라이더 초기화 (.history-rolling-slide 지정)
+        if (!$contentSlider.hasClass('slick-initialized')) {
+            $contentSlider.slick({
+                slide: '.history-rolling-slide', // 명시적으로 자식 슬라이드 요소 지정
+                arrows: false,
+                dots: false,
+                fade: true,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                initialSlide: currentIndex,
+                accessibility: false,
+                adaptiveHeight: true,
+                asNavFor: '.js-year',
+                draggable: false,
+                touchMove: false,
+                swipe: false
+            });
+        }
+
+        // 4. 슬라이드 변경 후 .current 클래스 갱신
+        $slider.off('afterChange.history').on('afterChange.history', function (event, slick, currentSlide){
+            updateCurrentClass(currentSlide, slick.$slides);
+        });
+
+        function updateCurrentClass(currentSlide, slides){
+            slides.removeClass('current');
+            slides.eq(currentSlide).addClass('current');
+        }
+
+        // 5. 이전/다음 버튼 클릭 이벤트
+        $('.history-contents .js-prev').off('click').on('click', function (){
+            moveSlides(-1);
+        });
+
+        $('.history-contents .js-next').off('click').on('click', function (){
+            moveSlides(1);
+        });
+
+        function moveSlides(step){
+            const slick = $slider.slick('getSlick');
+            const targetSlide = slick.currentSlide + step;
+
+            if (targetSlide < 0){
+                alert("이전 연도가 없습니다.");
+            } else if (targetSlide >= slick.slideCount){
+                alert("다음 연도가 없습니다.");
+            } else {
+                $slider.slick('slickGoTo', targetSlide);
+            }
+        }
+
+        // 6. 연도 클릭 시 해당 슬라이드로 이동
+        $('.history-contents .js-year').off('click.yearNav', 'a').on('click.yearNav', 'a', function (e){
+            e.preventDefault();
+            
+            // 클릭한 a 요소가 속한 슬라이드 wrapper의 인덱스 추출
+            const $parentSlide = $(this).closest('.slick-slide, .history-rolling-slide, li');
+            let targetIndex = $parentSlide.data('slick-index');
+            
+            if (targetIndex === undefined) {
+                targetIndex = $parentSlide.index();
+            }
+
+            $slider.slick('slickGoTo', targetIndex);
+        });
+    }
+}
+
+function historyScrollTypeD(){
+    $(window).on('scroll', function(){
+        var scrollTop = $(window).scrollTop();
+        var winHeight = $(window).height();
+        var docHeight = $(document).height();
+        var targetOffset = 200; // 화면 상단 기준 150px 위치
+
+        // 스크롤이 브라우저 최하단(바닥) 근처에 도달했는지 여부 (10px 오차 허용)
+        var isScrollBottom = (scrollTop + winHeight >= docHeight - 10);
+
+        // history-inner 단위로 개별 순차 실행
+        $('.js-history-wrap .history-inner').each(function(){
+            var $inner = $(this);
+            var $bar = $inner.find('.js-bar');
+
+            // js-history-wrap이 아닌 각 .history-inner의 위치와 높이 측정
+            var innerTop = $inner.offset().top; 
+            var innerHeight = $inner.outerHeight(); 
+
+            // 상단 150px 지점에 해당 .history-inner 상단이 도달했을 때의 스크롤 위치
+            var triggerPoint = innerTop - targetOffset; 
+            var scrolledDistance = scrollTop - triggerPoint;
+
+            var currentPercent = 0;
+
+            if (scrolledDistance <= 0) {
+                // 1. 아직 해당 history-inner 상단이 150px 지점에 도착하지 않음
+                currentPercent = 0;
+            } else if (scrolledDistance >= innerHeight) {
+                // 2. 해당 history-inner 영역을 완전히 통과함
+                currentPercent = 100;
+            } else {
+                // 3. 해당 history-inner 영역을 지나가는 중 (0% ~ 100% 계산)
+                currentPercent = (scrolledDistance / innerHeight) * 100;
+            }
+
+            // [예외 처리] 브라우저 맨 바닥에 다다랐고, .last 클래스를 가진 항목인 경우 100% 강제 할당
+            if (isScrollBottom && $inner.hasClass('last')) {
+                currentPercent = 100;
+            }
+
+            // 개별 .history-inner 내부의 .js-bar에 진행률 적용
+            $bar.css({
+                'height': currentPercent + '%',
+                'transition': '0.1s linear'
+            });
+        });
+    });
+
+    $(window).on('resize', function(){
+        $('.history-inner .js-bar').css('transition', 'none');
+    });
 }

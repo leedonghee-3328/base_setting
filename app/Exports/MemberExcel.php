@@ -92,26 +92,26 @@ class MemberExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithE
 
         return [
             $this->total - ($this->row++),
-            $userConfig['level'][$data->level] ?? '',
+            $this->gradeLabel($data),
             $data->uid,
             $data->name_kr ?? '',
             $data->name_eng ?? '',
 
             $data->birthday,
-            $data->sex,
+            $userConfig['sex'][$data->sex] ?? ($data->sex ?? ''),
             $data->email ?? '',
             $userConfig['mail_yn'][$data->mail_yn] ?? '',
             $data->phone ?? '',
 
             $userConfig['sms_yn'][$data->sms_yn] ?? '',
             $userConfig['mail_pickup'][$data->mail_pickup] ?? '',
-            $data->company ?? '',
+            $data->company_name ?? '',
             $data->ceo ?? '',
             $data->department ?? '',
 
             $data->business ?? '',
             $data->job ?? '',
-            $data->position ?? '',
+            $userConfig['position'][$data->position] ?? ($data->position ?? ''),
             $data->position_etc ?? '',
             $data->company_zipcode ?? '',
 
@@ -140,6 +140,19 @@ class MemberExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithE
             !empty($data->created_at) ? $data->created_at->format('Y-m-d H:i:s') : '',
             $data->hasEditedAt() ? $data->updated_at->format('Y-m-d H:i:s') : '',
         ];
+    }
+
+    private function gradeLabel($data): string
+    {
+        $config = $this->userConfig;
+        $level = $config['level'][$data->level] ?? '';
+        $code = (string) ($data->gubun ?? '');
+        $detail = $config['gubun'][substr($code, 0, 1)][substr($code, 1)] ?? '';
+        if ($level != '' && $detail != '') {
+            return $level.'-'.$detail;
+        }
+
+        return $level != '' ? $level : $detail;
     }
 
     public function registerEvents(): array

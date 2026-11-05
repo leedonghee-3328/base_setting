@@ -29,14 +29,30 @@ class MailAddressDetail extends Model
             $this->ma_sid = $ma_sid;
         }
 
-        $this->name = trim($data->name);
-        $this->email = trim($data->email);
-        $this->mobile = trim($data->mobile);
-        $this->office = trim($data->office);
+        $this->name = trim((string) ($data->name ?? ''));
+        $this->email = trim((string) ($data->email ?? ''));
+        $this->mobile = trim((string) ($data->mobile ?? ''));
     }
 
     public function address()
     {
         return $this->belongsTo(MailAddress::class, 'ma_sid');
+    }
+
+    public static function existsEmail($maSid, $email, $exceptSid = 0)
+    {
+        $email = mb_strtolower(trim((string) $email));
+        if ($email == '') {
+            return false;
+        }
+
+        $query = static::where('ma_sid', $maSid)
+            ->whereRaw('LOWER(TRIM(email)) = ?', [$email]);
+
+        if (!empty($exceptSid)) {
+            $query->where('sid', '!=', $exceptSid);
+        }
+
+        return $query->exists();
     }
 }

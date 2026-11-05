@@ -2,6 +2,9 @@
 
 @section('addStyle')
 	<link rel="stylesheet" href="{{ asset('assets/css/event.css') }}">
+	<style>
+		.ev-wrap.type2 .ev-btn-wrap.ev-btn-right { justify-content: flex-end; }
+	</style>
 @endsection
 
 @section('contents')
@@ -29,7 +32,7 @@
 				</div>
 
 				@if(isAdmin())
-					<div class="ev-btn-wrap">
+					<div class="ev-btn-wrap ev-btn-right">
 						<a href="{{ route('board.upsert', ['code' => $code]) }}" class="btn btn-type1 btn-ev-write color-type7">행사 등록</a>
 					</div>
 				@endif
@@ -45,7 +48,7 @@
 									<a href="{{ route('board.view', ['code' => $code, 'sid' => $row->sid]) }}" class="ev-con text-left">
 										<p class="tit">{{ $row->subject }}@if($row->listPeriod != '') | {{ $row->listPeriod }}@endif</p>
 										@if(!empty($row->place))
-											<p class="place">장소 : {{ $row->place }}</p>
+											<p class="place">{{ $row->place }}</p>
 										@endif
 									</a>
 									<div class="btn-wrap">

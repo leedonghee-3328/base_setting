@@ -5,6 +5,8 @@
 
 @section('contents')
     <div class="sub-contents">
+        @include('admin.layouts.include.sub-tit')
+
         <form id="searchF" name="searchF" action="{{ route('mail.address') }}" class="sch-form-wrap">
             <fieldset>
                 <legend class="hide">검색</legend>
@@ -17,9 +19,15 @@
 
                         <tbody>
                         <tr>
-                            <th scope="row">주소록 명</th>
+                            <th scope="row">상세검색</th>
                             <td class="text-left">
-                                <input type="text" name="title" value="{{ request()->title ?? '' }}" class="form-item">
+                                <div style="display: flex;">
+                                    <select name="field" class="form-item" style="width: 180px; margin-right: 10px;">
+                                        <option value="">선택</option>
+                                        <option value="title" {{ request()->field == 'title' ? 'selected' : '' }}>주소록 명</option>
+                                    </select>
+                                    <input type="text" name="keyword" value="{{ request()->keyword }}" class="form-item" autocomplete="off">
+                                </div>
                             </td>
                         </tr>
                         </tbody>
@@ -34,8 +42,8 @@
         </form>
 
         <div class="text-right">
-            <a href="{{ route('mail.address.upsert') }}" class="btn btn-small btn-type1 color-type20 call-popup" data-popup_name="address-upsert" data-width="900" data-height="350">
-                주소록 등록
+            <a href="{{ route('mail.address.upsert') }}" class="btn btn-small btn-type1 color-type20 call-popup" data-name="address-upsert" data-width="900" data-height="350">
+                주소록 추가
             </a>
         </div>
 
@@ -44,11 +52,10 @@
                 <caption class="hide">목록</caption>
 
                 <colgroup>
-                    <col style="width:6%;">
+                    <col style="width:8%;">
                     <col>
-                    <col style="width:10%;">
-                    <col style="width:15%;">
-                    <col style="width:7%;">
+                    <col style="width:12%;">
+                    <col style="width:12%;">
                 </colgroup>
 
                 <thead>
@@ -56,7 +63,6 @@
                     <th scope="col">No</th>
                     <th scope="col">주소록명</th>
                     <th scope="col">인원</th>
-                    <th scope="col">생성일</th>
                     <th scope="col">관리</th>
                 </tr>
                 </thead>
@@ -71,20 +77,19 @@
                             </a>
                         </td>
                         <td>{{ number_format($row->list_count) }}</td>
-                        <td>{{ $row->created_at }}</td>
                         <td>
-                            <a href="{{ route('mail.address.upsert', ['sid' => $row->sid]) }}" class="btn-admin call-popup" data-popup_name="address-upsert" data-width="900" data-height="350">
-                                <img src="/assets/image/admin/ic_modify.png" alt="수정">
+                            <a href="{{ route('mail.address.upsert', ['sid' => $row->sid]) }}" class="btn-admin call-popup" data-name="address-upsert" data-width="900" data-height="350">
+                                <img src="/assets_admin/image/ic_modify.png" alt="수정">
                             </a>
 
                             <a href="javascript:void(0);" class="btn-admin btn-del">
-                                <img src="/assets/image/admin/ic_del.png" alt="삭제">
+                                <img src="/assets_admin/image/ic_del.png" alt="삭제">
                             </a>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5">등록된 주소록이 없습니다.</td>
+                        <td colspan="4">등록된 주소록이 없습니다.</td>
                     </tr>
                 @endforelse
                 </tbody>

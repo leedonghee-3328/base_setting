@@ -1,6 +1,18 @@
 @extends('admin.layouts.admin-layout')
 
 @section('addStyle')
+	<style>
+		#renew-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding-left: 20px;
+			padding-right: 20px;
+		}
+		#renew-btn:before,
+		#renew-btn:after { content: none; }
+	</style>
 @endsection
 
 @section('contents')
@@ -11,7 +23,7 @@
 		<div class="sub-tab-wrap">
 			<ul class="sub-tab-menu cf">
 				<li class="{{ empty($feeCase) ? 'on' : '' }}">
-					<a href="{{ route('fee') }}">전체 list ({{ $caseCnt['total'] ?? 0 }}명)</a>
+					<a href="{{ route('fee') }}">전체 ({{ $caseCnt['total'] ?? 0 }}명)</a>
 				</li>
 
 				<li class="{{ request()->case == 'full' ? 'on' : '' }}">
@@ -138,78 +150,52 @@
 					<button type="submit" class="btn btn-type1 color-type17">검색</button>
 					<a href="{{ route('fee', $feeCase) }}" class="btn btn-type1 color-type18">검색 초기화</a>
 					<a href="{{ route('fee.excel', request()->except(['page']) + $feeCase) }}" class="btn btn-type1 color-type19">데이터 엑셀 백업</a>
+					<a href="{{ route('fee.upsert') }}" class="btn btn-type1 color-type20 call-popup" data-width="850" data-name="fee-upsert">회비 등록</a>
 				</div>
 			</fieldset>
 		</form>
 
-		<!-- 관리자 추가 작업 -->
-		<div class="toggle-wrap">
-			<div class="toggle-tit text-center">
-				<button type="button" class="btn btn-small color-type5  js-btn-toggle">펼치기</button>
-			</div>
-			<div class="toggle-con js-toggle-con" style="display: none;">
-				<table class="cst-table">
-					<cpation class="hide">안내</cpation>
-					<colgroup>
-						<col style="width: 50%;">
-						<col style="width: 50%;">
-					</colgroup>
-					<tbody>
+		<div class="table-wrap mb-20" style="margin-top: 10px;">
+			<table class="cst-table list-table">
+				<caption class="hide">회비 통계</caption>
+				<thead>
 					<tr>
-						<td colspan="2">
-							<div class="info-tit">
-								<img src="/assets/image/admin/ic_info.png" alt="" class="ic-info">
-								회비 등록 전, 회원 등급 및 상태가 정확히 설정되어 있는지 반드시 확인해 주세요.
+						<th colspan="3" scope="col">
+							회비 통계
+							<button type="button" class="btn btn-small btn-line color-type17" id="fee-stat-toggle" style="padding: 4px 10px; margin-left: 10px; font-size: 1.2rem; vertical-align: middle;">열기</button>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td colspan="3" style="padding: 0;">
+							<div id="fee-stat" style="display: none;">
+								<table class="cst-table abs-info-table" style="width: 100%;">
+									<colgroup>
+										<col style="width: 20%;">
+										<col style="width: 40%;">
+										<col style="width: 40%;">
+									</colgroup>
+									<thead>
+										<tr>
+											<th>총 등록 수</th>
+											<th>완납</th>
+											<th>미납</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>{{ number_format($caseCnt['total'] ?? 0) }}</td>
+											<td>{{ number_format($caseCnt['Y'] ?? 0) }}</td>
+											<td>{{ number_format($caseCnt['N'] ?? 0) }}</td>
+										</tr>
+									</tbody>
+								</table>
 							</div>
 						</td>
 					</tr>
-					<tr>
-						<td class="text-left vat">
-							<strong class="tit">[회비 등록] 버튼</strong>
-							<ul class="list-type list-type-dot">
-								<li>
-									개별 회원의 회비를 단건으로 수동 등록할 수 있는 기능입니다.
-								</li>
-								<li>
-									회원별로 연회비 또는 입회비를 직접 지정하여 등록할 경우 사용해 주세요.
-								</li>
-							</ul>
-						</td>
-						<td class="text-left vat">
-							<strong class="tit">[회비 자동 셋팅] 버튼</strong>
-							<ul class="list-type list-type-dot">
-								<li>
-									클릭 시 차기연도 회비가 일괄 자동 등록됩니다.
-								</li>
-								<li>
-									회비 자동 셋팅 기능은 매년 12월 1일부터 차기연도 1월 31일까지 사용 가능합니다.
-								</li>
-								<li>
-									해당 기간 외(즉, 12월 1일 이전 또는 1월 31일 이후)에는 기능이 비활성화되며, 사용이 제한됩니다.
-								</li>
-								<li>
-									자동 셋팅 기능은 한 번만 적용되며, 중복 클릭 시 추가 등록되지 않습니다.
-								</li>
-								<li>
-									정해진 기간 내에만 자동 셋팅이 가능하므로, 설정 시점을 반드시 확인해 주세요. 해당 기간 외에는 회비 등록 버튼을 클릭 하시어 개별 등록 해주세요.
-								</li>
-							</ul>
-						</td>
-					</tr>
-					</tbody>
-				</table>
-			</div>
-		</div>
-		<!-- //관리자 추가 작업 -->
-
-		<div class="list-contop text-left cf">
-			<a href="{{ route('fee.upsert') }}" class="btn btn-small btn-type1 color-type20 call-popup" data-width="850" data-name="fee-upsert">
-				회비 등록
-			</a>
-
-			<a href="javascript:void(0);" class="btn btn-small btn-type1 color-type20" id="renew-btn">
-				{{ date('Y')+1 }}년도 회비 자동 셋팅
-			</a>
+				</tbody>
+			</table>
 		</div>
 
 		<div class="list-contop text-right cf">
@@ -217,6 +203,7 @@
 				[총 <strong>{{ number_format($list->total()) }}</strong>개]
 			</span>
 
+			<a href="javascript:void(0);" class="btn btn-type1 color-type20" id="renew-btn">회비갱신</a>
 			@include('admin.layouts.include.li_page')
 		</div>
 
@@ -269,51 +256,32 @@
 				@forelse($list as $row)
 					<tr data-sid="{{ $row->sid }}">
 						<td>{{ $row->seq }}</td>
+						<td>{{ $userConfig['level'][$row->level ?? optional($row->user)->level ?? ''] ?? '' }}</td>
+						<td>{{ optional($row->user)->name_kr ?? '' }}</td>
+						<td>{{ optional($row->user)->uid ?? '' }}</td>
 						<td>{{ $row->year ?? '' }}</td>
 						<td>{{ $feeConfig['category'][$row->category ?? ''] ?? '' }}</td>
-						<td>{{ number_format($row->price ?? 0) ?? 0 }}</td>
-						<td>{{ $row->user->name_kr ?? '' }}</td>
-
-						<td>{{ $row->user->uid ?? '' }}</td>
-						<td>{{ $row->user->license_number ?? '' }}</td>
-						<td>{{ $row->user->company_name ?? '' }}</td>
+						<td>{{ number_format($row->price ?? 0) }}</td>
 						<td>
-							<select class="form-item payment-method">
-								@foreach($feeConfig['payment_method'] as $key => $val)
-									<option value="{{ $key }}" {{ $row->payment_method == $key ? 'selected' : '' }}>{{ $val }}</option>
-								@endforeach
-							</select>
-						</td>
-						<td>
-							<select class="form-item payment-status">
+							<select class="form-item payment-status" style="color: {{ $feeConfig['payment_status_color'][$row->payment_status ?? ''] ?? '#111111' }}; font-weight: 600;">
 								@foreach($feeConfig['payment_status'] as $key => $val)
-									<option value="{{ $key }}" {{ $row->payment_status == $key ? 'selected' : '' }}>{{ $val }}</option>
+									<option value="{{ $key }}" style="color: {{ $feeConfig['payment_status_color'][$key] ?? '#111111' }};" {{ ($row->payment_status ?? '') == $key ? 'selected' : '' }}>{{ $val }}</option>
 								@endforeach
 							</select>
 						</td>
-
+						<td>{{ $feeConfig['payment_method'][$row->payment_method ?? ''] ?? '' }}</td>
 						<td>
-							@if(!empty($row->payment_date) && isValidTimestamp($row->payment_date))
-								{{ $row->payment_date ?? '' }}
+							@if(($row->payment_method ?? '') != 'F' && isValidTimestamp($row->payment_date))
+								{{ \Carbon\Carbon::parse($row->payment_date)->format('Y-m-d') }}
 							@endif
 						</td>
-
-						@php
-							$type = 'ok';
-							if( ($row->payment_method ?? '') == 'B' && ($row->payment_status ?? '') == 'N' ){
-								$type = 'request';
-							}
-						@endphp
-
 						<td>
-							<a href="{{ route('fee.remail',['sid'=>$row->sid ?? '', 'type'=>$type]) }}" class="btn btn-small color-type9 call-popup" data-popup_name="receipt-pop" data-width="800" data-height="900">재발송</a>
-						</td>
-
-						<td>
-							@if(($row->payment_status ?? '') == 'Y' && !empty($row->user->sid) && !empty($row->tid) )
-								<a href="{{ route('fee.receipt',['user_sid'=>$row->user->sid, 'tid'=>$row->tid ?? '']) }}" class="btn btn-small color-type8 call-popup" data-popup_name="receipt-pop" data-width="600" data-height="650">영수증</a>
+							@if(in_array($row->payment_status ?? '', $feeConfig['receipt_status'] ?? [], true) && !empty(optional($row->user)->sid) && !empty($row->tid))
+								<a href="{{ route('fee.receipt', ['user_sid' => $row->user->sid, 'tid' => $row->tid]) }}" class="btn btn-small color-type2 call-popup" data-name="receipt-pop" data-width="600" data-height="650">영수증</a>
 							@endif
 						</td>
+						<td class="text-left" style="word-break: break-all;">{{ $row->memo ?? '' }}</td>
+						<td>{!! $row->printHistoryText() !!}</td>
 						<td>
 							<a href="{{ route('fee.popup.all-list', ['user_sid' => $row->user_sid]) }}" class="btn btn-small color-type5 call-popup" data-width="1400" data-height="800" data-name="fee-all-list">
 								전체내역
@@ -321,11 +289,11 @@
 						</td>
 						<td>
 							<a href="{{ route('fee.upsert', ['sid' => $row->sid]) }}" class="btn-admin call-popup" data-popup_name="fee-upsert" data-width="950" data-height="900">
-								<img src="/assets/image/admin/ic_modify.png" alt="수정">
+								<img src="/assets_admin/image/ic_modify.png" alt="수정">
 							</a>
 
 							<a href="javascript:void(0);" class="btn-admin btn-del">
-								<img src="/assets/image/admin/ic_del.png" alt="삭제">
+								<img src="/assets_admin/image/ic_del.png" alt="삭제">
 							</a>
 						</td>
 					</tr>
@@ -344,7 +312,23 @@
 
 @section('addScript')
 	<script>
+		$(document).ready(function () {
+			$('#fee-stat-toggle').on('click', function () {
+				const $wrapper = $('#fee-stat');
+				const $btn = $(this);
+
+				if ($wrapper.is(':visible')) {
+					$wrapper.slideUp();
+					$btn.text('열기');
+				} else {
+					$wrapper.slideDown();
+					$btn.text('닫기');
+				}
+			});
+		});
+
 		const dataUrl = '{{ route('fee.data') }}';
+		const statusColor = @json($feeConfig['payment_status_color']);
 
 		const getPK = (_this) => {
 			return $(_this).closest('tr').data('sid');
@@ -370,17 +354,8 @@
 		//     });
 		// });
 
-		//납부방법
-		$(document).on('change', '.payment-method', function () {
-			callAjax(dataUrl, {
-				'case': 'change-payment_method',
-				'sid': getPK(this),
-				'value': $(this).val(),
-			});
-		});
-
-		//납부상태 변경
 		$(document).on('change', '.payment-status', function () {
+			$(this).css('color', statusColor[$(this).val()] || '#111111');
 			callAjax(dataUrl, {
 				'case': 'change-payment_status',
 				'sid': getPK(this),

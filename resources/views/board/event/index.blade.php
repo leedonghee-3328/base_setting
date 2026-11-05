@@ -29,6 +29,10 @@
 								<option value="{{ $i }}" {{ (int) $month == $i ? 'selected' : '' }}>{{ $i }}월</option>
 							@endfor
 						</select>
+						<div class="btn-wrap">
+							<span class="btn-google-cal"><img src="{{ asset('assets/image/sub/ic_google_cal.png') }}" alt="Google Calendar"></span>
+							<span class="help-text ml-10">아이콘을 클릭하시면 구글 캘린더에 일정이 추가 됩니다.</span>
+						</div>
 					</div>
 					@if(isAdmin())
 						<a href="{{ route('board.upsert', ['code' => $code]) }}" class="btn btn-type1 btn-ev-write color-type7">행사 등록</a>
@@ -45,7 +49,7 @@
 									<div class="ev-con text-left">
 										<p class="tit">{{ $row->subject }}</p>
 										@if(!empty($row->place))
-											<p class="place">장소 : {{ $row->place }}</p>
+											<p class="place">{{ $row->place }}</p>
 										@endif
 									</div>
 									<div class="btn-wrap">
