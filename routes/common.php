@@ -50,3 +50,12 @@ Route::controller(\App\Http\Controllers\InicisController::class)->prefix('inicis
     Route::post('result', 'INISResult')->name('inicis.result');
     Route::get('close', 'INISClose')->name('inicis.close');
 });
+
+Route::post('payment/init', [\App\Http\Controllers\PaymentController::class, 'init'])->name('payment.init');
+
+Route::match(['get', 'post'], 'kcp/result', [\App\Http\Controllers\Kcp\KcpController::class, 'result'])->name('kcp.result');
+
+Route::controller(\App\Http\Controllers\Toss\TossController::class)->prefix('toss')->group(function () {
+    Route::get('success', 'success')->name('toss.success');
+    Route::get('fail', 'fail')->name('toss.fail');
+});

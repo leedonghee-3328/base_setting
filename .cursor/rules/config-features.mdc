@@ -1,68 +1,87 @@
 ---
-description: Config-driven 기능 규칙 — board config 구조, 카테고리, 메일 템플릿 네이밍
+description: Config-driven 기능 규칙 — board config 구조, 메뉴 경로, 메일 템플릿
 globs: "**/config/site/**/*.php"
 alwaysApply: false
 ---
 
 # Config-Driven Feature Rules
 
-## Structure
+## Board config
 
-```
-config/site/board/
-├── vod.php
-├── reference.php
-├── notice.php
-└── meeting.php
-```
-
-Each config file:
+Files live in `config/site/board/{code}.php`. This template's boards are `notice`, `photo`, `report`, `branch`, `format`, `research-team`, `allergy-info`, `event-schedule`. Copy `notice.php` when adding a board. Read it with `Board::getBoardConfig($code)`, which is `config('site.board.'.$code)`.
 
 ```php
 return [
-    'code' => 'vod',
-    'skin' => 'vod',
-    'name' => 'Lectures & VOD',
-    'paginate' => 20,
-    'options' => [...],
-    'permission' => [...],      // list, view, write access
-    'use' => [...],             // feature toggles
-    'chk_category1' => [...],   // parent category (radio)
-    'chk_category2' => [...],   // child category (mapped to category1)
-    'file' => [...],
-    'key' => [...],             // menu keys (main, sub)
+	'code' => $code,
+	'skin' => 'notice',
+	'name' => '공지사항',
+	'view_path' => 'board',
+	'paginate' => 10,
+	'options' => [
+		'use_hide' => [Board::ENUM_N => '공개', Board::ENUM_Y => '비공개'],
+	],
+	'permission' => [
+		Board::PERMISSION_WRITE => [],
+		Board::PERMISSION_VIEW => [],
+		Board::PERMISSION_LIST => [],
+	],
+	'use' => [
+		'content' => true,
+		'file' => false,
+		'heart' => true,
+	],
+	'category' => [
+		'name' => '카테고리',
+		'type' => 'radio',
+		'item' => [
+			1 => '공지사항',
+		],
+	],
+	'file' => [
+		1 => [
+			'name_field' => 'file1_filename',
+			'path_field' => 'file1_filepath',
+			'name' => '파일1',
+		],
+	],
+	'thumbnail' => [
+		'name_field' => 'thumbnail_filename',
+		'path_field' => 'thumbnail_filepath',
+		'name' => '썸네일',
+	],
+	'main_key' => 'M6',
+	'sub_key' => 'S1',
 ];
 ```
 
+- View toggles: `$boardConfig['use']['content']`. The body column is `content`.
+- Access: `$boardConfig['permission']` with `Board::PERMISSION_*`. An empty list means everyone.
+- Menu link: `main_key` / `sub_key`. These match `config/site/menu/web.php` (`main` / `sub`).
+- Attachments: `name_field` / `path_field` (`fileN_filename`, `fileN_filepath`, `thumbnail_filepath`).
+- Hit count column is `hit`. Daily hits are `board_hit_logs`, relation `logs()` (`hasMany`).
+- Flag columns are `use_hide`, `use_notice`, `use_main`, `use_popup`, `use_secret`.
+- Do not add `chk_category1` / `chk_category2`, `menu.main`, or `key.main`. This template does not use them.
+
+## Menu
+
+- Web: `config/site/menu/web.php` → `config('site.menu.web')`
+- Admin: `config/site/menu/admin.php` → `config('site.menu.admin')`
+- `ViewShareMenu` loads `config('site.menu.'.checkUrl())`
+- Item keys: `name`, `route`, `param`, `url`, `continue`, `blank`, `dev`
+- Controllers share `main_key` and `sub_key`
+
 ## Usage
 
-- View: `$boardConfig['use']['xxx']` for feature toggles
-- Service: `$boardConfig['permission']` for access control
-- Never hardcode — always reference config values
+- Never hardcode board behavior — read the board config
+- `getConfig($code)` uses `data_get(config('site'), $code)`, so `getConfig('menu.web')` works. Menu rendering still goes through the middleware
 
-## Category Structure
-
-```php
-'chk_category1' => [
-    '1' => 'Disease',
-    '2' => 'Modality',
-],
-'chk_category2' => [
-    '1' => ['1' => 'Cardiomyopathy', '2' => 'Coronary artery disease'],
-    '2' => ['8' => 'CT', '9' => 'MRI'],
-],
-```
-
-- `chk_category1`: 1-dimensional parent
-- `chk_category2`: 2-dimensional, keyed by category1
-
-## Mail Templates
+## Mail templates
 
 - Path: `resources/views/template/`
-- Naming: `mail-{feature}[-{variant}].blade.php`
-- Examples: `mail-registration-domestic.blade.php`, `mail-board-comment.blade.php`
-- Service: `view('template.mail-{feature}-{variant}', $data)`
+- View name: `template.{name}` matching the blade filename
+- Files in this template: `user-create`, `user-confirm`, `forget-password`, `fee-ok`, `fee-request`
+- Service: `view('template.forget-password', $data)->render()`, or `sendTemplateMail(...)`. Do not build the mail body as a PHP string
 
 ## Config SSoT in Models
 
-Config-driven business logic (prices, category rules, permissions) belongs as `public static` methods on the Model — not duplicated in Service or config consumers. See `models.mdc` Static SSoT section.
+Config-driven business logic (prices, category rules, permissions) belongs as `public static` methods on the Model — not duplicated in Service or config consumers. See `models.mdc` Static SSoT section. Board config is `Board::getBoardConfig($code)`.

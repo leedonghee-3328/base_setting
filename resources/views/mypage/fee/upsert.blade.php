@@ -109,7 +109,7 @@
     <script>
         const form = '#regFrm';
         const dataUrl = '{{ route('fee.data') }}';
-
+        const paymentUrl = '{{ route('payment.init') }}';
 
         $(document).on('click',"input[name='payment_method']", function(){
             if ( $(this).val() == 'B' ){
@@ -117,6 +117,14 @@
             }else{
                 $(".bank_div").hide();
             }
+        });
+
+        window.addEventListener('message', function (event) {
+            if (!event.data || event.data.functionName != 'submit') {
+                return;
+            }
+
+            boardSubmit(true);
         });
 
         $(form).on('submit', function(e) {
@@ -140,18 +148,20 @@
                 }
             }
 
-            boardSubmit(); // 이 함수에서 ajax로 처리하거나, 그냥 form 전송이면 생략
-            // e.preventDefault(); // boardSubmit()에서 ajax 처리라면 여기서도 preventDefault 필요
+            boardSubmit(false);
         });
 
-        const boardSubmit = () => {
-            const _price = $("input[name='tot_price']").val();
-            if(_price == 0) {
-                $("#payment_method").val('F');
+        const boardSubmit = (paid) => {
+            const method = $("input[name='payment_method']:checked").val();
+
+            if (!paid && method == 'C') {
+                callAjax(paymentUrl, {
+                    sid: $(form).data('sid'),
+                });
+                return;
             }
 
-            // 'payment_method'가 'B'가 아니라면, 은행 관련 정보 비우기
-            if ($("input[name='payment_method']:checked").val() !== 'B') {
+            if (method != 'B') {
                 $("#depositor").val('');
                 $("#deposit_date").val('');
             }

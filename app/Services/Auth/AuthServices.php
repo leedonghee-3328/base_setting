@@ -15,321 +15,315 @@ use Illuminate\Support\Facades\Hash;
  */
 class AuthServices extends AppServices
 {
-    public function signupAction(Request $request)
-    {
-        $this->data['captcha'] = (new CommonServices())->captchaMakeService();
+	public function signupAction(Request $request)
+	{
+		$this->data['captcha'] = (new CommonServices())->captchaMakeService();
 
-        if(!empty($request->sid)){
-            $this->data['user'] = User::findOrFail($request->sid);
-            $this->data['target_name'] = $this->data['user']->name_kr ?? null;
-            if($this->data['user']->gubun != 'N'){
-                $this->data['target_name'] = $this->data['user']->manager ?? null;
-            }
-        }
-        return $this->data;
-    }
+		if(!empty($request->sid)){
+			$this->data['user'] = User::findOrFail($request->sid);
+			$this->data['target_name'] = $this->data['user']->name_kr ?? null;
+			if($this->data['user']->gubun != 'N'){
+				$this->data['target_name'] = $this->data['user']->manager ?? null;
+			}
+		}
+		return $this->data;
+	}
 
-    public function dataAction(Request $request)
-    {
-        return match ($request->case) {
-            'join-step1' => $this->joinStep1($request),
-            'join-step2' => $this->joinStep2($request),
-            'join-step3' => $this->joinStep3($request),
-            'join-step4' => $this->joinStep4($request),
-            'uid-check' => $this->uidCheckServices($request),
-            'email-check' => $this->emailCheckServices($request),
-            'license-check' => $this->llicenseCheckServices($request),
-            'captcha-compare' => $this->captchaCompareServices($request),
-            'forget-uid' => $this->forgetUid($request),
-            'forget-password' => $this->forgetPassword($request),
-            'user-modify' => $this->userModifyServices($request),
-            default => notFoundRedirect(),
-        };
-    }
+	public function dataAction(Request $request)
+	{
+		return match ($request->case) {
+			'join-step1' => $this->joinStep1($request),
+			'join-step2' => $this->joinStep2($request),
+			'join-step3' => $this->joinStep3($request),
+			'join-step4' => $this->joinStep4($request),
+			'uid-check' => $this->uidCheckServices($request),
+			'email-check' => $this->emailCheckServices($request),
+			'license-check' => $this->llicenseCheckServices($request),
+			'captcha-compare' => $this->captchaCompareServices($request),
+			'forget-uid' => $this->forgetUid($request),
+			'forget-password' => $this->forgetPassword($request),
+			'user-modify' => $this->userModifyServices($request),
+			default => notFoundRedirect(),
+		};
+	}
 
-    private function joinStep1(Request $request)
-    {
-        return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1)]) ));
-    }
+	private function joinStep1(Request $request)
+	{
+		return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1)]) ));
+	}
 
-    private function joinStep2(Request $request)
-    {
-        return $this->runTransaction(( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step2', function () use ($request) {
+	private function joinStep2(Request $request)
+	{
+		return $this->runTransaction(( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step2', function () use ($request) {
 
-            $user = new User();
-            $user->setByData($request);
+			$user = new User();
+			$user->setByData($request);
 
-            $user->save(); // created_at만 생성됨
+			$user->save(); // created_at만 생성됨
 			return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
 		});
-    }
+	}
 
-    private function joinStep3(Request $request)
-    {
-        return $this->runTransaction(( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step3', function () use ($request) {
+	private function joinStep3(Request $request)
+	{
+		return $this->runTransaction(( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step3', function () use ($request) {
 
-            $user = User::findOrFail($request->sid);
+			$user = User::findOrFail($request->sid);
 
-            if($request->companyTel){
-                $companyTel = implode('-',$request->companyTel);
-                $request->merge(['companyTel'=>$companyTel]);
-            }
+			if($request->companyTel){
+				$companyTel = implode('-',$request->companyTel);
+				$request->merge(['companyTel'=>$companyTel]);
+			}
 
-            $user->setByData($request);
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
-            $user->update();
+			$user->setByData($request);
+			$user->timestamps = false; // updated_at 자동 갱신 비활성화
+			$user->update();
 			return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
 		});
-    }
+	}
 
-    private function joinStep4(Request $request)
-    {
-        $this->transaction();
+	private function joinStep4(Request $request)
+	{
+		$this->transaction();
 
-        try {
-            $user = User::findOrFail($request->sid);
-            $user->setByData($request);
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
-            $user->create_status = 'Y';
-            $user->update();
+		try {
+			$user = User::findOrFail($request->sid);
+			$user->setByData($request);
+			$user->timestamps = false; // updated_at 자동 갱신 비활성화
+			$user->create_status = 'Y';
+			$user->update();
 
-            // 메일 발송
-            $mailData = [
-                'receiver_name' => $user->name_kr ?? '',
-                'receiver_email' => $user->email ?? '',
-                'body' => view("template.user-create", ['user' => $user])->render(),
-            ];
+			// 메일 발송
+			$mailData = [
+				'receiver_name' => $user->name_kr ?? '',
+				'receiver_email' => $user->email ?? '',
+				'body' => view("template.user-create", ['user' => $user])->render(),
+			];
 
-            $mailResult = (new MailRealSendServices())->mailSendService($mailData, 'user-create');
+			$mailResult = (new MailRealSendServices())->mailSendService($mailData, 'user-create');
 
-            if ($mailResult != 'suc') {
-                return $mailResult;
-            }
-            // END 메일 발송
+			if ($mailResult != 'suc') {
+				return $mailResult;
+			}
+			// END 메일 발송
 
-            $this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step4');
+			$this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step4');
 
-            return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
-    }
+			return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
+		} catch (\Exception $e) {
+			return $this->dbRollback($e);
+		}
+	}
 
-    private function uidCheckServices(Request $request)
-    {
-        $user = User::withTrashed()->where(['id' => $request->id, 'del'=>'N', 'create_status'=>'N'])->first();
+	private function uidCheckServices(Request $request)
+	{
+		$user = User::withTrashed()->where(['id' => $request->id, 'del'=>'N', 'create_status'=>'N'])->first();
 
-        if (empty($user)) {
-            $this->setJsonData('data', [
-                $this->ajaxActionData('#id', 'chk', 'Y'),
-            ]);
+		if (empty($user)) {
+			$this->setJsonData('data', [
+				$this->ajaxActionData('#id', 'chk', 'Y'),
+			]);
 
-            return $this->returnJsonData('alert', [
-                'msg' => '사용가능한 아이디 입니다.',
-            ]);
-        } else {
-            $this->setJsonData('focus', '#user_id');
+			return $this->returnJsonData('alert', [
+				'msg' => '사용가능한 아이디 입니다.',
+			]);
+		} else {
+			$this->setJsonData('focus', '#user_id');
 
-            return $this->returnJsonData('alert', [
-                'msg' => '사용중인 ID입니다. 다른 ID를 입력해주세요.',
-            ]);
-        }
-    }
-    private function emailCheckServices(Request $request)
-    {
-        if($request->sid > 0){
-            $user = User::withTrashed()->where(['email' => $request->email, 'del'=>'N', 'create_status'=>'N'])->whereNotIn('sid',[$request->sid])->first();
-        }else{
-            $user = User::withTrashed()->where(['email' => $request->email, 'del'=>'N', 'create_status'=>'N'])->first();
-        }
+			return $this->returnJsonData('alert', [
+				'msg' => '사용중인 ID입니다. 다른 ID를 입력해주세요.',
+			]);
+		}
+	}
+	private function emailCheckServices(Request $request)
+	{
+		if($request->sid > 0){
+			$user = User::withTrashed()->where(['email' => $request->email, 'del'=>'N', 'create_status'=>'N'])->whereNotIn('sid',[$request->sid])->first();
+		}else{
+			$user = User::withTrashed()->where(['email' => $request->email, 'del'=>'N', 'create_status'=>'N'])->first();
+		}
 
-        if (empty($user)) {
-            $this->setJsonData('data', [
-                $this->ajaxActionData('#email', 'chk', 'Y'),
-            ]);
+		if (empty($user)) {
+			$this->setJsonData('data', [
+				$this->ajaxActionData('#email', 'chk', 'Y'),
+			]);
 
-            return $this->returnJsonData('alert', [
-                'msg' => '사용가능한 E-Mail 입니다.',
-            ]);
-        } else {
-            $this->setJsonData('focus', '#email');
+			return $this->returnJsonData('alert', [
+				'msg' => '사용가능한 E-Mail 입니다.',
+			]);
+		} else {
+			$this->setJsonData('focus', '#email');
 
-            return $this->returnJsonData('alert', [
-                'msg' => '사용중인 E-Mail입니다. 다른 E-Mail을 입력해주세요.',
-            ]);
-        }
-    }
-    private function llicenseCheckServices(Request $request)
-    {
-        if($request->create_status == 'Y'){
-            $user = User::withTrashed()->where(['license_number' => $request->license_number, 'del'=>'N', 'create_status'=>'N'])->whereNotIn('sid',[$request->sid])->first();
-        }else{
-            $user = User::withTrashed()->where(['license_number' => $request->license_number, 'del'=>'N', 'create_status'=>'N'])->first();
-        }
+			return $this->returnJsonData('alert', [
+				'msg' => '사용중인 E-Mail입니다. 다른 E-Mail을 입력해주세요.',
+			]);
+		}
+	}
+	private function llicenseCheckServices(Request $request)
+	{
+		if($request->create_status == 'Y'){
+			$user = User::withTrashed()->where(['license_number' => $request->license_number, 'del'=>'N', 'create_status'=>'N'])->whereNotIn('sid',[$request->sid])->first();
+		}else{
+			$user = User::withTrashed()->where(['license_number' => $request->license_number, 'del'=>'N', 'create_status'=>'N'])->first();
+		}
 
-        if (empty($user)) {
-            $this->setJsonData('data', [
-                $this->ajaxActionData('#license_number', 'chk', 'Y'),
-            ]);
+		if (empty($user)) {
+			$this->setJsonData('data', [
+				$this->ajaxActionData('#license_number', 'chk', 'Y'),
+			]);
 
-            return $this->returnJsonData('alert', [
-                'msg' => '사용가능한 의사면허번호 입니다.',
-            ]);
-        } else {
-            $this->setJsonData('focus', '#license_number');
+			return $this->returnJsonData('alert', [
+				'msg' => '사용가능한 의사면허번호 입니다.',
+			]);
+		} else {
+			$this->setJsonData('focus', '#license_number');
 
-            return $this->returnJsonData('alert', [
-                'msg' => '사용중인 의사면허번호 입니다. 다른 의사면허번호을 입력해주세요.',
-            ]);
-        }
-    }
+			return $this->returnJsonData('alert', [
+				'msg' => '사용중인 의사면허번호 입니다. 다른 의사면허번호을 입력해주세요.',
+			]);
+		}
+	}
 
-    private function captchaCompareServices(Request $request)
-    {
-        if($request->captcha_input === session('captcha')){
-            $this->setJsonData('log', 'suc');
+	private function captchaCompareServices(Request $request)
+	{
+		if($request->captcha_input === session('captcha')){
+			$this->setJsonData('log', 'suc');
 
-            $this->setJsonData('data', [
-                $this->ajaxActionData('#captcha_input', 'chk', 'Y'),
-                'log' => 'suc',
-            ]);
+			$this->setJsonData('data', [
+				$this->ajaxActionData('#captcha_input', 'chk', 'Y'),
+				'log' => 'suc',
+			]);
 
-            return $this->returnJson();
-        }
-        $this->setJsonData('data', [
-            $this->ajaxActionData('#captcha_input', 'chk', 'N'),
-            'log' => 'fail',
-        ]);
+			return $this->returnJson();
+		}
+		$this->setJsonData('data', [
+			$this->ajaxActionData('#captcha_input', 'chk', 'N'),
+			'log' => 'fail',
+		]);
 
-        return $this->returnJson();
-    }
+		return $this->returnJson();
+	}
 
-    private function forgetUid(Request $request)
-    {
-        $user = User::where(['name_kr' => $request->name_kr, 'email'=>$request->email, 'del'=>'N'])->first();
+	private function forgetUid(Request $request)
+	{
+		$user = User::where(['name_kr' => $request->name_kr, 'email'=>$request->email, 'del'=>'N'])->first();
 
-        $this->setJsonData('addCss', [
-            $this->ajaxActionCss('.find-result-con', 'display', 'block'),
-        ]);
+		$this->setJsonData('addCss', [
+			$this->ajaxActionCss('.find-result-con', 'display', 'block'),
+		]);
 
-        if(!empty($user)){
-            $html = "<p class=\"tit\">".$request->name_kr."님의 아이디는 <strong class=\"text-pink\">".$user->id."</strong> 입니다.</p>";
+		if (empty($user)) {
+			$this->setJsonData('input', [
+				$this->ajaxActionInput('#forget-frm input[name=name_kr]', ''),
+				$this->ajaxActionInput('#forget-frm input[name=email]', ''),
+			]);
+		}
 
-            return $this->returnJsonData('html', [
-                $this->ajaxActionHtml('.find-result-con', $html),
-            ]);
-        }else{
-            $this->setJsonData('input', [
-                $this->ajaxActionInput('#forget-frm input[name=name_kr]', ''),
-                $this->ajaxActionInput('#forget-frm input[name=email]', ''),
-            ]);
+		$html = view('auth.forget-id-result', [
+			'user' => $user,
+			'name' => $request->name_kr,
+		])->render();
 
-            $html = "<p class=\"tit\">일치하는 정보가 없습니다. <br>가입 정보를 다시 확인 해주세요.</p>";
-            $html .="<div class=\"btn-wrap\">";
-            $html .="<a href='".route('join',['step'=>'1'])."' class=\"btn btn-type1 color-type1\">회원가입<span class=\"icon\"><img src=\"/assets/image/sub/ic_btn_join.png\" alt=\"\"></span></a>";
-            $html .="</div>";
+		return $this->returnJsonData('html', [
+			$this->ajaxActionHtml('.find-result-con', $html),
+		]);
+	}
 
-            return $this->returnJsonData('html', [
-                $this->ajaxActionHtml('.find-result-con', $html),
-            ]);
-        }
-    }
+	private function forgetPassword(Request $request)
+	{
+		$user = User::where(['id'=>$request->user_id, 'name_kr' => $request->name_kr, 'del'=>'N'])->first();
 
-    private function forgetPassword(Request $request)
-    {
-        $user = User::where(['id'=>$request->user_id, 'name_kr' => $request->name_kr, 'del'=>'N'])->first();
+		if (empty($user)) {
 
-        if (empty($user)) {
+			return $this->returnJsonData('result', [
+				'res' => 'NOT',
+				'msg' => '일치하는 정보가 없습니다.',
+			]);
 
-            return $this->returnJsonData('result', [
-                'res' => 'NOT',
-                'msg' => '일치하는 정보가 없습니다.',
-            ]);
+		} else {
 
-        } else {
+			$this->transaction();
 
-            $this->transaction();
+			try {
+				$tempPassword = $this->tempPassword();
+				$user->password = Hash::make($tempPassword);
+				$user->imsi_password = 'Y';
+				$user->password_at = date('Y-m-d H:i:s');
+				$user->update();
 
-            try {
-                $tempPassword = $this->tempPassword();
+				$user->tempPassword = $tempPassword;
 
-//                $user->user_passwd = hash("sha512", $tempPassword);
-                $user->password = Hash::make($tempPassword);
-                $user->imsi_password = 'Y';
-                $user->password_at = date('Y-m-d H:i:s');
-                $user->update();
+				// 임시비밀번호 메일 발송
+				$mailData = [
+					'receiver_name' => $user->name_kr,
+					'receiver_email' => $user->email,
+					'body' => view("template.forget-password", ['user' => $user, 'tempPassword'=>$tempPassword])->render(),
+					'etc' => null,
+				];
 
-                $user->tempPassword = $tempPassword;
+				$mailResult = (new MailRealSendServices())->mailSendService($mailData, 'forget-password');
 
-                // 임시비밀번호 메일 발송
-                $mailData = [
-                    'receiver_name' => $user->name_kr,
-                    'receiver_email' => $user->email,
-                    'body' => view("template.forget-password", ['user' => $user, 'tempPassword'=>$tempPassword])->render(),
-                    'etc' => null,
-                ];
+				if ($mailResult != 'suc') {
+					return $mailResult;
+				}
 
-                $mailResult = (new MailRealSendServices())->mailSendService($mailData, 'forget-password');
+				$this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 비밀번호 찾기');
 
-                if ($mailResult != 'suc') {
-                    return $mailResult;
-                }
+				return $this->returnJsonData('result', [
+					'res' => 'SUC',
+					'msg' => view('auth.forget-pw-result', [
+						'user' => $user,
+						'tempPassword' => $tempPassword,
+					])->render(),
+				]);
 
-                $this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 비밀번호 찾기');
+			} catch (\Exception $e) {
+				return $this->dbRollback($e);
+			}
+		}
+	}
+	private function tempPassword()
+	{
+		$feed1 = "0123456789";
+		$feed2 = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		$tempPassword = '';
 
-                return $this->returnJsonData('result', [
-                    'res' => 'SUC',
-                    'msg' => "<p class=\"tit\">".$user->name_kr.'님의 초기화된 비밀번호는 <strong class=\"text-pink\">'.$tempPassword.'</strong>입니다.',
-                ]);
+		for ($i = 0; $i < 3; $i++) {
+			$tempPassword .= substr($feed1, rand(0, strlen($feed1) - 1), 1);
+		}
 
-            } catch (\Exception $e) {
-                return $this->dbRollback($e);
-            }
-        }
-    }
-    private function tempPassword()
-    {
-        $feed1 = "0123456789";
-        $feed2 = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        $tempPassword = '';
+		for ($i = 0; $i < 3; $i++) {
+			$tempPassword .= substr($feed2, rand(0, strlen($feed2) - 1), 1);
+		}
 
-        for ($i = 0; $i < 3; $i++) {
-            $tempPassword .= substr($feed1, rand(0, strlen($feed1) - 1), 1);
-        }
+		return str_shuffle($tempPassword);
+	}
 
-        for ($i = 0; $i < 3; $i++) {
-            $tempPassword .= substr($feed2, rand(0, strlen($feed2) - 1), 1);
-        }
+	private function userModifyServices(Request $request)
+	{
+		$this->transaction();
 
-        return str_shuffle($tempPassword);
-    }
+		try {
+			$user = User::findOrFail($request->sid);
 
-    private function userModifyServices(Request $request)
-    {
-        $this->transaction();
+			// 회원정보 없을때
+			if (empty($user)) {
+				return $this->returnJsonData('alert', [
+					'msg' => '일치하는 ID 가 없습니다.',
+				]);
+			}
+			$user->setByData($request);
+			$user->update();
 
-        try {
-            $user = User::findOrFail($request->sid);
+			$this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원정보 수정');
 
-            // 회원정보 없을때
-            if (empty($user)) {
-                return $this->returnJsonData('alert', [
-                    'msg' => '일치하는 ID 가 없습니다.',
-                ]);
-            }
-            $user->setByData($request);
-            $user->update();
-
-            $this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원정보 수정');
-
-            return $this->returnJsonData('alert', [
-                'case' => true,
-                'msg' => '수정 되었습니다.',
-                'location' => $this->ajaxActionLocation('reload'),
-            ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
-    }
-
+			return $this->returnJsonData('alert', [
+				'case' => true,
+				'msg' => '수정 되었습니다.',
+				'location' => $this->ajaxActionLocation('reload'),
+			]);
+		} catch (\Exception $e) {
+			return $this->dbRollback($e);
+		}
+	}
 }

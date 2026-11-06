@@ -85,8 +85,99 @@ class FeeServices extends AppServices
         };
     }
 
+    public function markCardPaid(string $sidText, int $paidAmount, string $tid, string $moid, string $resultCode, string $resultMsg)
+    {
+        if ($resultCode != '0000' || $tid == '') {
+            return $this->buildAlert('카드 결제에 실패했습니다.');
+        }
+
+        $sids = array_values(array_filter(explode(',', $sidText)));
+        $fees = Fee::whereIn('sid', $sids)->where('user_sid', thisPK())->get();
+
+        if ($fees->isEmpty() || $fees->count() != count($sids)) {
+            return $this->buildAlert('결제할 회비를 찾을 수 없습니다.');
+        }
+
+        $this->feeConfig = getConfig('fee');
+        $titleArr = [];
+        $sum = 0;
+
+        foreach ($fees as $fee) {
+            if ($fee->payment_status == 'Y') {
+                return $this->buildAlert('이미 납부된 회비가 포함되어 있습니다.');
+            }
+
+            $titleArr[] = $fee->year.'년 '.($this->feeConfig['category'][$fee->category] ?? '');
+            $sum += (int) $fee->price;
+        }
+
+        $order = session('pg.order');
+
+        if (!empty($order) && ($order['sids'] ?? '') == $sidText) {
+            $paidAmount = (int) $order['amount'];
+        }
+
+        if ($paidAmount != $sum) {
+            return $this->buildAlert('결제 금액이 회비와 다릅니다.');
+        }
+
+        $this->transaction();
+
+        try {
+            foreach ($fees as $fee) {
+                $fee->resultCode = $resultCode;
+                $fee->resultMsg = $resultMsg;
+                $fee->TotPrice = $paidAmount;
+                $fee->MOID = $moid;
+                $fee->tid = $tid;
+                $fee->payment_method = 'C';
+                $fee->payment_status = 'Y';
+                $fee->payment_date = date('Y-m-d H:i:s');
+                $fee->update();
+            }
+
+            $mailData = [
+                'receiver_name' => $fee->user->name_kr ?? '',
+                'receiver_email' => $fee->user->email ?? '',
+                'body' => view('template.fee-ok', [
+                    'fee' => $fee,
+                    'title_str' => implode(',', $titleArr),
+                    'tot_price' => $sum,
+                ])->render(),
+            ];
+
+            $mailResult = (new MailRealSendServices())->mailSendService($mailData, 'fee-ok');
+
+            if ($mailResult != 'suc') {
+                return $mailResult;
+            }
+
+            $this->dbCommit((checkUrl() == 'admin' ? '관리자 ' : '사용자').' - 회비결제');
+            session()->forget('pg.order');
+
+            return $this->returnJsonData('alert', [
+                'case' => true,
+                'msg' => '완료 되었습니다.',
+                'winClose' => $this->ajaxActionWinClose(true),
+            ]);
+        } catch (\Exception $e) {
+            return $this->dbRollback($e);
+        }
+    }
+
     private function paymentCreate(Request $request)
     {
+        if ($request->payment_method == 'C') {
+            return $this->markCardPaid(
+                (string) $request->sid,
+                (int) $request->price,
+                (string) $request->tid,
+                (string) $request->MOID,
+                (string) $request->resultCode,
+                (string) $request->resultMsg
+            );
+        }
+
         $this->transaction();
 
         try {
@@ -102,18 +193,7 @@ class FeeServices extends AppServices
                 $title_arr[] = $fee->year.'년 '.$this->feeConfig['category'][$fee->category] ?? '';
                 $tot_price += $fee->price ?? 0;
 
-                if ($request->payment_method === 'C' ) {
-                    $fee->resultCode = $request->resultCode; // 카드결제 결과 코드
-                    $fee->resultMsg = $request->resultMsg; // 카드결제 결과 메세지
-                    $fee->TotPrice = $request->price; // 카드결제 금액
-                    $fee->MOID = $request->MOID; // 카드결제 주문번호
-                    $fee->tid = $request->tid; // 카드결제 거래번호
-                    $fee->payment_method = $request->payment_method;
-                    $fee->payment_status = 'Y';
-                    $fee->payment_date = date('Y-m-d H:i:s');
-                    $fee->update(); // 카드결제 정보 저장
-
-                }else if($request->payment_method === 'B'){
+                if($request->payment_method === 'B'){
                     $random = substr(Str::uuid(), 0, 15);
                     $fee->tid='bank'.$random;
 

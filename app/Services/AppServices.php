@@ -227,11 +227,6 @@ class AppServices
         }
     }
 
-    protected function getJsonData(): array
-    {
-        return $this->jsonData;
-    }
-
     protected function returnJson(): array
     {
         return $this->jsonData;

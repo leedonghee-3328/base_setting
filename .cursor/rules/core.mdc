@@ -79,8 +79,8 @@ Business failures return response helpers — **never throw business exceptions*
 | Controller | `{Resource}Controller` | `BoardController` |
 | Service | `{Resource}Services` | `BoardServices` |
 | Model | `{Entity}` | `Board`, `Fee` |
-| Config | `config/site/{feature}.php` | `config/site/board/vod.php` |
-| View | `{feature}/{code}/{action}` | `board/vod/index.blade.php` |
+| Config | `config/site/{feature}.php` | `config/site/board/notice.php` |
+| View | `{feature}/{code}/{action}` | `board/notice/index.blade.php` |
 | View variant | `{feature}/form/{action}-{variant}.blade.php` | `registration/form/upsert-domestic.blade.php` |
 | Mail template | `template/mail-{feature}[-{variant}].blade.php` | `template/mail-registration-domestic.blade.php` |
 | Route | `{feature}.{action}` | `board.view`, `mypage.fee` |

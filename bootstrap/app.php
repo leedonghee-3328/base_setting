@@ -54,6 +54,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->preventRequestsDuringMaintenance(except: ['/up']);
 
+        $middleware->validateCsrfTokens(except: [
+            'inicis/result',
+            'kcp/result',
+        ]);
+
         $middleware->web(append: [
             \App\Http\Middleware\Site\ViewShareMenu::class,
         ]);
