@@ -24,7 +24,7 @@ class Controller extends BaseController
     public function tinyUpload(Request $request)
     {
         return [
-            'location' => $this->CommonServices->fileUploadService($request->file('file'), '/tinymce')['realfile'],
+            'location' => $this->CommonServices->fileUploadService($request->file('file'), 'tinymce')['upload_path'],
         ];
     }
 

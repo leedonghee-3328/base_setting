@@ -31,33 +31,20 @@ class AuthServices extends AppServices
 
     public function dataAction(Request $request)
     {
-        switch ($request->case) {
-            case 'join-step1':
-                return $this->joinStep1($request);
-            case 'join-step2':
-                return $this->joinStep2($request);
-            case 'join-step3':
-                return $this->joinStep3($request);
-            case 'join-step4':
-                return $this->joinStep4($request);
-            case 'uid-check':
-                return $this->uidCheckServices($request);
-            case 'email-check':
-                return $this->emailCheckServices($request);
-            case 'license-check':
-                return $this->llicenseCheckServices($request);
-            case 'captcha-compare':
-                return $this->captchaCompareServices($request);
-            case 'forget-uid':
-                return $this->forgetUid($request);
-            case 'forget-password':
-                return $this->forgetPassword($request);
-            case 'user-modify':
-                return $this->userModifyServices($request);
-
-            default:
-                return notFoundRedirect();
-        }
+        return match ($request->case) {
+            'join-step1' => $this->joinStep1($request),
+            'join-step2' => $this->joinStep2($request),
+            'join-step3' => $this->joinStep3($request),
+            'join-step4' => $this->joinStep4($request),
+            'uid-check' => $this->uidCheckServices($request),
+            'email-check' => $this->emailCheckServices($request),
+            'license-check' => $this->llicenseCheckServices($request),
+            'captcha-compare' => $this->captchaCompareServices($request),
+            'forget-uid' => $this->forgetUid($request),
+            'forget-password' => $this->forgetPassword($request),
+            'user-modify' => $this->userModifyServices($request),
+            default => notFoundRedirect(),
+        };
     }
 
     private function joinStep1(Request $request)
@@ -67,27 +54,20 @@ class AuthServices extends AppServices
 
     private function joinStep2(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction(( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step2', function () use ($request) {
 
-        try {
             $user = new User();
             $user->setByData($request);
 
             $user->save(); // created_at만 생성됨
-
-            $this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step2');
-
-            return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+			return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
+		});
     }
 
     private function joinStep3(Request $request)
     {
-        $this->transaction();
-        
-        try {
+        return $this->runTransaction(( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step3', function () use ($request) {
+
             $user = User::findOrFail($request->sid);
 
             if($request->companyTel){
@@ -98,13 +78,8 @@ class AuthServices extends AppServices
             $user->setByData($request);
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
             $user->update();
-
-            $this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원가입 step3');
-
-            return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+			return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
+		});
     }
 
     private function joinStep4(Request $request)

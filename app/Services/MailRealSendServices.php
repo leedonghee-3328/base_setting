@@ -6,7 +6,6 @@ use App\Models\MailSend;
 use App\Models\WiseUMailBody;
 use App\Models\WiseUMailInterface;
 use App\Models\WiseUMailLog;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -133,9 +132,6 @@ class MailRealSendServices extends AppServices
         $this->sender_email = $this->mailConfig['sender_email'];
         $this->ecare_no = $this->mailConfig['eCareNumber'];
 
-        $this->transaction();
-
-
         try {
             //서버에 odbc17 에러로 PDO로 연결
             $wiseUconnection = wiseuConnection();
@@ -144,6 +140,7 @@ class MailRealSendServices extends AppServices
             $chunks = array_chunk($mailData, 200);
 
             foreach ($chunks as $chunkIndex => $chunk) {
+                $this->transaction();
 
                 foreach ($chunk as $key => $data) {
                     $now = now();
@@ -215,7 +212,7 @@ class MailRealSendServices extends AppServices
 
                 }
 
-                DB::commit();
+                $this->dbCommit('메일 발송');
             }
             return 'suc';
         } catch (\Exception $e) {

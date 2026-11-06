@@ -2,54 +2,55 @@
 
 namespace App\Models;
 
-use App\Services\CommonServices;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Traits\SiteTrait;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class BoardFile extends Model
 {
-    use HasFactory;
+	use SiteTrait, SoftDeletes;
 
-    protected $primaryKey = 'sid';
+	protected array|\Illuminate\Http\Request|null $pendingData = null;
 
-    protected $guarded = [
-        'sid',
-        'bsid',
-    ];
+	protected $guarded = [];
 
-    protected $casts = [
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+	protected static function booted()
+	{
+		static::creating(function ($file) {
+			$file->{self::USER_FK} = $file->currentUserKey();
+		});
 
-    protected static function booted()
-    {
-        parent::boot();
+		static::deleting(function ($file) {
+			$file->fileDelete('filepath');
+		});
+	}
 
-        static::deleting(function ($file) {
-            // 파일 데이터 삭제시 파일경로에 있는 실제 파일 삭제
-            (new CommonServices())->fileDeleteService($file->realfile);
-        });
-    }
+	public function setByData($data)
+	{
+		$this->pendingData = $data;
 
-    public function setByData($data, $b_sid)
-    {
-        if (empty($this->sid)) {
-            $this->bsid = $b_sid;
-        }
+		$this->assignFields([
+			'filepath' => 'upload_path',
+			'filename' => 'original_name',
+		], $data);
+	}
 
-        $this->realfile = $data['realfile'];
-        $this->filename = $data['filename'];
-    }
+	public function user()
+	{
+		return $this->belongsTo(User::class, self::USER_FK)->withTrashed();
+	}
 
+	public function board()
+	{
+		return $this->belongsTo(Board::class, self::BOARD_FK);
+	}
 
-    public function board()
-    {
-        return $this->belongsTo(Board::class, 'bsid');
-    }
-
-    public function downloadUrl()
-    {
-        return route('download', ['type' => 'only', 'tbl' => 'boardFile', 'sid' => enCryptString($this->sid)]);
-    }
+	public function downloadUrl()
+	{
+		return $this->getDownloadUrl([
+			'type' => 'only',
+			'case' => 'board-file',
+			'pk' => enCryptString($this->getKey()),
+		]);
+	}
 }

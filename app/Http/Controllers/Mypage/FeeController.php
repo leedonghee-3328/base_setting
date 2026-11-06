@@ -17,8 +17,8 @@ class FeeController extends Controller
         view()->share([
             'userConfig' => getConfig('user'),
             'feeConfig' => getConfig('fee'),
-            'main_menu' => 'MYPAGE',
-            'sub_menu' => 'S3',
+            'main_key' => 'MYPAGE',
+            'sub_key' => 'S3',
         ]);
     }
 
@@ -35,7 +35,7 @@ class FeeController extends Controller
 
     public function receipt(Request $request)
     {
-//        view()->share(['sub_menu' => 'S4']);
+//        view()->share(['sub_key' => 'S4']);
         return view('mypage.fee.popup.receipt', $this->feeServices->receiptService($request));
     }
     public function feeData(Request $request)

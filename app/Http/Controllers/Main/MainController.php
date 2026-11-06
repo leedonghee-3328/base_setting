@@ -13,6 +13,10 @@ class MainController extends Controller
     public function __construct()
     {
         $this->mainServices = (new MainServices());
+
+        view()->share([
+            'main_key' => 'main',
+        ]);
     }
 
     public function main(Request $request)

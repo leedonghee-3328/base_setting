@@ -16,6 +16,8 @@ class LoginServices extends AppServices
         // 관리자 페이지 로그아웃은 사용자페이지도 로그아웃
         auth('admin')->logout();
         auth('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return $this->returnJsonData('location', $this->ajaxActionLocation('replace', config('app.url')));
     }

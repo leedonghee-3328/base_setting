@@ -55,7 +55,7 @@
                             </div>
                             <span class="bbs-name">{{ $row->name ?? '' }}</span>
                             <span class="bbs-date">{{ $row->created_at->format('Y-m-d') }}</span>
-                            <span class="bbs-hit">{{ number_format($row->ref ?? 0) }} Hit</span>
+                            <span class="bbs-hit">{{ number_format($row->hit ?? 0) }} Hit</span>
                             @if($row->files_count > 0)
                                 <span class="bbs-file"><img src="/assets/image/board/ic_attach_file.png" alt=""></span>
                             @endif
@@ -89,7 +89,7 @@
                             </div>
                             <span class="bbs-name">{{ $row->name ?? '' }}</span>
                             <span class="bbs-date">{{ $row->created_at->format('Y-m-d') }}</span>
-                            <span class="bbs-hit">{{ number_format($row->ref ?? 0) }} Hit</span>
+                            <span class="bbs-hit">{{ number_format($row->hit ?? 0) }} Hit</span>
                             @if($row->files_count > 0)
                                 <span class="bbs-file"><img src="/assets/image/board/ic_attach_file.png" alt=""></span>
                             @endif

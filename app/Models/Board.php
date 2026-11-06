@@ -2,263 +2,387 @@
 
 namespace App\Models;
 
-use App\Services\CommonServices;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Traits\SiteTrait;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Board extends Model
 {
-    use HasFactory;
+	use SoftDeletes, SiteTrait;
 
-    protected $primaryKey = 'sid';
+	const NEW_EXPOSURE_DAYS = 7;
 
-    protected $guarded = [
-        'sid',
-        'code',
-        'user_sid',
-    ];
+	const PERMISSION_WRITE = 'write';
 
-    protected $casts = [
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'event_sDate' => 'datetime',
-        'event_eDate' => 'datetime',
-    ];
+	const PERMISSION_VIEW = 'view';
 
-    protected static function booted()
-    {
-        parent::boot();
+	const PERMISSION_LIST = 'list';
 
-        static::deleting(function ($board) {
-            $board->popups()->delete();
+	const DATE_D = 'D';
 
-            // 첨부파일 (plupload) 있을경우 하나씩 삭제
-            $board->files()->each(function ($file) {
-                $file->delete();
-            });
+	const DATE_L = 'L';
 
-            // 썸네일 있을경우 경로에 있는 실제 파일 삭제
-            if (!is_null($board->thumbnail_realfile)) {
-                (new CommonServices())->fileDeleteService($board->thumbnail_realfile);
-            }
+	protected array|\Illuminate\Http\Request|null $pendingData = null;
 
-            // 게시판 데이터 삭제시 첨부파일(단일파일) 있을경우 경로에 있는 실제 파일 삭제
-            foreach(self::boardConfig()['file'] as $key => $val) {
-                $pathField = 'realfile' . $key; // 파일 경로 데이터 저장 컬럼
+	protected $guarded = [];
 
-                if (!empty($board->{$pathField})) {
-                    (new CommonServices())->fileDeleteService($board->{$pathField});
-                }
-            }
-        });
+	protected static function booted()
+	{
+		static::creating(function ($board) {
+			static::syncCreate($board);
+		});
 
-        static::saved(function ($board) {
-            $data = request();
-            $bsid = $board->sid;
-            $plupload_file = $data->plupload_file;
-            $plupload_file_del = $data->plupload_file_del;
+		static::deleting(function ($board) {
+			static::syncDelete($board);
+		});
 
-            /* popup */
-            $popup = $board->popups; // 기존 팝업 불러오기
+		static::saved(function ($board) {
+			static::syncFile($board);
+			static::syncThumbnail($board);
+			static::syncPopup($board);
+			static::syncPlupload($board);
+		});
+	}
 
-            /* 팝업 사용시 정보 생성 */
-            if ($board->popup === 'Y') {
-                if (is_null($popup)) {
-                    // 팝업 정보 없을경우 생성
-                    $popup = new BoardPopup();
-                    $popup->setByData($data, $bsid);
-                    $popup->save();
-                } else {
-                    // 팝업 정보 있을경우 업데이트
-                    $popup->setByData($data, $bsid);
-                    $popup->update();
-                }
-            } else {
-                if (!is_null($popup)) {
-                    // 팝업 설정 아닐경우 팝업 데이터 있으면 삭제
-                    $popup->delete();
-                }
-            }
+	protected static function syncCreate($board): void
+	{
+		$data = $board->pendingData;
+		$board->code = $data['code'] ?? $board->code;
+		$board->{self::USER_FK} = $board->currentUserKey(is_array($data) ? $data : []);
+	}
 
-            /* 첨부파일 (plupload) */
-            if (!empty($plupload_file)) {
-                foreach (json_decode($plupload_file, true) as $row) { // 첨부파일 (plupload) 등록
-                    $file = new BoardFile();
-                    $file->setByData($row, $bsid);
-                    $file->save();
-                }
-            }
+	protected static function syncDelete($board): void
+	{
+		$board->popup()->delete();
 
-            // 첨부파일 (plupload) 삭제
-            if (!empty($plupload_file_del)) {
-                foreach ($board->files()->whereIn('bsid', $plupload_file_del)->get() as $plFile) {
-                    $plFile->delete();
-                }
-            }
-        });
-    }
+		$board->files()->each(function ($file) {
+			$file->delete();
+		});
+	}
 
-    protected static function boardConfig()
-    {
-        return getConfig("board")[request()->code];
-    }
+	protected static function syncPopup($board): void
+	{
+		$data = $board->pendingData;
 
-    public function setByData($data)
-    {
-        $boardConfig = self::boardConfig();
+		if (!$board->dataFilled($data, 'use_popup')) {
+			return;
+		}
 
-        if (empty($this->sid)) {
-            $this->code = $data['code'];
-            $this->work_code = $data['work_code'] ?? null;
-            $this->user_sid = thisPK() ?? 0;
-        }
+		$popup = $board->popup;
 
-        $this->name = $data['name'] ?? null;
-        $this->gubun = $data['gubun'] ?? null;
-        $this->email = $data['email'] ?? null;
-        $this->category = $data['category'] ?? null;
-        $this->subject = $data['subject'];
-        $this->contents = $data['contents'] ?? null;
-        $this->link_url = $data['link_url'] ?? null;
-//        $this->notice_sDate = $data['notice_sDate'] ?? null;
-//        $this->notice_eDate = $data['notice_eDate'] ?? null;
-        $this->date_type = $data['date_type'] ?? 'D';
-        $this->event_sDate = $data['event_sDate'] ?? null;
-        $this->event_sTime = $data['event_sTime'] ?? null;
-        $this->event_eDate = ($this->date_type == 'D') ? null : $data['event_eDate'];
-        $this->event_eTime = $data['event_eTime'] ?? null;
-        $this->place = $data['place'] ?? null;
-        $this->notice = $data['notice'] ?? 'N';
-        $this->popup = $data['popup'] ?? 'N';
-        $this->main = $data['main'] ?? 'N';
-        $this->hide = $data['hide'] ?? 'N';
-//        $this->secret = $data['secret'] ?? 'N';
+		if ($board->use_popup == self::ENUM_Y) {
+			if (!$popup) {
+				$popup = $board->popup()->make();
+			}
 
-        /* 첨부파일 업로드 or 삭제 */
-        foreach($boardConfig['file'] as $key => $val) {
-            $file = $data->file("file" . $key) ?? null; // 첨부파일
-            $fileDel = $data->{"file" . $key . '_del'} ?? null; // 파일삭제
-            $pathField = 'realfile' . $key; // 파일 경로 데이터 저장 컬럼
-            $nameField = 'filename' . $key; // 파일 이름 데이터 저장 컬럼
+			$popup->setByData($data);
+			$popup->save();
+		} else {
+			optional($popup)->delete();
+		}
+	}
 
-            // 파일 삭제이면서 기존 첨부파일 있을경우 경로에 있는 실제 파일 삭제
-            if ($fileDel && !is_null($this->{$pathField})) {
-                (new CommonServices())->fileDeleteService($this->{$pathField});
+	protected static function syncThumbnail($board): void
+	{
+		$data = $board->pendingData;
 
-                // 첨부파일이 없다면 기존 파일경로 및 파일명 초기화
-                if (is_null($file)) {
-                    $this->{$pathField} = null;
-                    $this->{$nameField} = null;
-                }
-            }
+		if (!$board->isRequest($data)) {
+			return;
+		}
 
-            // 첨부파일 있을경우 업로드후 경로 저장
-            if ($file) {
-                $directory = $boardConfig['directory'];
-                $uploadFile = (new CommonServices())->fileUploadService($file, $directory);
-                $this->{$pathField} = $uploadFile['realfile'];
-                $this->{$nameField} = $uploadFile['filename'];
-            }
-        }
+		$boardConfig = self::getBoardConfig($board->code);
+		$nameField = $boardConfig['thumbnail']['name_field'] ?? null;
+		$pathField = $boardConfig['thumbnail']['path_field'] ?? null;
 
-        /* 썸네일 파일 업로드 or 삭제 */
-        $thumbnail = $data->file("thumbnail") ?? null; // 썸네일 첨부파일
-        $thumbnailDel = $data->thumbnail_del ?? null; // 썸네일 파일삭제
+		if (!$nameField || !$pathField) {
+			return;
+		}
 
-        // 파일 삭제이면서 기존 썸네일 있을경우 경로에 있는 실제 파일 삭제
-        if ($thumbnailDel && !is_null($this->thumbnail_realfile)) {
-            (new CommonServices())->fileDeleteService($this->thumbnail_realfile);
+		$thumbnail = $data->file('thumbnail');
+		$shouldDelete = ($data['thumbnail_del'] ?? '') == self::ENUM_Y;
 
-            // 썸네일 없다면 기존 파일경로 및 파일명 초기화
-            if (is_null($thumbnail)) {
-                $this->thumbnail_realfile = null;
-                $this->thumbnail_filename = null;
-            }
-        }
+		if ($shouldDelete) {
+			$board->fileDelete($pathField);
 
-        // 썸네일 있을경우 업로드후 경로 저장
-        if ($thumbnail) {
-            $directory = $boardConfig['directory'] . '/thumbnail';
-            $uploadFile = (new CommonServices())->fileUploadService($thumbnail, $directory);
-            $this->thumbnail_realfile = $uploadFile['realfile'];
-            $this->thumbnail_filename = $uploadFile['filename'];
-        }
-    }
+			if (!$thumbnail) {
+				$board->{$nameField} = null;
+				$board->{$pathField} = null;
+			}
+		}
 
-    public function files()
-    {
-        return $this->hasMany(BoardFile::class, 'bsid');
-    }
+		if ($thumbnail) {
+			$board->fileUpload([
+				'file' => $thumbnail,
+				'directory' => "{$boardConfig['directory']}/thumbnail",
+				'name_field' => $nameField,
+				'path_field' => $pathField,
+			]);
+		}
 
-    public function popups()
-    {
-        return $this->hasOne(BoardPopup::class, 'bsid');
-    }
+		$board->saveQuietly();
+	}
 
-    public function downloadUrl($field) // 게시판 첨부 파일 다운로드
-    {
-        return route('download', [
-            'type' => 'only',
-            'tbl' => 'board',
-            'sid' => enCryptString($this->sid),
-            'field' => $field,
-        ]);
-    }
+	protected static function syncFile($board): void
+	{
+		$data = $board->pendingData;
 
-    public function plDownloadUrl() // 게시판 plupload 전체 파일 다운로드
-    {
-        switch ($this->files()->count()) {
-            case 0: // 파일이 없을경우 (그럴일 없겠지만 혹시나)
-                return 'javascript:void(0);';
+		if (!$board->isRequest($data)) {
+			return;
+		}
 
-            case 1: // 게시판 plupload 파일이 하나일 경우 파일만 다운로드
-                return $this->files[0]->download();
+		$boardConfig = self::getBoardConfig($board->code);
 
-            default: // 게시판 plupload 파일이 여러개일 경우 압축 파일로 다운로드
-                return route('download', ['type' => 'zip', 'tbl' => 'board', 'sid' => enCryptString($this->sid)]);
-        }
-    }
+		foreach ($boardConfig['file'] ?? [] as $key => $val) {
+			$nameField = $val['name_field'];
+			$pathField = $val['path_field'];
+			$file = $data->file("file{$key}");
+			$shouldDelete = ($data["file{$key}_del"] ?? '') == self::ENUM_Y;
 
-    public function isNew($hour = 72) // 기본 72 시간 or 변수시간 기준으로 신규게시글 체크
-    {
-        return (now() <= $this->created_at->addHour($hour)) ? '<span class="ic-new">N</span>' : '';
-    }
+			if ($shouldDelete) {
+				$board->fileDelete($pathField);
 
-    public function gubunTxt()
-    {
-        return self::boardConfig()['gubun']['item'][$this->gubun];
-    }
+				if (!$file) {
+					$board->{$nameField} = null;
+					$board->{$pathField} = null;
+				}
+			}
 
-    public function categoryTxt()
-    {
-        return self::boardConfig()['category']['item'][$this->category];
-    }
+			if ($file) {
+				$board->fileUpload([
+					'file' => $file,
+					'directory' => $boardConfig['directory'],
+					'name_field' => $nameField,
+					'path_field' => $pathField,
+				]);
+			}
+		}
 
-    public function eventPeriod()
-    {
-        $sDate = date('Y.m.d', strtotime($this->event_sDate));
-        $sYoil = getYoil($this->event_sDate);
+		$board->saveQuietly();
+	}
 
-        $txt = "{$sDate} ({$sYoil})";
+	protected static function syncPlupload($board): void
+	{
+		$data = $board->pendingData;
+		$plupload = $data['plupload'] ?? null;
+		$shouldDelete = $data['plupload_del'] ?? [];
+		$uploadFile = $plupload ? json_decode($plupload, true) : [];
 
-        if ($this->date_type === 'L') {
-            $eDate = date('m.d', strtotime($this->event_eDate));
-            $eYoil = getYoil($this->event_eDate);
+		foreach ($uploadFile ?? [] as $fileInfo) {
+			$file = $board->files()->make();
+			$file->setByData($fileInfo);
+			$file->save();
+		}
 
-            $txt .= " ~ {$eDate} ({$eYoil})";
-        }
+		if ($shouldDelete) {
+			$board->files()->whereKey($shouldDelete)->get()->each(function ($file) {
+				$file->delete();
+			});
+		}
+	}
 
-        return $txt;
-    }
+	public static function getBoardConfig($code)
+	{
+		return config('site.board.' . $code, []);
+	}
 
-    public function isHeart($u_sid = null)
-    {
-        return Heart::where(['bsid'=>$this->sid, 'user_sid'=>$u_sid])->exists();
-    }
+	public function getListUrl()
+	{
+		$code = $this->currentRequest()->code ?? $this->code;
 
-    // Board 모델에서
-    public function hearts()
-    {
-        return $this->hasMany(Heart::class, 'bsid');
-    }
+		return route('board', ['code' => $code]);
+	}
+
+	public function scopeDefault($query, $code, $withCount = false)
+	{
+		$query->where('code', $code)
+			->when(!isAdmin(), function ($q) {
+				$q->where('use_hide', self::ENUM_N);
+			});
+
+		if ($withCount) {
+			$query->withCount(['files']);
+		}
+
+		return $query;
+	}
+
+	public function scopeNotices($query, $withCount = false)
+	{
+		return $query->default('notice', $withCount)->where('use_notice', self::ENUM_Y);
+	}
+
+	public function scopePopups($query, $exception = [])
+	{
+		$today = now()->format('Y-m-d');
+
+		return $query->whereKeyNot($exception)
+			->where('use_popup', self::ENUM_Y)
+			->withCount(['files'])
+			->when(!isAdmin(), function ($q) {
+				$q->where('use_hide', self::ENUM_N);
+			})
+			->whereHas('popup', function ($q) use ($today) {
+				$q->where('popup_sDate', '<=', $today)
+					->where('popup_eDate', '>=', $today);
+			});
+	}
+
+	public function scopePrevOf($query, Board $board)
+	{
+		$keyName = $board->getKeyName();
+
+		return $query->where($keyName, '>', $board->getKey())
+			->orderBy($keyName, 'asc');
+	}
+
+	public function scopeNextOf($query, Board $board)
+	{
+		$keyName = $board->getKeyName();
+
+		return $query->where($keyName, '<', $board->getKey())
+			->orderBy($keyName, 'desc');
+	}
+
+	public function setByData($data)
+	{
+		$this->pendingData = $data;
+
+		$matchingFields = [
+			'writer' => 'writer',
+			'email' => 'email',
+			'gubun' => 'gubun',
+			'category' => 'category',
+			'subject' => 'subject',
+			'content' => 'content',
+			'link_url' => 'link_url',
+			'notice_sDate' => 'notice_sDate',
+			'notice_eDate' => 'notice_eDate',
+			'event_sDate' => 'event_sDate',
+			'event_eDate' => 'event_eDate',
+			'place' => 'place',
+		];
+
+		$this->assignFields($matchingFields, $data);
+
+		$this->date_type = $data['date_type'] ?? self::DATE_D;
+		$this->use_hide = $data['use_hide'] ?? self::ENUM_N;
+		$this->use_main = $data['use_main'] ?? self::ENUM_N;
+		$this->use_popup = $data['use_popup'] ?? self::ENUM_N;
+		$this->use_notice = $data['use_notice'] ?? self::ENUM_N;
+		$this->use_secret = $data['use_secret'] ?? self::ENUM_N;
+	}
+
+	public function user()
+	{
+		return $this->belongsTo(User::class, self::USER_FK)->withTrashed();
+	}
+
+	public function files()
+	{
+		return $this->hasMany(BoardFile::class, self::BOARD_FK);
+	}
+
+	public function popup()
+	{
+		return $this->hasOne(BoardPopup::class, self::BOARD_FK);
+	}
+
+	public function logs()
+	{
+		return $this->hasMany(BoardHitLog::class, self::BOARD_FK);
+	}
+
+	public function hearts()
+	{
+		return $this->hasMany(Heart::class, 'bsid', 'sid');
+	}
+
+	public function getGubun()
+	{
+		$boardConfig = self::getBoardConfig($this->code);
+
+		return $boardConfig['gubun']['item'][$this->gubun ?? ''] ?? '';
+	}
+
+	public function getCategory()
+	{
+		$boardConfig = self::getBoardConfig($this->code);
+
+		return $boardConfig['category']['item'][$this->category ?? ''] ?? '';
+	}
+
+	public function eventPeriod($format, $yoil = false)
+	{
+		$sDate = $this->event_sDate;
+		$eDate = $this->event_eDate;
+		$period = empty($sDate) ? '' : convertDate($sDate, $format);
+
+		if ($yoil && $sDate) {
+			$period .= ' (' . getYoil($sDate) . ')';
+		}
+
+		if ($eDate && $this->date_type == self::DATE_L) {
+			$period .= ' ~ ' . convertDate($eDate, $format);
+
+			if ($yoil) {
+				$period .= ' (' . getYoil($eDate) . ')';
+			}
+		}
+
+		return $period;
+	}
+
+	public function isNew($day = self::NEW_EXPOSURE_DAYS)
+	{
+		if (!$this->created_at) {
+			return '';
+		}
+
+		return $this->created_at->greaterThan(now()->subDays($day)) ? '<span class="ic-new">N</span>' : '';
+	}
+
+	public function downloadUrl($field)
+	{
+		return $this->getDownloadUrl([
+			'type' => 'only',
+			'case' => 'board',
+			'pk' => enCryptString($this->getKey()),
+			'param' => ['field' => $field],
+		]);
+	}
+
+	public function plDownloadUrl()
+	{
+		$count = $this->files()->count();
+
+		if ($count == 0) {
+			return "javascript:alert('다운로드 가능한 파일이 없습니다.')";
+		}
+
+		if ($count == 1) {
+			return $this->files[0]->downloadUrl();
+		}
+
+		return $this->getDownloadUrl([
+			'type' => 'zip',
+			'case' => 'board',
+			'pk' => enCryptString($this->getKey()),
+		]);
+	}
+
+	public function permissionCheck($code, $type)
+	{
+		$guard = checkUrl();
+		$boardConfig = self::getBoardConfig($code);
+		$permission = $boardConfig['permission'][$type] ?? [];
+		$isAdminUser = isAdmin();
+		$noPermission = empty($permission);
+		$inPermission = in_array($guard, $permission);
+
+		if ($type == self::PERMISSION_WRITE && $this->getKey() && !$isAdminUser) {
+			return ($noPermission || $inPermission) && $this->{self::USER_FK} == $this->currentUserKey();
+		}
+
+		return ($isAdminUser || $noPermission || $inPermission);
+	}
 }

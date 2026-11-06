@@ -254,13 +254,7 @@ class MemberServices extends AppServices
 
                 if($request->confirm == 'Y'){
                     // 메일 발송
-                    $mailData = [
-                        'receiver_name' => $user->name_kr ?? '',
-                        'receiver_email' => $user->email ?? '',
-                        'body' => view("template.user-confirm", ['user' => $user])->render(),
-                    ];
-
-                    $mailResult = (new MailRealSendServices())->mailSendService($mailData, 'user-confirm');
+                    $mailResult = (new MailRealSendServices())->sendTemplateMail($user->name_kr ?? '', $user->email ?? '', 'template.user-confirm', ['user' => $user], 'user-confirm');
 
                     if ($mailResult != 'suc') {
                         return $mailResult;
@@ -286,54 +280,41 @@ class MemberServices extends AppServices
 
     private function userDelete(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 회원 탈퇴처리', function () use ($request) {
 
-        try {
             $user = User::findOrFail($request->sid);
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
 
             $user->delete();
-
-            $this->dbCommit('관리자 - 회원 탈퇴처리');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '삭제 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload'),
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function userEliminationDelete(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 회원 삭제처리', function () use ($request) {
 
-        try {
             $user = User::onlyTrashed()->findOrFail($request->sid);
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
             $user->delete();
-
-            $this->dbCommit('관리자 - 회원 삭제처리');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '삭제 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload'),
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function userRestore(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 회원 정보복원', function () use ($request) {
 
-        try {
             $user = User::findOrFail($request->sid);
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
@@ -342,24 +323,18 @@ class MemberServices extends AppServices
             $user->update();
 
 //            Fee::onlyTrashed()->where('user_sid', $user->sid)->restore(); // 회비 복구
-
-            $this->dbCommit('관리자 - 회원 정보복원');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '복원 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload'),
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function passwordReset(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 회원 비밀번호 초기화', function () use ($request) {
 
-        try {
             $reset_pw = 'allergy1234';
 
             $user = User::withTrashed()->findOrFail($request->sid);
@@ -367,15 +342,10 @@ class MemberServices extends AppServices
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
             $user->password = Hash::make($reset_pw);
             $user->update();
-
-            $this->dbCommit('관리자 회원 비밀번호 초기화');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'msg' => "비밀번호 초기화 되었습니다.\n초기화 비밀번호 : {$reset_pw}"
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function changeConfirm(Request $request)
@@ -393,13 +363,7 @@ class MemberServices extends AppServices
             if($request->value == 'Y'){
 
                 // 메일 발송
-                $mailData = [
-                    'receiver_name' => $user->name_kr ?? '',
-                    'receiver_email' => $user->email ?? '',
-                    'body' => view("template.user-confirm", ['user' => $user])->render(),
-                ];
-
-                $mailResult = (new MailRealSendServices())->mailSendService($mailData, 'user-confirm');
+                $mailResult = (new MailRealSendServices())->sendTemplateMail($user->name_kr ?? '', $user->email ?? '', 'template.user-confirm', ['user' => $user], 'user-confirm');
 
                 if ($mailResult != 'suc') {
                     return $mailResult;
@@ -421,9 +385,8 @@ class MemberServices extends AppServices
     }
     private function changeLevel(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 회원등급 수정', function () use ($request) {
 
-        try {
             $user = User::withTrashed()->findOrFail($request->sid);
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
@@ -432,25 +395,18 @@ class MemberServices extends AppServices
             $user->update();
 
             $this->feeSetting($user->sid, $request->value);
-
-            $this->dbCommit('관리자 - 회원등급 수정');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '수정 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload')
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function feeSetting($user_sid, $level){
         $this->feeConfig = config('site.fee');
 
         $user = User::withTrashed()->findOrFail($user_sid);
-
-        $this->transaction();
 
         if($level == 'A'/*정회원*/){
             //입회비
@@ -535,7 +491,6 @@ class MemberServices extends AppServices
             }
         }
 
-        $this->dbCommit('관리자 - 회원등급 수정 - 회비 등록');
     }
     private function isAge50Older($birthDate = null) {
 
@@ -566,25 +521,19 @@ class MemberServices extends AppServices
 
     private function changeIsAdmin(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 관리자지정 수정', function () use ($request) {
 
-        try {
             $user = User::withTrashed()->findOrFail($request->sid);
 
             $user->timestamps = false; // updated_at 자동 갱신 비활성화
             $user->is_admin = $request->value;
             $user->update();
-
-            $this->dbCommit('관리자 - 관리자지정 수정');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '수정 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload')
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function userLogin(Request $request)

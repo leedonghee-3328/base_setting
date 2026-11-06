@@ -44,20 +44,14 @@ class MypageServices extends AppServices
 
     public function dataAction(Request $request)
     {
-        switch ($request->case) {
-            case 'confirm-pw':
-                return $this->confirmPwServices($request);
-            case 'change-pw':
-                return $this->changePwServices($request);
-            case 'change-pw-next':
-                return $this->changePwNextServices($request);
-            case 'withdraw-create':
-                return $this->withdrawCreateServices($request);
-            case 'check-pw':
-                return $this->checkPwServices($request);
-            default:
-                return notFoundRedirect();
-        }
+        return match ($request->case) {
+            'confirm-pw' => $this->confirmPwServices($request),
+            'change-pw' => $this->changePwServices($request),
+            'change-pw-next' => $this->changePwNextServices($request),
+            'withdraw-create' => $this->withdrawCreateServices($request),
+            'check-pw' => $this->checkPwServices($request),
+            default => notFoundRedirect(),
+        };
     }
 
     private function confirmPwServices(Request $request)

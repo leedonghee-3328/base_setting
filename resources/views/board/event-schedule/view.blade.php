@@ -34,7 +34,7 @@
                         </div>
                     </div>
 
-                    <div class="ev-view-contents editor-contents">{!! $board->contents !!}</div>
+                    <div class="ev-view-contents editor-contents">{!! $board->content !!}</div>
 
                     @if($boardConfig['use']['plupload'] && $board->files_count > 0)
                         <div class="ev-view-attach">

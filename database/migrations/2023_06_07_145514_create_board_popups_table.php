@@ -15,11 +15,11 @@ class CreateBoardPopupsTable extends Migration
     {
         Schema::create('board_popups', function (Blueprint $table) {
             $table->id('sid');
-            $table->bigInteger('bsid')->unsigned()->index()->comment('board.sid');
+            $table->bigInteger('b_sid')->unsigned()->index()->comment('board.sid');
             $table->bigInteger('u_sid')->index()->unsigned()->default(0)->comment('작성자');
             $table->char('popup_skin', 1)->default('1')->comment('팝업 스킨');
             $table->enum('popup_select', ['1', '2'])->default('1')->comment('팝업 내용 선택값');
-            $table->longText('popup_contents')->comment('팝업 내용');
+            $table->longText('popup_content')->nullable()->comment('팝업 내용');
             $table->smallInteger('width')->unsigned()->default(500)->comment('width');
             $table->smallInteger('height')->unsigned()->default(400)->comment('height');
             $table->smallInteger('position_x')->unsigned()->default(0)->comment('x 좌표 px');
@@ -45,6 +45,6 @@ class CreateBoardPopupsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('boardã_popups');
+        Schema::dropIfExists('board_popups');
     }
 }

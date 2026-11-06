@@ -35,7 +35,7 @@ This codebase is deployed directly to a **production server**. Every file edit g
 
 ## Code Style
 
-- PHP: 4 spaces; opening brace on same line; PHPDoc only for complex logic
+- PHP: Tab indentation (4-width); opening brace on same line; PHPDoc only for complex logic
 - Blade: Tab indentation; JS in Blade uses single quotes (`'`)
 - **Prefer loose comparison** (`==`, `!=`); strict (`===`) only when type-sensitivity is required (`in_array(..., true)`, `strpos() !== false`, `0` vs `'0'`)
 - **Negation: no space** after `!` — `if (!$this->sid)`, `if (!empty($data))`

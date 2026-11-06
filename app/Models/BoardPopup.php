@@ -2,56 +2,60 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Traits\SiteTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class BoardPopup extends Model
 {
-    use HasFactory;
+	use SiteTrait;
 
-    protected $primaryKey = 'sid';
+	protected array|\Illuminate\Http\Request|null $pendingData = null;
 
-    protected $guarded = [
-        'sid',
-        'bsid',
-    ];
+	protected $guarded = [];
 
-    protected $casts = [
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+	public function setByData($data)
+	{
+		$board = $this->board;
+		$boardConfig = Board::getBoardConfig($board->code);
+		$this->pendingData = $data;
 
-    public function setByData($data, $b_sid)
-    {
-        if (empty($this->sid)) {
-            $this->bsid = $b_sid;
-            $this->user_sid = thisPK() ?? 0;
-        }
+		$this->assignFields([
+			'popup_skin' => 'popup_skin',
+			'popup_select' => 'popup_select',
+			'popup_sDate' => 'popup_sDate',
+			'popup_eDate' => 'popup_eDate',
+		], $data);
 
-        $popup_select = $data['popup_select'];
-        $popup_detail = $data['popup_detail'] ?? 'N';
-        $popup_contents = ($popup_select == '1') ? $data['contents'] : $data['popup_contents'];
+		$popupDetail = $data['popup_detail'] ?? self::ENUM_N;
+		$popupLink = $popupDetail == self::ENUM_N ? null : ($data['popup_link'] ?? null);
+		$popupContent = ($this->popup_select == '1') ? ($data['content'] ?? '') : ($data['popup_content'] ?? '');
 
-        $this->width = $data['width'];
-        $this->height = $data['height'];
-        $this->position_x = $data['position_x'];
-        $this->position_y = $data['position_y'];
-        $this->popup_sDate = $data['popup_sDate'];
-        $this->popup_eDate = $data['popup_eDate'];
-        $this->popup_skin = $data['popup_skin'];
-        $this->popup_link = ($popup_detail === 'N') ? null : $data['popup_link'];
-        $this->popup_detail = $popup_detail;
-        $this->popup_select = $popup_select;
-        $this->popup_contents = $popup_contents;
-    }
+		$this->popup_detail = $popupDetail;
+		$this->popup_link = $popupLink;
+		$this->popup_content = trim((string) $popupContent);
+		$this->width = $data['width'] ?? ($boardConfig['popup_width'] ?? 600);
+		$this->height = $data['height'] ?? ($boardConfig['popup_height'] ?? 700);
+		$this->position_x = $data['position_x'] ?? 0;
+		$this->position_y = $data['position_y'] ?? 0;
+	}
 
-    public function user()
-    {
-        return $this->belongsTo(User::class, 'user_sid');
-    }
+	public function additionalData()
+	{
+		$board = $this->board;
+		$this->display_style = $board->use_popup == self::ENUM_Y ? '' : 'none';
+		$this->detail_display_style = $this->popup_detail == self::ENUM_Y ? '' : 'none';
+		$this->content_display_style = $this->popup_select == '2' ? '' : 'none';
 
-    public function board()
-    {
-        return $this->belongsTo(Board::class, 'bsid');
-    }
+		return $this;
+	}
+
+	public function user()
+	{
+		return $this->belongsTo(User::class, self::USER_FK)->withTrashed();
+	}
+
+	public function board()
+	{
+		return $this->belongsTo(Board::class, self::BOARD_FK);
+	}
 }

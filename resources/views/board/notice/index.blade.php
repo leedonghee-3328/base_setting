@@ -63,7 +63,7 @@
                                 </div>
                                 <span class="bbs-name">{{ $row->name ?? '' }}</span>
                                 <span class="bbs-date">{{ $row->created_at->format('Y-m-d') }}</span>
-                                <span class="bbs-hit">{{ number_format($row->ref ?? 0) }} Hit</span>
+                                <span class="bbs-hit">{{ number_format($row->hit ?? 0) }} Hit</span>
                                 @if($row->files_count > 0)
                                     <span class="bbs-file"><img src="/assets/image/board/ic_attach_file.png" alt=""></span>
                                 @endif
@@ -78,9 +78,9 @@
 
                                 @if(isAdmin())
                                     <div class="bbs-admin">
-                                        <select name="hide" class="form-item">
-                                            @foreach($boardConfig['options']['hide'] as $key => $val)
-                                                <option value="{{ $key }}" {{ $key == $row->hide ? 'selected' : '' }}>{{ $val }}</option>
+                                        <select name="use_hide" class="form-item">
+                                            @foreach($boardConfig['options']['use_hide'] as $key => $val)
+                                                <option value="{{ $key }}" {{ $key == $row->use_hide ? 'selected' : '' }}>{{ $val }}</option>
                                             @endforeach
                                         </select>
                                         <a href="{{ route('board.upsert', ['code' => $row->code, 'sid' => $row->sid]) }}" class="btn btn-modify"><span class="hide">수정</span></a>
@@ -108,7 +108,7 @@
                                 </div>
                                 <span class="bbs-name">{{ $row->name ?? '' }}</span>
                                 <span class="bbs-date">{{ $row->created_at->format('Y-m-d') }}</span>
-                                <span class="bbs-hit">{{ number_format($row->ref ?? 0) }} Hit</span>
+                                <span class="bbs-hit">{{ number_format($row->hit ?? 0) }} Hit</span>
                                 @if($row->files_count > 0)
                                     <span class="bbs-file"><img src="/assets/image/board/ic_attach_file.png" alt=""></span>
                                 @endif
@@ -125,9 +125,9 @@
 
                                 @if(isAdmin())
                                     <div class="bbs-admin">
-                                        <select name="hide" class="form-item">
-                                            @foreach($boardConfig['options']['hide'] as $key => $val)
-                                                <option value="{{ $key }}" {{ $key == $row->hide ? 'selected' : '' }}>{{ $val }}</option>
+                                        <select name="use_hide" class="form-item">
+                                            @foreach($boardConfig['options']['use_hide'] as $key => $val)
+                                                <option value="{{ $key }}" {{ $key == $row->use_hide ? 'selected' : '' }}>{{ $val }}</option>
                                             @endforeach
                                         </select>
                                         <a href="{{ route('board.upsert', ['code' => $row->code, 'sid' => $row->sid]) }}" class="btn btn-modify"><span class="hide">수정</span></a>
@@ -179,7 +179,7 @@
                 const ajaxData = {
                     case: 'db-change',
                     sid: getPK(this),
-                    column: 'hide',
+                    column: 'use_hide',
                     value: $(this).val(),
                 }
 

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\QueryLog;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Class Services
@@ -14,22 +15,84 @@ class AppServices
 {
     protected $data = [];
     protected $jsonData = [];
+    protected bool $queryLogEnabled = false;
 
     protected function enableQueryLog(): void
     {
-        DB::enableQueryLog();
+        if (!$this->queryLogEnabled) {
+            DB::enableQueryLog();
+            $this->queryLogEnabled = true;
+        }
     }
 
     protected function getQuery(): array
     {
-        foreach (DB::getQueryLog() ?? [] as $query) {
-            $sql = $query['query'];
-            $bindings = $query['bindings'];
-
-            $queryResult[] = vsprintf(str_replace('?', "'%s'", $sql), $bindings);
+        if (!$this->queryLogEnabled) {
+            return [];
         }
 
-        return $queryResult ?? [];
+        $queryResult = [];
+
+        foreach (DB::getQueryLog() as $query) {
+            $queryResult[] = [
+                'query' => $this->interpolateQuery($query['query'], $query['bindings']),
+                'time' => $query['time'],
+                'raw_sql' => $query['query'],
+                'bindings' => $query['bindings'],
+            ];
+        }
+
+        return $queryResult;
+    }
+
+    private function interpolateQuery(string $sql, array $bindings): string
+    {
+        if (empty($bindings)) {
+            return $sql;
+        }
+
+        $sql = str_replace(['%', '?'], ['%%', '%s'], $sql);
+
+        $bindings = array_map(function ($binding) {
+            if (is_null($binding)) {
+                return 'NULL';
+            }
+
+            if (is_bool($binding)) {
+                return $binding ? '1' : '0';
+            }
+
+            if ($binding instanceof \DateTimeInterface) {
+                return "'" . $binding->format('Y-m-d H:i:s') . "'";
+            }
+
+            if (is_numeric($binding)) {
+                return $binding;
+            }
+
+            return "'" . addslashes((string) $binding) . "'";
+        }, $bindings);
+
+        return vsprintf($sql, $bindings);
+    }
+
+    private function getRequestMeta(): array
+    {
+        $isConsole = app()->runningInConsole();
+
+        if ($isConsole) {
+            return [
+                'is_console' => true,
+                'pk' => 0,
+                'ip' => 'CLI',
+            ];
+        }
+
+        return [
+            'is_console' => false,
+            'pk' => thisPK(),
+            'ip' => request()->ip(),
+        ];
     }
 
     protected function transaction(): void
@@ -46,17 +109,21 @@ class AppServices
             setFlashData(['msg' => $msg]);
         }
 
+        ['pk' => $pk, 'ip' => $ip] = $this->getRequestMeta();
+
         QueryLog::create([
-            'u_sid' => thisPK(),
+            'u_sid' => $pk,
             'subject' => $subject,
             'query' => $this->getQuery(),
-            'ip' => request()->ip(),
+            'ip' => $ip,
         ]);
     }
 
-    protected function dbRollback($error, $stop = false)
+    protected function dbRollback(Throwable $error, $stop = false)
     {
         DB::rollback();
+
+        ['is_console' => $isConsole, 'pk' => $pk, 'ip' => $ip] = $this->getRequestMeta();
 
         $errorInfo = [
             'Message' => $error->getMessage(),
@@ -64,30 +131,23 @@ class AppServices
             'File' => $error->getFile(),
             'Line' => $error->getLine(),
             'Query' => $this->getQuery(),
-            'Trace' => $error->getTrace(),
+            'u_sid' => $pk,
+            'ip' => $ip,
         ];
 
         if ($stop || isDev()) {
             dd($errorInfo);
         }
 
-         Log::channel('dbError')->error("================================== DB ERROR ===================================");
-             foreach($errorInfo as $key => $val) {
-                 if ($key == 'Trace') {
-                     continue;
-                 }
+        $channel = $isConsole ? 'cronLog' : 'dbError';
 
-                 if (is_array($val)) {
-                     foreach ($val as $index => $item) {
-                         Log::channel('dbError')->error("ERROR {$key}: " . $item);
-                     }
-                 } else {
-                     Log::channel('dbError')->error("ERROR {$key}: " . $val);
-                 }
-             }
-         Log::channel('dbError')->error("===============================================================================");
+        Log::channel($channel)->error('=== DATABASE ERROR ===', $errorInfo);
 
-        return dbRedirect();
+        if (!$isConsole) {
+            return dbRedirect();
+        }
+
+        return null;
     }
 
     // 트랜잭션 + QueryLog 기록. 콜백 결과를 그대로 반환하고 예외는 dbRollback 으로 처리
@@ -165,6 +225,11 @@ class AppServices
                 $this->jsonData[$key] = $val;
             }
         }
+    }
+
+    protected function getJsonData(): array
+    {
+        return $this->jsonData;
     }
 
     protected function returnJson(): array

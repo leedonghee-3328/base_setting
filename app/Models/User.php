@@ -65,7 +65,9 @@ class User extends Authenticatable
 
     public function setByData($data)
     {
-        if (request()->route()->getName() != 'dbTransfer' /* 데이터 이전 작업아닐때 */){
+        $companyTel = null;
+
+        if (request()->route() && request()->route()->getName() != 'dbTransfer') {
 
             if(!empty($data->companyTel)){
                 $companyTel = implode("-", $data['companyTel']) ?? null;
@@ -83,40 +85,24 @@ class User extends Authenticatable
 ////////////////////////DB이관///////////////////////////////////
         }
 
-        if(!empty($data['level'])) $this->level = $data['level'] ?? null;
-        if(!empty($data['name_kr'])) $this->name_kr = $data['name_kr'] ?? null;
-        if(!empty($data['first_name'])) $this->first_name = $data['first_name'] ?? null;
-        if(!empty($data['last_name'])) $this->last_name = $data['last_name'] ?? null;
-        if(!empty($data['name_han'])) $this->name_han = $data['name_han'] ?? null;
-        if(!empty($data['is_national'])) $this->is_national = $data['is_national'] ?? null;
-        if(!empty($data['birth_date'])) $this->birth_date = $data['birth_date'] ?? null;
-        if(!empty($data['phone'])) $this->phone = $data['phone'] ?? null;
-        if(!empty($data['smsReception'])) $this->smsReception = $data['smsReception'] ?? null;
-        if(!empty($data['email'])) $this->email = $data['email'] ?? null;
-        if(!empty($data['emailReception'])) $this->emailReception = $data['emailReception'] ?? null;
+        $dataArr = is_array($data) ? $data : $data->all();
+        $fields = [
+            'level', 'name_kr', 'first_name', 'last_name', 'name_han', 'is_national', 'birth_date',
+            'phone', 'smsReception', 'email', 'emailReception', 'home_zipcode', 'home_address',
+            'home_address2', 'license_number', 'major', 'major_etc', 'special_number', 'bun_number',
+            'join_date', 'graduate_date', 'school', 'position', 'company_kr', 'company_en',
+            'company_zipcode', 'company_address', 'company_address2', 'memo',
+        ];
 
-        if(!empty($data['home_zipcode'])) $this->home_zipcode = $data['home_zipcode'] ?? null;
-        if(!empty($data['home_address'])) $this->home_address = $data['home_address'] ?? null;
-        if(!empty($data['home_address2'])) $this->home_address2 = $data['home_address2'] ?? null;
-        if(!empty($data['license_number'])) $this->license_number = $data['license_number'] ?? null;
-        if(!empty($data['major'])) $this->major = $data['major'] ?? null;
-        if(!empty($data['major_etc'])) $this->major_etc = $data['major_etc'] ?? null;
+        foreach ($fields as $field) {
+            if (array_key_exists($field, $dataArr)) {
+                $this->{$field} = $dataArr[$field] ?? null;
+            }
+        }
 
-        if(!empty($data['special_number'])) $this->special_number = $data['special_number'] ?? null;
-        if(!empty($data['bun_number'])) $this->bun_number = $data['bun_number'] ?? null;
-        if(!empty($data['join_date'])) $this->join_date = $data['join_date'] ?? null;
-        if(!empty($data['graduate_date'])) $this->graduate_date = $data['graduate_date'] ?? null;
-        if(!empty($data['school'])) $this->school = $data['school'] ?? null;
-        if(!empty($data['position'])) $this->position = $data['position'] ?? null;
-
-        if(!empty($data['company_kr'])) $this->company_kr = $data['company_kr'] ?? null;
-        if(!empty($data['company_en'])) $this->company_en = $data['company_en'] ?? null;
-        if(!empty($data['company_zipcode'])) $this->company_zipcode = $data['company_zipcode'] ?? null;
-        if(!empty($data['company_address'])) $this->company_address = $data['company_address'] ?? null;
-        if(!empty($data['company_address2'])) $this->company_address2 = $data['company_address2'] ?? null;
-        if(!empty($data['companyTel'])) $this->companyTel = $companyTel ?? null;
-
-        if(!empty($data['memo'])) $this->memo = $data['memo'] ?? null;
+        if (array_key_exists('companyTel', $dataArr)) {
+            $this->companyTel = $companyTel ?? ($dataArr['companyTel'] ?? null);
+        }
     }
 
 

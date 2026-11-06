@@ -73,6 +73,8 @@ if ($fail = $this->checkPaidFee()) {
 // setByData + save inside runTransaction
 ```
 
+Page writes are called with `callAjax`. A failed guard returns `buildAlert()`. Do not restore input with `old()` or `withInput()`.
+
 ## Transactions & Side Effects
 
 - Write actions use `$this->runTransaction($subject, $callback, $msg = '')` (inherited from AppServices, auto-records QueryLog)

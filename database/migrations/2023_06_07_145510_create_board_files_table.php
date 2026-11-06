@@ -15,12 +15,13 @@ class CreateBoardFilesTable extends Migration
     {
         Schema::create('board_files', function (Blueprint $table) {
             $table->id('sid');
-            $table->bigInteger('bsid')->unsigned()->index()->comment('board.sid');
+            $table->bigInteger('b_sid')->unsigned()->index()->comment('board.sid');
             $table->bigInteger('u_sid')->index()->unsigned()->default(0)->comment('파일 업로드 실행자');
-            $table->string('realfile')->comment('파일경로');
+            $table->string('filepath')->comment('파일경로');
             $table->string('filename')->comment('원본 파일명');
             $table->integer('download')->unsigned()->default(0)->comment('다운로드 수');
             $table->timestamps();
+            $table->softDeletes();
         });
 
         if (Schema::getConnection()->getDriverName() === 'mysql') {

@@ -64,93 +64,60 @@ class MailAddressServices extends AppServices
 
     public function dataAction(Request $request)
     {
-        switch ($request->case) {
-            case 'address-create':
-                return $this->addressCreateService($request);
-
-            case 'address-update':
-                return $this->addressUpdateService($request);
-
-            case 'address-delete':
-                return $this->addressDeleteService($request);
-
-            case 'collective-create':
-                return $this->collectiveCreateService($request);
-
-            case 'individual-create':
-                return $this->individualCreateService($request);
-
-            case 'individual-update':
-                return $this->individualUpdateService($request);
-
-            case 'addressDetail-delete':
-                return $this->addressDetailDeleteService($request);
-
-            default:
-                return notFoundRedirect();
-        }
+        return match ($request->case) {
+            'address-create' => $this->addressCreateService($request),
+            'address-update' => $this->addressUpdateService($request),
+            'address-delete' => $this->addressDeleteService($request),
+            'collective-create' => $this->collectiveCreateService($request),
+            'individual-create' => $this->individualCreateService($request),
+            'individual-update' => $this->individualUpdateService($request),
+            'addressDetail-delete' => $this->addressDetailDeleteService($request),
+            default => notFoundRedirect(),
+        };
     }
 
     private function addressCreateService(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 메일 주소록 생성', function () use ($request) {
 
-        try {
             $address = (new MailAddress());
             $address->setByData($request);
             $address->save();
-
-            $this->dbCommit('관리자 메일 주소록 생성');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => "생성 되었습니다.",
                 'winClose' => $this->ajaxActionWinClose(true)
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function addressUpdateService(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 메일 주소록 수정', function () use ($request) {
 
-        try {
             $address = MailAddress::findOrFail($request->sid);
             $address->setByData($request);
             $address->update();
-
-            $this->dbCommit('관리자 메일 주소록 수정');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => "수정 되었습니다.",
                 'winClose' => $this->ajaxActionWinClose(true)
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function addressDeleteService(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 메일 주소록 삭제', function () use ($request) {
 
-        try {
             $address = MailAddress::findOrFail($request->sid);
             $address->delete();
-
-            $this->dbCommit('관리자 메일 주소록 삭제');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => "삭제 되었습니다.",
                 'location' => $this->ajaxActionLocation('reload')
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function collectiveCreateService(Request $request)
@@ -182,63 +149,45 @@ class MailAddressServices extends AppServices
 
     private function individualCreateService(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 주소록 개별 등록', function () use ($request) {
 
-        try {
             $addressDetail = (new MailAddressDetail());
             $addressDetail->setByData($request);
             $addressDetail->save();
-
-            $this->dbCommit('관리자 - 주소록 개별 등록');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => "등록 되었습니다.",
                 'winClose' => $this->ajaxActionWinClose(true)
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function individualUpdateService(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 주소록 개별 수정', function () use ($request) {
 
-        try {
             $addressDetail = MailAddressDetail::findOrFail($request->sid);
             $addressDetail->setByData($request);
             $addressDetail->save();
-
-            $this->dbCommit('관리자 - 주소록 개별 수정');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => "수정 되었습니다.",
                 'winClose' => $this->ajaxActionWinClose(true)
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function addressDetailDeleteService(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 주소록 명단 삭제', function () use ($request) {
 
-        try {
             $addressDetail = MailAddressDetail::findOrFail($request->sid);
             $addressDetail->delete();
-
-            $this->dbCommit('관리자 - 주소록 명단 삭제');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => "삭제 되었습니다.",
                 'location' => $this->ajaxActionLocation('reload')
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 }

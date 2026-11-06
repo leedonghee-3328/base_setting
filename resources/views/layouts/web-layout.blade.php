@@ -5,11 +5,11 @@
 </head>
 <body>
 
-<div id="wrap" class="wrap {{ ($main_menu ?? '') == 'main' ? "main" : "sub" }}">
+<div id="wrap" class="wrap {{ ($main_key ?? '') == 'main' ? "main" : "sub" }}">
 
     @include('layouts.include.header')
 
-    <section id="container" class="{{ ($main_menu ?? '') == 'main' ? "main" : "sub" }}">
+    <section id="container" class="{{ ($main_key ?? '') == 'main' ? "main" : "sub" }}">
 
         @yield('contents')
 

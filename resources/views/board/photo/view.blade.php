@@ -19,7 +19,7 @@
                             {{ $board->subject }}
                         </h4>
 {{--                        <div class="view-info text-center">--}}
-{{--                            <span><strong>조회수 : </strong>{{ number_format($board->ref >> 0) }}</span>--}}
+{{--                            <span><strong>조회수 : </strong>{{ number_format($board->hit >> 0) }}</span>--}}
 {{--                            <span><strong>게시일 : </strong>{{ $board->created_at->format('Y-m-d') }}</span>--}}
 {{--                        </div>--}}
 
@@ -37,9 +37,9 @@
                     @if($boardConfig['use']['plupload'] && $board->files_count > 0)
 
                         <div class="gall-view-wrap">
-                            <img src="{{ $board->files[0]->realfile }}" id="big-img">
+                            <img src="{{ $board->files[0]->filepath }}" id="big-img">
 
-                            @if( file_exists( public_path($board->files[0]->realfile)) )
+                            @if( file_exists( public_path($board->files[0]->filepath)) )
                                 <a href="{{ $board->files[0]->downloadUrl() }}" class="btn-img-down" title="사진 다운로드">
 {{--                                <a href="{{ $board->plDownloadUrl() }}" target="_blank" class="btn-img-down" title="사진 다운로드">--}}
                                     <img src="/html/bbs/gallery/assets/image/board/ic_gall_down.png" alt="">
@@ -66,7 +66,7 @@
                                                 @endif
 
                                                 <a href="javascript:void(0);" data-href="{{ $file->downloadUrl() }}">
-                                                    <img src="{{ $file->realfile }}" alt="">
+                                                    <img src="{{ $file->filepath }}" alt="">
                                                 </a>
 
                                                 @if($loop->last || $rollingPage == 10)
@@ -82,8 +82,8 @@
                     @endif
 
                     <div class="view-contents editor-contents">
-                        @if($boardConfig['use']['contents'] && !empty($board->contents))
-                            {!! $board->contents !!}
+                        @if($boardConfig['use']['content'] && !empty($board->content))
+                            {!! $board->content !!}
                         @endif
                     </div>
 

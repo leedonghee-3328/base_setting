@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateBoardCountersTable extends Migration
+class CreateBoardHitLogsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,17 +13,16 @@ class CreateBoardCountersTable extends Migration
      */
     public function up()
     {
-        Schema::create('board_counters', function (Blueprint $table) {
+        Schema::create('board_hit_logs', function (Blueprint $table) {
             $table->id('sid');
-            $table->bigInteger('bsid')->index()->unsigned()->default(0)->comment('boards.sid');
+            $table->bigInteger('b_sid')->index()->unsigned()->default(0)->comment('boards.sid');
+            $table->bigInteger('u_sid')->index()->unsigned()->default(0)->comment('users.sid');
             $table->string('ip')->comment('접속 ip');
             $table->timestamps();
         });
 
         if (Schema::getConnection()->getDriverName() === 'mysql') {
-
-            \Illuminate\Support\Facades\DB::statement("ALTER TABLE board_counters comment '게시판 카운터'");
-
+            \Illuminate\Support\Facades\DB::statement("ALTER TABLE board_hit_logs comment '게시판 조회 로그'");
         }
     }
 
@@ -34,6 +33,6 @@ class CreateBoardCountersTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('board_counters');
+        Schema::dropIfExists('board_hit_logs');
     }
 }

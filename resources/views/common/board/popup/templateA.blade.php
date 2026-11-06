@@ -48,7 +48,7 @@
 
                 <!-- content -->
                 <div class="popup-con">
-                    {!! $popup->popup_contents !!}
+                    {!! $popup->popup_content !!}
                 </div>
                 <!-- //content -->
 

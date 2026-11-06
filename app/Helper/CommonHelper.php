@@ -2,6 +2,13 @@
 
 require_once('SiteHelper.php');
 
+if (!function_exists('isConsole')) {
+    function isConsole(): bool
+    {
+        return app()->runningInConsole();
+    }
+}
+
 // global user
 if (!function_exists('thisUser')) {
     function thisUser()
@@ -32,7 +39,7 @@ if (!function_exists('setFlashData')) {
 if (!function_exists('getConfig')) {
     function getConfig(string $code)
     {
-        return config('site')[$code];
+        return data_get(config('site'), $code);
     }
 }
 
@@ -292,6 +299,39 @@ if (!function_exists('isMobile')) {
     {
         $agent = new \Jenssegers\Agent\Agent;
         return ($agent->isMobile() || $agent->isTablet());
+    }
+}
+
+if (!function_exists('isBrowser')) {
+    function isBrowser()
+    {
+        return (new \Jenssegers\Agent\Agent())->browser();
+    }
+}
+
+if (!function_exists('convertDate')) {
+    function convertDate($date, $format = 'Y-m-d')
+    {
+        return \Carbon\Carbon::parse($date)->format($format);
+    }
+}
+
+if (!function_exists('DDay')) {
+    function DDay($date)
+    {
+        $today = now()->startOfDay();
+        $target = \Carbon\Carbon::parse($date)->startOfDay();
+        $diff = $today->diffInDays($target, false);
+
+        if ($diff < 0) {
+            return 'END';
+        }
+
+        if ($diff == 0) {
+            return 'Today';
+        }
+
+        return 'D-' . $diff;
     }
 }
 

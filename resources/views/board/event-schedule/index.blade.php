@@ -87,9 +87,9 @@
 
                                         @if(isAdmin())
                                             <div class="bbs-admin">
-                                                <select name="hide" class="form-item">
-                                                    @foreach($boardConfig['options']['hide'] as $key => $val)
-                                                        <option value="{{ $key }}" {{ $key == $row->hide ? 'selected' : '' }}>{{ $val }}</option>
+                                                <select name="use_hide" class="form-item">
+                                                    @foreach($boardConfig['options']['use_hide'] as $key => $val)
+                                                        <option value="{{ $key }}" {{ $key == $row->use_hide ? 'selected' : '' }}>{{ $val }}</option>
                                                     @endforeach
                                                 </select>
 
@@ -193,7 +193,7 @@
                 const ajaxData = {
                     case: 'db-change',
                     sid: getPK(this),
-                    column: 'hide',
+                    column: 'use_hide',
                     value: $(this).val(),
                 }
 

@@ -15,7 +15,7 @@ class AuthController extends Controller
         $this->authServices = (new AuthServices());
 
         view()->share([
-            'main_menu' => 'M8',
+            'main_key' => 'M8',
             'userConfig' => getConfig('user'),
         ]);
     }
@@ -24,13 +24,13 @@ class AuthController extends Controller
     {
         if ( thisPK() ) {
             view()->share([
-                'sub_menu' => 'S9',
+                'sub_key' => 'S9',
             ]);
             return view("mypage.intro");
         }
         
         view()->share([
-            'sub_menu' => 'S1',
+            'sub_key' => 'S1',
         ]);
         return view('auth.join.step0'.$request->step ,$this->authServices->signupAction($request) );
     }
@@ -39,12 +39,12 @@ class AuthController extends Controller
     {
         if ( thisPK() ) {
             view()->share([
-                'sub_menu' => 'S9',
+                'sub_key' => 'S9',
             ]);
             return view("mypage.intro");
         }
         view()->share([
-            'sub_menu' => 'S3',
+            'sub_key' => 'S3',
         ]);
         return view('auth.forget-id');
     }
@@ -52,12 +52,12 @@ class AuthController extends Controller
     {
         if ( thisPK() ) {
             view()->share([
-                'sub_menu' => 'S9',
+                'sub_key' => 'S9',
             ]);
             return view("mypage.intro");
         }
         view()->share([
-            'sub_menu' => 'S3',
+            'sub_key' => 'S3',
         ]);
         return view('auth.forget-pw');
     }

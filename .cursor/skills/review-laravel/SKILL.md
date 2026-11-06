@@ -28,6 +28,9 @@ Apply this checklist when reviewing or self-reviewing Laravel code in this proje
 - [ ] `{{ }}` for all user output; `{!! !!}` only for trusted editor content
 - [ ] Conditional attributes use version-appropriate syntax (Laravel 8: `@if(...) checked @endif`; 9+: `@checked`)
 - [ ] Server variables declared as `const` at script top
+- [ ] Form fields show the saved record (`$model->field ?? ''`); `old()` is not used
+- [ ] Required fields are checked in client script before submit
+- [ ] Writes use `callAjax` and `dataAction`; validation returns `buildAlert`
 - [ ] Form state preserved via hidden inputs where needed
 - [ ] Event handlers use document delegation (`$(document).on(...)`)
 - [ ] Access control (login/fee) applied consistently on paid content

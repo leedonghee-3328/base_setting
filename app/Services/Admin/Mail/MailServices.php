@@ -95,31 +95,16 @@ class MailServices extends AppServices
 
     public function dataAction(Request $request)
     {
-        switch ($request->case) {
-            case 'mail-create':
-                return $this->mailCreateService($request);
-
-            case 'mail-update':
-                return $this->mailUpdateService($request);
-
-            case 'mail-delete':
-                return $this->mailDeleteService($request);
-
-            case 'mail-upsert-preview': // 메일 작성중 미리보기
-                return $this->mailUpsertPreviewService($request);
-
-            case 'mail-send': // 메일 전체 발송 or 재발송
-                return $this->mailSendService($request);
-
-            case 'target-send': // 메일 특정대상 발송
-                return $this->targetSendService($request);
-
-            case 'send-renew': // 메일 발송 상태 갱신
-                return $this->mailSendRenewService($request);
-
-            default:
-                return notFoundRedirect();
-        }
+        return match ($request->case) {
+            'mail-create' => $this->mailCreateService($request),
+            'mail-update' => $this->mailUpdateService($request),
+            'mail-delete' => $this->mailDeleteService($request),
+            'mail-upsert-preview' => $this->mailUpsertPreviewService($request),
+            'mail-send' => $this->mailSendService($request),
+            'target-send' => $this->targetSendService($request),
+            'send-renew' => $this->mailSendRenewService($request),
+            default => notFoundRedirect(),
+        };
     }
 
     private function mailCreateService(Request $request)
@@ -184,22 +169,16 @@ class MailServices extends AppServices
 
     private function mailDeleteService(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 메일 삭제', function () use ($request) {
 
-        try {
             $mail = MailList::findOrFail($request->sid);
             $mail->delete();
-
-            $this->dbCommit('관리자 - 메일 삭제');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => "삭제 되었습니다.",
                 'location' => $this->ajaxActionLocation('reload')
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function mailUpsertPreviewService(Request $request)

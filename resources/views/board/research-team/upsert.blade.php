@@ -100,10 +100,10 @@
 
                                                 <div class="checkbox-wrap cst mt-10">
                                                     @if($boardConfig['use']['notice'])
-                                                    <label class="checkbox-group"><input type="checkbox" name="notice" value="Y"  id="chk-tit1" {{ ($board->notice ?? '') == 'Y' ? 'checked' : '' }}>공지</label>
+                                                    <label class="checkbox-group"><input type="checkbox" name="use_notice" value="Y"  id="chk-tit1" {{ ($board->use_notice ?? '') == 'Y' ? 'checked' : '' }}>공지</label>
                                                     @endif
                                                     @if($boardConfig['use']['main'])
-                                                    <label class="checkbox-group"><input type="checkbox" name="main" value="Y" id="chk-tit2" {{ ($board->main ?? '') == 'Y' ? 'checked' : '' }}>Main 노출</label>
+                                                    <label class="checkbox-group"><input type="checkbox" name="use_main" value="Y" id="chk-tit2" {{ ($board->use_main ?? '') == 'Y' ? 'checked' : '' }}>Main 노출</label>
                                                     @endif
                                                 </div>
 
@@ -127,9 +127,9 @@
 
                                             <div class="form-con">
                                                 <div class="radio-wrap cst">
-                                                    @foreach($boardConfig['options']['hide'] as $key => $val)
+                                                    @foreach($boardConfig['options']['use_hide'] as $key => $val)
                                                         <div class="radio-group">
-                                                            <input type="radio" name="hide" id="hide_{{ $key }}" value="{{ $key }}" {{ (($board->hide ?? '') == $key) ? 'checked' : '' }}>
+                                                            <input type="radio" name="use_hide" id="hide_{{ $key }}" value="{{ $key }}" {{ (($board->use_hide ?? '') == $key) ? 'checked' : '' }}>
                                                             <label for="hide_{{ $key }}">{{ $val }}</label>
                                                         </div>
                                                     @endforeach
@@ -144,9 +144,9 @@
 
                                             <div class="form-con">
                                                 <div class="radio-wrap cst">
-                                                    @foreach($boardConfig['options']['secret'] as $key => $val)
+                                                    @foreach($boardConfig['options']['use_secret'] as $key => $val)
                                                         <div class="radio-group">
-                                                            <input type="radio" name="secret" id="secret_{{ $key }}" value="{{ $key }}" {{ (($board->secret ?? 'N') == $key) ? 'checked' : '' }}>
+                                                            <input type="radio" name="use_secret" id="secret_{{ $key }}" value="{{ $key }}" {{ (($board->use_secret ?? 'N') == $key) ? 'checked' : '' }}>
                                                             <label for="secret_{{ $key }}">{{ $val }}</label>
                                                         </div>
                                                     @endforeach
@@ -224,13 +224,13 @@
                                                     <input type="text" id="file{{ $key }}_name" class="form-item" readonly>
                                                     <input type="file" name="file{{ $key }}" id="file{{ $key }}">
 
-                                                    @if (!empty($board->{"realfile{$key}"}))
+                                                    @if (!empty($board->{"file{$key}_filepath"}))
                                                         <div style="display: flex; align-items: center">
                                                             <input type="checkbox" name="file{{ $key }}_del" id="file{{ $key }}_del">
                                                             <label for="file{{ $key }}_del" style="margin-left: 0.3rem; margin-right: 0.5rem;"> 삭제 - </label>
 
                                                             <a href="{{ $board->downloadUrl($key) }}">
-                                                                {{ $board->{"filename{$key}"} }}
+                                                                {{ $board->{"file{$key}_filename"} }}
                                                             </a>
 
                                                             <span style="margin-left: 0.3rem;">(다운 : {{ number_format($board->{"file{$key}_download"}) }})</span>
@@ -264,7 +264,7 @@
 
                                     @if($boardConfig['use']['popup'])
                                         @php
-                                            $popupDisplay = (($board->popup ?? 'N') === 'Y') ? '' : 'none';
+                                            $popupDisplay = (($board->use_popup ?? 'N') === 'Y') ? '' : 'none';
                                             $popupDetailDisplay = (($popup->popup_detail ?? 'N') === 'Y') ? '' : 'none';
                                             $popupContentDisplay = (($popup->popup_select ?? '1') == '2') ? '' : 'none';
                                         @endphp
@@ -274,9 +274,9 @@
 
                                             <div class="form-con">
                                                 <div class="radio-wrap cst">
-                                                    @foreach($boardConfig['options']['popup_yn'] as $key => $val)
+                                                    @foreach($boardConfig['options']['use_popup'] as $key => $val)
                                                         <div class="radio-group">
-                                                            <input type="radio" name="popup" id="popup_{{ $key }}" value="{{ $key }}" {{ (($board->popup ?? 'N') == $key) ? 'checked' : '' }}>
+                                                            <input type="radio" name="use_popup" id="popup_{{ $key }}" value="{{ $key }}" {{ (($board->use_popup ?? 'N') == $key) ? 'checked' : '' }}>
                                                             <label for="popup_{{ $key }}">{{ $val }}</label>
                                                         </div>
                                                     @endforeach
@@ -307,7 +307,7 @@
 
                                             <div class="form-con">
                                                 <div class="radio-wrap cst">
-                                                    @foreach($boardConfig['options']['popup_contents'] as $key => $val)
+                                                    @foreach($boardConfig['options']['popup_select'] as $key => $val)
                                                         <div class="radio-group">
                                                             <input type="radio" name="popup_select" id="popup_select_{{ $key }}" value="{{ $key }}" {{ (($popup->popup_select ?? '1') == $key) ? 'checked' : '' }}>
                                                             <label for="popup_select_{{ $key }}">{{ $val }}</label>
@@ -374,15 +374,15 @@
 
                                         <li class="popupContentBox" style="display: {{ $popupContentDisplay }}">
                                             <div class="form-con">
-                                                <textarea name="popup_contents" id="popup_contents" class="tinymce">{{ $board->popup_contents ?? '' }}</textarea>
+                                                <textarea name="popup_content" id="popup_content" class="tinymce">{{ $board->popup->popup_content ?? '' }}</textarea>
                                             </div>
                                         </li>
                                     @endif
 
-                                    @if($boardConfig['use']['contents'])
+                                    @if($boardConfig['use']['content'])
                                         <li>
                                             <div class="form-con">
-                                                <textarea name="contents" id="contents" class="tinymce">{{ $board->contents ?? '' }}</textarea>
+                                                <textarea name="content" id="content" class="tinymce">{{ $board->content ?? '' }}</textarea>
                                             </div>
                                         </li>
                                     @endif
@@ -531,7 +531,7 @@
                 } else {
                     $(".popupBox").hide();
                     $(".popupBox").find("input:text").val('');
-                    tinymce.get('popup_contents').getContent('');
+                    tinymce.get('popup_content').getContent('');
                 }
             });
 
@@ -584,8 +584,8 @@
                 }
 
                 const contents = ($('input:radio[name=popup_select]:checked').val() == "1")
-                    ? 'contents'
-                    : 'popup_contents';
+                    ? 'content'
+                    : 'popup_content';
 
                 const tinyVal = tinymce.get(contents).getContent();
                 // let tinyValChk = tinyVal.replace(/<[^>]*>?/g, ''); // html 태그 삭제
@@ -604,8 +604,8 @@
                 //     $('.pop-layer').remove();
                 // }
                 ajaxData.append('case', 'popup-preview');
-                ajaxData.append('contents', tinymce.get('contents').getContent());
-                ajaxData.append('popup_contents', tinymce.get('popup_contents').getContent());
+                ajaxData.append('content', tinymce.get('content').getContent());
+                ajaxData.append('popup_content', tinymce.get('popup_content').getContent());
 
                 const plupload_queue = $('#plupload').pluploadQueue();
 
@@ -666,7 +666,7 @@
 
         // 게시판 폼 체크
         $(boardForm).validate({
-            ignore: ['contents', 'popup_contents'],
+            ignore: ['content', 'popup_content'],
             rules: {
                 gubun: {
                     isCategoryEmpty: true,
@@ -762,10 +762,10 @@
                 popup_eDate: {
                     popupIsEmpty: true,
                 },
-                popup_contents: {
+                popup_content: {
                     PopupIsTinyEmpty: true,
                 },
-                // contents: {
+                // content: {
                 //     isTinyEmpty: true,
                 // },
             },
@@ -844,10 +844,10 @@
                 popup_eDate: {
                     popupIsEmpty: '팝업 종료일을 선택해주세요.',
                 },
-                popup_contents: {
+                popup_content: {
                     PopupIsTinyEmpty: '팝업 내용을 입력해주세요.',
                 },
-                contents: {
+                content: {
                     isTinyEmpty: '내용을 입력해주세요.',
                 },
             },
@@ -886,13 +886,13 @@
             let ajaxData = newFormData(boardForm);
 
             // 내용 사용시
-            if(boardConfig.use.contents) {
-                ajaxData.append('contents', tinymce.get('contents').getContent());
+            if(boardConfig.use.content) {
+                ajaxData.append('content', tinymce.get('content').getContent());
             }
 
             // 팝업 사용시
             if(boardConfig.use.popup) {
-                ajaxData.append('popup_contents', tinymce.get('popup_contents').getContent());
+                ajaxData.append('popup_content', tinymce.get('popup_content').getContent());
             }
 
             // plupload 사용시

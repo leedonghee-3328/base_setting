@@ -2,7 +2,7 @@
 
 return [
     // ================== asset version ==================
-    'asset_version' => '20250605',
+    'asset_version' => '20261106',
 
     // ajax 암복호화 키. .env CRYPTO_PASSPHRASE 와 프론트 스크립트가 같은 값을 쓴다.
     'crypto_passphrase' => env('CRYPTO_PASSPHRASE', ''),

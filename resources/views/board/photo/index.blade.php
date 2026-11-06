@@ -36,7 +36,7 @@
                         <li class="ef03" data-sid="{{ $row->sid ?? 0 }}">
                             <a href="{{ route('board.view', ['code' => $code, 'sid' => $row->sid]) }}">
                                 <div class="gall-img">
-                                    <img src="{{ empty($row->thumbnail_realfile) ? '/html/bbs/gallery/assets/image/board/no_image.png' : asset($row->thumbnail_realfile) }}" alt="">
+                                    <img src="{{ empty($row->thumbnail_filepath) ? '/html/bbs/gallery/assets/image/board/no_image.png' : asset($row->thumbnail_filepath) }}" alt="">
                                 </div>
                                 <div class="gall-text">
                                     <span class="gall-tit ellipsis2">
@@ -46,16 +46,16 @@
                                     <div class="gall-con">
                                         <span class="gall-name">{{ $row->name ?? config('app.name') }}</span>
                                         <span class="gall-date">{{ isset($row->event_sDate) ? $row->event_sDate->format('Y-m-d') : $row->created_at->format('Y-m-d') }}</span>
-                                        <span class="gall-hit">View {{ number_format($row->ref) }}</span>
+                                        <span class="gall-hit">View {{ number_format($row->hit) }}</span>
                                     </div>
                                 </div>
                             </a>
 
                             @if(isAdmin())
                                 <div class="bbs-admin">
-                                    <select name="hide" class="form-item">
-                                        @foreach($boardConfig['options']['hide'] as $key => $val)
-                                            <option value="{{ $key }}" {{ $key == $row->hide ? 'selected' : '' }}>{{ $val }}</option>
+                                    <select name="use_hide" class="form-item">
+                                        @foreach($boardConfig['options']['use_hide'] as $key => $val)
+                                            <option value="{{ $key }}" {{ $key == $row->use_hide ? 'selected' : '' }}>{{ $val }}</option>
                                         @endforeach
                                     </select>
                                     <a href="{{ route('board.upsert', ['code' => $row->code, 'sid' => $row->sid]) }}" class="btn btn-modify">
@@ -103,7 +103,7 @@
                 const ajaxData = {
                     case: 'db-change',
                     sid: getPK(this),
-                    column: 'hide',
+                    column: 'use_hide',
                     value: $(this).val(),
                 }
 

@@ -48,10 +48,20 @@ Check `composer.json` before using `@checked`, `@disabled`, `@selected`:
 
 | Version | Syntax |
 |---------|--------|
-| Laravel 9+ | `@checked((old('title') == $key))` |
-| Laravel 8 and earlier | `@if((old('title') == $key)) checked @endif` |
+| Laravel 9+ | `@checked(($item->status == $key))` |
+| Laravel 8 and earlier | `@if(($item->status == $key)) checked @endif` |
 
-Same for `disabled`, `selected`, `readonly`.
+Same for `disabled`, `selected`, `readonly`. Compare the saved record, not `old()`.
+
+## Form Values
+
+Client validation blocks submit, so the page does not reload and typed input does not need to be restored.
+
+- Input value: `{{ $hospital->name ?? '' }}` — the saved record, empty on create
+- Do not use `old()`
+- Required fields: client check (`isEmpty` or equivalent) before submit — alert, focus, `return false`
+- Submit with `callAjax(dataUrl, formSerialize(form))`. Keep `onsubmit="return false"`; do not call the form's native `submit()`
+- Checkbox/radio/select: match the saved column, not `old()`
 
 ## Server Variables → JavaScript
 

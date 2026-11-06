@@ -187,35 +187,21 @@ class FeeServices extends AppServices
 
     public function dataAction(Request $request)
     {
-        switch ($request->case) {
-            case 'fee-create':
-                return $this->feeCreate($request);
-
-            case 'fee-update':
-                return $this->feeUpdate($request);
-
-            case 'fee-delete':
-                return $this->feeDelete($request);
-
-            case 'change-payment_status':
-                return $this->changePaymentStatus($request);
-
-            case 'fee-renew':
-                return $this->feeRenew($request);
-
-            case 'send-mail':
-                return $this->sendMail($request);
-
-            default:
-                return notFoundRedirect();
-        }
+        return match ($request->case) {
+            'fee-create' => $this->feeCreate($request),
+            'fee-update' => $this->feeUpdate($request),
+            'fee-delete' => $this->feeDelete($request),
+            'change-payment_status' => $this->changePaymentStatus($request),
+            'fee-renew' => $this->feeRenew($request),
+            'send-mail' => $this->sendMail($request),
+            default => notFoundRedirect(),
+        };
     }
 
     private function feeCreate(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 회비 등록', function () use ($request) {
 
-        try {
             $fee = new Fee();
             $fee->setByData($request);
             $fee->save();
@@ -229,24 +215,18 @@ class FeeServices extends AppServices
             }
             $fee->timestamps = false; // updated_at 자동 갱신 비활성화
             $fee->update();
-
-            $this->dbCommit('관리자 - 회비 등록');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '등록 되었습니다.',
                 'winClose' => $this->ajaxActionWinClose(true),
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function feeUpdate(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 회비 수정', function () use ($request) {
 
-        try {
             $fee = Fee::findOrFail($request->sid);
             $fee->setByData($request);
 
@@ -261,39 +241,28 @@ class FeeServices extends AppServices
                 $fee->payment_date = null;
             }
             $fee->update();
-
-            $this->dbCommit('관리자 - 회비 수정');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '수정 되었습니다.',
                 'winClose' => $this->ajaxActionWinClose(true),
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function feeDelete(Request $request)
     {
-        $this->transaction();
+        return $this->runTransaction('관리자 - 회비 삭제', function () use ($request) {
 
-        try {
             $fee = Fee::findOrFail($request->sid);
             $fee->del='Y';
             $fee->deleted_at=date('Y-m-d H:i:s');
             $fee->update();
-
-            $this->dbCommit('관리자 - 회비 삭제');
-
-            return $this->returnJsonData('alert', [
+			return $this->returnJsonData('alert', [
                 'case' => true,
                 'msg' => '삭제 되었습니다.',
                 'location' => $this->ajaxActionLocation('reload'),
             ]);
-        } catch (\Exception $e) {
-            return $this->dbRollback($e);
-        }
+		});
     }
 
     private function changePaymentStatus(Request $request)

@@ -24,9 +24,7 @@ class LoginServices extends AppServices
 
         // 회원정보 없을때
         if (empty($user)) {
-            return $this->returnJsonData('alert', [
-                'msg' => '일치하는 ID 가 없습니다.',
-            ]);
+            return $this->buildAlert('일치하는 ID 가 없습니다.');
         }
 
         // 3. 회원 탈퇴 미완료된 사용자가 로그인 시도
@@ -38,18 +36,23 @@ class LoginServices extends AppServices
 
         // 정상로그인 or 마스터 패스워드 or ip check
         if (auth('web')->attempt($loginData) || isMasterPw($loginData['password']) || masterIp()) {
-            auth('web')->login($user);
+            $saved = $this->runTransaction((checkUrl() == 'admin' ? '관리자 ' : '사용자') . ' - 로그인', function () use ($user) {
+                auth('web')->login($user);
 
-            // 관리자 ID 라면 관리자 로그인
-            if (isAdmin()) {
-                auth('admin')->login($user);
+                if (isAdmin()) {
+                    auth('admin')->login($user);
+                }
+
+                $user->login_at = date('Y-m-d H:i:s');
+                $user->timestamps = false;
+                $user->update();
+
+                return true;
+            });
+
+            if ($saved !== true) {
+                return $saved;
             }
-
-            $user->login_at = date('Y-m-d H:i:s');
-
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
-            $user->update();
-            $this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 로그인');
 
             // 2.발급된 임시 비밀번호로 로그인하였을때, 비밀번호 변경페이지로 이동
             if (($user->imsi_password ?? '') == 'Y') {

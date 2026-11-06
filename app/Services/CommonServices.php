@@ -7,228 +7,249 @@ use App\Models\BoardFile;
 use App\Models\MailFile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
+use RuntimeException;
 
-/**
- * Class DefaultServices
- * @package App\Services
- */
 class CommonServices extends AppServices
 {
-    private function filenameRegx(string $filename): string
-    {
-        // 파일명에 허용되지않는 특수문자 제거
-        return preg_replace("/[ #\&\+\-%@=\/\\\:;,\'\"\^`~\_|\!\?\*$#<>()\[\]\{\}]/i", ' ', $filename);
-    }
+	public function filenameRegx(string $filename): string
+	{
+		$filename = preg_replace('/[\\\\\/:*?"<>|\x00-\x1F]/u', ' ', $filename);
+		$filename = preg_replace('/\s+/', ' ', $filename);
+		$filename = rtrim(trim($filename), '. ');
 
-    public function fileUploadService($file, string $folder)
-    {
-        $directory = "uploads/" . $folder;
+		return mb_strimwidth($filename, 0, 255, '', 'UTF-8');
+	}
 
-        $ext = $file->getClientOriginalExtension();
-        $save_name = (now()->timestamp . '_' . Str::random(10) . '.' . $ext);
+	public function fileUploadService($file, string $directory)
+	{
+		$uploadDirectory = 'uploads/' . trim($directory, '/');
+		$extension = $file->getClientOriginalExtension();
+		$saveName = now()->timestamp . '_' . Str::random(10) . '.' . $extension;
+		$originalName = $this->filenameRegx($file->getClientOriginalName());
+		$uploadPath = '/storage/' . $file->storeAs($uploadDirectory, $saveName, 'public');
 
-        return [
-            'filename' => $this->filenameRegx($file->getClientOriginalName()),
-            'realfile' => '/storage/' . $file->storeAs($directory, $save_name, 'public')
-        ];
-    }
+		return [
+			'original_name' => $originalName,
+			'upload_path' => $uploadPath,
+			'filename' => $originalName,
+			'realfile' => $uploadPath,
+		];
+	}
 
-    public function fileDownloadService(Request $request)
+	public function fileDownloadService(Request $request)
+	{
+		$case = $request->case ?? $request->tbl;
+		$key = deCryptString($request->key ?? $request->sid);
 
-    {
-        $tbl = $request->tbl;
-        $sid = deCryptString($request->sid);
+		switch ($case) {
+			case 'board':
+				$board = Board::findOrFail($key);
+				$field = $request->field;
+				$isThumbnail = ($field == 'thumbnail');
+				$pathField = $isThumbnail ? 'thumbnail_filepath' : "file{$field}_filepath";
+				$nameField = $isThumbnail ? 'thumbnail_filename' : "file{$field}_filename";
+				$downloadField = $isThumbnail ? 'thumbnail_download' : "file{$field}_download";
 
-        switch ($tbl) {
-            case 'board':
-                $field = $request->field;
-                $isThumbnail = ($field == 'thumbnail');
-                $pathField = ($isThumbnail) ? 'thumbnail_realfile' : "realfile{$field}";
-                $nameField = ($isThumbnail) ? 'thumbnail_filename' : "filename{$field}";
-                $downloadField = ($isThumbnail) ? 'thumbnail_download' : "file{$field}_download";
+				if (Schema::hasColumn($board->getTable(), $downloadField)) {
+					$board->increment($downloadField);
+				}
 
-                $board = Board::findOrFail($sid);
-                $board->increment($downloadField);
+				$fileData = ['filename' => $board->{$nameField}, 'path' => $board->{$pathField}];
+				break;
 
-                $this->data = ['realfile' => $board->{$pathField}, 'filename' => $board->{$nameField}];
-                break;
+			case 'boardFile':
+			case 'board-file':
+				$boardFile = BoardFile::findOrFail($key);
 
-            case 'boardFile':
-                $boardFile = BoardFile::findOrFail($sid);
-                $boardFile->increment('download');
+				if (Schema::hasColumn($boardFile->getTable(), 'download')) {
+					$boardFile->increment('download');
+				}
 
-                $this->data = ['realfile' => $boardFile->realfile, 'filename' => $boardFile->filename];
-                break;
+				$fileData = ['filename' => $boardFile->filename, 'path' => $boardFile->filepath];
+				break;
 
-            case 'mail':
-                $mailFile = MailFile::findOrFail($sid);
-                $mailFile->increment('download');
+			case 'mail':
+				$mailFile = MailFile::findOrFail($key);
 
-                $this->data = ['realfile' => $mailFile->realfile, 'filename' => $mailFile->filename];
-                break;
+				if (Schema::hasColumn($mailFile->getTable(), 'download')) {
+					$mailFile->increment('download');
+				}
 
-            default:
-                return notFoundRedirect();
-        }
+				$fileData = ['filename' => $mailFile->filename, 'path' => $mailFile->realfile];
+				break;
 
-        return (File::exists(public_path($this->data['realfile'])))
-            ? response()->download(public_path($this->data['realfile']), $this->data['filename'])
-            : errorRedirect('back', errorMsg('nFile')); // 파일 데이터가 없을경우
-    }
+			default:
+				return notFoundRedirect();
+		}
 
-    public function zipDownloadService(Request $request)
-    {
-        $tbl = $request->tbl;
-        $sid = deCryptString($request->sid);
+		$path = public_path($fileData['path'] ?? '');
+		$filename = $this->filenameRegx((string) ($fileData['filename'] ?? 'download'));
 
-        switch ($tbl) {
-            case 'board': // 게시판 pluplad 파일 일괄 다운로드
-                $board = Board::findOrFail($sid);
-                $board->files()->increment('download');
+		return File::exists($path)
+			? response()->download($path, $filename)
+			: errorRedirect('back', errorMsg('nFile'));
+	}
 
-                $this->data = $this->makeZip("{$board->subject}.zip", $board->files, $request->password ?? null);
-                break;
+	public function zipDownloadService(Request $request)
+	{
+		$case = $request->case ?? $request->tbl;
+		$key = deCryptString($request->key ?? $request->sid);
 
-            default:
-                return notFoundRedirect();
-        }
+		switch ($case) {
+			case 'board':
+				$board = Board::findOrFail($key);
+				$makeData = [
+					'name_field' => 'filename',
+					'path_field' => 'filepath',
+					'increment_field' => 'download',
+					'password' => $request->password ?? null,
+					'filename' => $board->subject,
+					'files' => $board->files,
+				];
+				break;
 
+			default:
+				return notFoundRedirect();
+		}
 
-        return (File::exists($this->data['realfile']))
-            ? response()->download($this->data['realfile'], $this->data ['filename'])->deleteFileAfterSend(true)
-            : errorRedirect('back', errorMsg('nFile')); // 파일 데이터가 없을경우
-    }
+		try {
+			$zipData = $this->makeZip($makeData);
+		} catch (RuntimeException $e) {
+			return errorRedirect('back', errorMsg('500'));
+		}
 
-    public function fileDeleteService(string $realfile)
-    {
-        if (File::exists(public_path($realfile))) {
-            File::delete(public_path($realfile));
-        }
-    }
+		return File::exists($zipData['path'])
+			? response()->download($zipData['path'], $zipData['filename'])->deleteFileAfterSend(true)
+			: errorRedirect('back', errorMsg('nFile'));
+	}
 
-    public function makeZip($filename, $fileData, $password = null)
-    {
-        // Zip 파일을 저장할 디렉터리 경로
-        $zipDirectory = storage_path('app/zipArchive');
+	private function makeZip(array $makeData)
+	{
+		$zipDirectory = storage_path('app/zipArchive');
 
-        // 비밀번호가 있을경우
-        if ($password) {
-            $password = deCryptString($password);
-        }
+		if (!File::exists($zipDirectory)) {
+			File::makeDirectory($zipDirectory, 0755, true);
+		}
 
-        // 폴더가 없을경우 생성
-        if (!File::exists($zipDirectory)) {
-            File::makeDirectory($zipDirectory, 0755, true);
-        }
+		$zipFile = [
+			'filename' => $this->filenameRegx($makeData['filename'] . '.zip'),
+		];
+		$zipFile['path'] = $zipDirectory . '/' . $zipFile['filename'];
 
-        // 특수문자 제거한 압축 파일명
-        $zipFile['filename'] = $this->filenameRegx($filename);
+		$zip = new \ZipArchive();
 
-        // 압축 파일 경로
-        $zipFile['realfile'] = "{$zipDirectory}/{$zipFile['filename']}";
+		if ($zip->open($zipFile['path'], \ZipArchive::CREATE) !== true) {
+			throw new RuntimeException('Failed to open zip archive.');
+		}
 
-        // ZipArchive 인스턴스 생성
-        $zip = new \ZipArchive();
+		try {
+			$encrypt = false;
 
-        // zip 아카이브 생성 여부 확인
-        if ($zip->open($zipFile['realfile'], \ZipArchive::CREATE) !== true) {
-            return serverRedirect();
-        }
+			if (!empty($makeData['password'])) {
+				$zip->setPassword(deCryptString($makeData['password']));
+				$encrypt = true;
+			}
 
-        // 비밀 번호 있을경우 암호 설정
-        if ($password) {
-            $zip->setPassword($this->zipPassword());
-        }
+			foreach ($makeData['files'] ?? [] as $file) {
+				$path = public_path($file->{$makeData['path_field']});
+				$filename = $file->{$makeData['name_field']};
 
-        // addFile ( 파일이 존재하는 경로, 저장될 이름 )
-        foreach ($fileData ?? [] as $row) {
-            $path = public_path($row->realfile);
+				if (!File::exists($path)) {
+					continue;
+				}
 
-            // 파일 있다면 추가
-            if (File::exists($path)) {
-                $zip->addFile($path, $row->filename);
+				$zip->addFile($path, $filename);
 
-                // 비밀번호 있을경우 암호화
-                if ($password) {
-                    $zip->setEncryptionName($path, \ZipArchive::EM_AES_256);
-                }
-            }
-        }
+				$incrementField = $makeData['increment_field'] ?? null;
 
-        $zip->close();
+				if ($incrementField && Schema::hasColumn($file->getTable(), $incrementField)) {
+					$file->increment($incrementField);
+				}
 
-        return $zipFile;
-    }
+				if ($encrypt) {
+					$zip->setEncryptionName($filename, \ZipArchive::EM_AES_256);
+				}
+			}
+		} finally {
+			$zip->close();
+		}
 
-    public function excelDownload($object, $filename)
-    {
-        return Excel::download($object, "{$filename}.xlsx");
-    }
+		return $zipFile;
+	}
 
-    public function captchaMakeService()
-    {
-        // 기존 캡차 지우기
-        session()->forget('captcha');
+	public function fileDeleteService(string $path)
+	{
+		$publicPath = public_path($path);
 
-        // 이미지 크기
-        $img = imagecreate(115, 40);
+		if (File::exists($publicPath)) {
+			File::delete($publicPath);
+		}
+	}
 
-        // 캡챠 폰트 크기
-        $size = 25;
+	public function excelDownload($object, $filename)
+	{
+		$filename = $this->filenameRegx($filename);
 
-        // 캡챠 폰트 기울기
-        $angle = 0;
+		return Excel::download($object, "{$filename}.xlsx");
+	}
 
-        // 캡챠 폰트 x, y위치
-        $x = 10;
-        $y = 30;
+	public function csvDownload($object, $filename)
+	{
+		$filename = $this->filenameRegx($filename);
 
-        // 이미지의 바탕화면은 흰색
-        $background = imagefill($img, 0, 0, imagecolorallocatealpha($img, 255, 255, 255, 100));
+		return Excel::download($object, "{$filename}.csv", \Maatwebsite\Excel\Excel::CSV);
+	}
 
-        // 폰트 색상
-        $text_color = imagecolorallocate($img, 233, 14, 91);
+	public function captchaMakeService()
+	{
+		if (!function_exists('imagecreatetruecolor')) {
+			return '';
+		}
 
-        // 폰트 위치
-        $font = public_path('captcha/fonts/Roboto-Black.ttf');
+		$font = public_path('captcha/fonts/Roboto-Black.ttf');
 
-        // 캡챠 텍스트
-        $captchaStr = substr(md5(rand(1, 10000)), 0, 5);
+		if (!is_file($font) || !is_readable($font)) {
+			return '';
+		}
 
-        // 생성된 캡챠 문자열을 세션에 저장
-        session()->put('captcha', $captchaStr);
+		session()->forget('captcha');
 
-        // 글자를 이미지로 만들기
-        imagettftext($img, $size, $angle, $x, $y, $text_color, $font, $captchaStr);
+		$captchaStr = strtolower(Str::random(5));
+		session()->put('captcha', $captchaStr);
 
-        // 이미지를 base64로 인코딩
-        ob_start();
+		$img = imagecreatetruecolor(115, 40);
+		$background = imagecolorallocate($img, 255, 255, 255);
+		$textColor = imagecolorallocate($img, 233, 14, 91);
 
-        imagejpeg($img);
-        $imageData = ob_get_clean();
-        $base64Image = base64_encode($imageData);
+		imagefilledrectangle($img, 0, 0, 115, 40, $background);
+		imagettftext($img, 22, 0, 10, 30, $textColor, $font, $captchaStr);
 
-        // 이미지 생성 후 리턴
-        return 'data:image/jpeg;base64,' . $base64Image;
-    }
+		ob_start();
+		imagejpeg($img);
+		$imageData = ob_get_clean();
+		imagedestroy($img);
 
-    public function captchaCheckService(string $captcha = '')
-    {
-        if ($captcha === session('captcha')) {
-            // 기존 캡차 지우기
-            session()->forget('captcha');
-            return 'suc';
-        }
+		return 'data:image/jpeg;base64,' . base64_encode($imageData);
+	}
 
-        return $this->returnJsonData('alert', [
-            'case' => true,
-            'msg' => errorMsg('captcha'),
-            'focus' => '#captcha',
-            'trigger' => [
-                $this->ajaxActionTrigger('.captcha img.refresh', 'click')
-            ],
-        ]);
-    }
+	public function captchaCheckService(string $captcha = '')
+	{
+		if ($captcha === session('captcha')) {
+			session()->forget('captcha');
+
+			return 'suc';
+		}
+
+		return $this->returnJsonData('alert', [
+			'case' => true,
+			'msg' => errorMsg('captcha'),
+			'focus' => '#captcha',
+			'trigger' => [
+				$this->ajaxActionTrigger('.captcha img.refresh', 'click'),
+			],
+		]);
+	}
 }

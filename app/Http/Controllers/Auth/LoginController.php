@@ -15,8 +15,8 @@ class LoginController extends Controller
         $this->loginServices = (new LoginServices());
 
         view()->share([
-            'main_menu' => 'M8',
-            'sub_menu' => 'S1',
+            'main_key' => 'M8',
+            'sub_key' => 'S1',
             'userConfig' => getConfig('user'),
         ]);
     }
@@ -25,7 +25,7 @@ class LoginController extends Controller
     {
         if ( thisPK() ) {
             view()->share([
-                'sub_menu' => 'S9',
+                'sub_key' => 'S9',
             ]);
             return view("mypage.intro");
         }

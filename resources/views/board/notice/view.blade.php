@@ -24,7 +24,7 @@
                         </h4>
                         <div class="view-info">
                             {{--                            <span><strong>작성자 : </strong>{{ config('app.name') }}</span>--}}
-                            <span><strong>조회수 : </strong>{{ number_format($board->ref >> 0) }}</span>
+                            <span><strong>조회수 : </strong>{{ number_format($board->hit >> 0) }}</span>
                             <span><strong>게시일 : </strong>{{ $board->created_at->format('Y-m-d') }}</span>
                         </div>
                     </div>
@@ -36,8 +36,8 @@
                     @endif
 
                     <div class="view-contents editor-contents">
-                        @if($boardConfig['use']['contents'] && !empty($board->contents))
-                            {!! $board->contents !!}
+                        @if($boardConfig['use']['content'] && !empty($board->content))
+                            {!! $board->content !!}
                         @endif
                     </div>
 

@@ -79,12 +79,10 @@ class FeeServices extends AppServices
 
     public function dataAction(Request $request)
     {
-        switch ($request->case) {
-            case 'payment-create':
-                return $this->paymentCreate($request);
-            default:
-                return notFoundRedirect();
-        }
+        return match ($request->case) {
+            'payment-create' => $this->paymentCreate($request),
+            default => notFoundRedirect(),
+        };
     }
 
     private function paymentCreate(Request $request)

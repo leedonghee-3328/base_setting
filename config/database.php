@@ -122,6 +122,7 @@ return [
             'charset' => 'utf8',
             'prefix' => '',
             'prefix_indexes' => true,
+            'version' => env('DB_VERSION_WISEU', '8.0'),
         ],
 
     ],
