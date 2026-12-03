@@ -2,9 +2,6 @@
 
 @section('addStyle')
     <link type="text/css" rel="stylesheet" href="{{ asset('plugins/plupload/2.3.6/jquery.plupload.queue/css/jquery.plupload.queue.css') }}" />
-    <link type="text/css" rel="stylesheet" href="/assets/css/slick.css">
-    <link type="text/css" rel="stylesheet" href="/assets/css/common.css">
-    <link type="text/css" rel="stylesheet" href="/assets/css/jquery-ui.min.css">
 @endsection
 
 @section('contents')
@@ -119,7 +116,6 @@
 @endsection
 
 @section('addScript')
-    <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
     <script>
         const form = '#register-frm';
         const dataUrl = '{{ route('member.data') }}';

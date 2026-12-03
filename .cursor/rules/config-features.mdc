@@ -8,7 +8,7 @@ alwaysApply: false
 
 ## Board config
 
-Files live in `config/site/board/{code}.php`. This template's boards are `notice`, `photo`, `report`, `branch`, `format`, `research-team`, `allergy-info`, `event-schedule`. Copy `notice.php` when adding a board. Read it with `Board::getBoardConfig($code)`, which is `config('site.board.'.$code)`.
+Files live in `config/site/board/{code}.php`. This template's boards are `notice`, `photo`, `event-schedule`. Copy `notice.php` when adding a board. Read it with `Board::getBoardConfig($code)`, which is `config('site.board.'.$code)`.
 
 ```php
 return [

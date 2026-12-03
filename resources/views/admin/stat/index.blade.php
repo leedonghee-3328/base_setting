@@ -18,7 +18,6 @@
 @endsection
 
 @section('contents')
-    <section id="container" class="inner-layer">
         @include('admin.layouts.include.sub-tit')
 
         <div class="sub-contents">
@@ -204,7 +203,6 @@
                 </table>
             </div>
         </div>
-    </section>
 @endsection
 
 @section('addScript')

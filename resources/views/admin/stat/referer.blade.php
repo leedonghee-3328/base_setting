@@ -4,7 +4,6 @@
 @endsection
 
 @section('contents')
-    <section id="container" class="inner-layer">
         @include('admin.layouts.include.sub-tit')
 
         <div class="sub-contents">
@@ -150,7 +149,6 @@
         </div>
 
         {{ $list->links('pagination::custom') }}
-    </section>
 @endsection
 
 @section('addScript')

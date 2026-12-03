@@ -4,14 +4,12 @@
 @endsection
 
 @section('contents')
-    <section id="container" class="inner-layer">
-        <div class="main-contents">
-            <h3 class="main-tit">
-                {{ config('app.name') }}
-                <span>관리자 페이지 입니다.</span>
-            </h3>
-        </div>
-    </section>
+    <div class="main-contents">
+        <h3 class="main-tit">
+            {{ config('app.name') }}
+            <span>관리자 페이지 입니다.</span>
+        </h3>
+    </div>
 @endsection
 
 @section('addScript')

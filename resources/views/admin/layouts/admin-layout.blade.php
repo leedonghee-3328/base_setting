@@ -6,7 +6,7 @@
 </head>
 
 <body style="">
-<div class="wrap admin">
+<div id="wrap" class="wrap admin">
     @include('admin.layouts.include.header')
 
     <section id="container" class="inner-layer">

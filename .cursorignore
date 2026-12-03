@@ -1,0 +1,17 @@
+.git
+node_modules
+vendor
+dist
+build
+.cache
+storage/framework
+storage/logs
+bootstrap/cache
+public/hot
+public/storage
+public/plugins
+public/build
+*.log
+.env
+.env.*
+!.env.example

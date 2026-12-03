@@ -1,0 +1,27 @@
+{
+  "files.watcherExclude": {
+    "**/.git/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/vendor/**": true,
+    "**/.cache/**": true,
+    "**/logs/**": true,
+    "**/storage/framework/**": true,
+    "**/storage/logs/**": true,
+    "**/bootstrap/cache/**": true,
+    "**/public/hot/**": true,
+    "**/public/storage/**": true,
+    "**/public/plugins/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/vendor": true,
+    "**/storage/framework": true,
+    "**/storage/logs": true,
+    "**/bootstrap/cache": true,
+    "**/public/plugins": true
+  }
+}

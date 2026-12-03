@@ -7,6 +7,7 @@
 <script src="{{ asset('plugins/flatpickr/js/flatpickr-ko.min.js') }}"></script>
 <script src="{{ asset('plugins/jquery-validation/jquery.validate.min.js') }}"></script>
 <script src="{{ asset('script/app/app.common.js') }}?v={{ config('site.app.asset_version') }}"></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 
 <!-- 사이트 script -->
 <script type="text/javascript" src="/assets/js/jquery-ui.min.js"></script>
