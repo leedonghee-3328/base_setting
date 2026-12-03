@@ -51,7 +51,9 @@ Route::prefix('auth')->group(function () {
     Route::controller(\App\Http\Controllers\Auth\AuthController::class)->group(function () {
 
 //        Route::middleware('guest')->group(function () {
-            Route::get('join/{step}', 'join')->where('step', '1|2|3|4|5')->name('join');
+            Route::get('intro', 'intro')->name('join.intro');
+            Route::get('privacy', 'privacy')->name('privacy');
+            Route::get('join/{step}', 'join')->where('step', '1|2|3')->name('join');
             Route::get('findId', 'findId')->name('findId');
             Route::get('findPw', 'findPw')->name('findPw');
 

@@ -49,6 +49,12 @@ class AuthServices extends AppServices
 
 	private function joinStep1(Request $request)
 	{
+		if (empty($request->chk1)) {
+			return $this->buildAlert('개인정보의 수집 및 이용 목적에 동의해주세요.');
+		}
+
+		session(['join_agree' => 'Y']);
+
 		return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1)]) ));
 	}
 
@@ -117,7 +123,7 @@ class AuthServices extends AppServices
 
 	private function uidCheckServices(Request $request)
 	{
-		$user = User::withTrashed()->where(['id' => $request->id, 'del'=>'N', 'create_status'=>'N'])->first();
+		$user = User::withTrashed()->where(['uid' => $request->uid, 'del'=>'N', 'create_status'=>'N'])->first();
 
 		if (empty($user)) {
 			$this->setJsonData('data', [
@@ -128,7 +134,7 @@ class AuthServices extends AppServices
 				'msg' => '사용가능한 아이디 입니다.',
 			]);
 		} else {
-			$this->setJsonData('focus', '#user_id');
+			$this->setJsonData('focus', '#uid');
 
 			return $this->returnJsonData('alert', [
 				'msg' => '사용중인 ID입니다. 다른 ID를 입력해주세요.',
@@ -231,7 +237,7 @@ class AuthServices extends AppServices
 
 	private function forgetPassword(Request $request)
 	{
-		$user = User::where(['id'=>$request->user_id, 'name_kr' => $request->name_kr, 'del'=>'N'])->first();
+		$user = User::where(['uid' => $request->uid, 'name_kr' => $request->name_kr, 'del'=>'N'])->first();
 
 		if (empty($user)) {
 

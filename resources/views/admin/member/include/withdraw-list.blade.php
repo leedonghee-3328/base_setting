@@ -55,7 +55,7 @@
                     {{ $userConfig['level'][$row->level ?? ''] ?? '' }}
                 </td>
                 <td>{{ $row->name_kr ?? '' }}</td>
-                <td>{{ $row->id ?? '' }}</td>
+                <td>{{ $row->uid ?? '' }}</td>
 
 
                 <td>{{ $row->email ?? '' }}</td>

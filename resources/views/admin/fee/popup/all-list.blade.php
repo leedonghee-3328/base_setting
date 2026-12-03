@@ -19,7 +19,7 @@
                     <span class="text">|</span>
 
                     <div class="text-wrap">
-                        ID: {{ $user->id ?? '' }}
+                        ID: {{ $user->uid ?? '' }}
                     </div>
 
                     <span class="text">|</span>

@@ -13,7 +13,7 @@ class CreateUsersTable extends Migration
      */
     public function up()
     {
-        Schema::create('user_binfo', function (Blueprint $table) {
+        Schema::create('users', function (Blueprint $table) {
             $table->id('sid');
             $table->string('uid')->comment('ID');
             $table->string('password')->comment('비밀번호');
@@ -45,6 +45,6 @@ class CreateUsersTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('user_binfo');
+        Schema::dropIfExists('users');
     }
 }

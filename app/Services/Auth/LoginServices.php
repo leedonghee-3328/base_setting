@@ -17,10 +17,10 @@ class LoginServices extends AppServices
 {
     public function loginAction(Request $request)
     {
-        $loginData['id'] = trim($request->user_id);
+        $loginData['uid'] = trim($request->user_id);
         $loginData['password'] = trim($request->user_passwd);
 
-        $user = User::where(['id' => $loginData['id'], 'del'=>'N'])->first();
+        $user = User::where(['uid' => $loginData['uid'], 'del'=>'N'])->first();
 
         // 회원정보 없을때
         if (empty($user)) {

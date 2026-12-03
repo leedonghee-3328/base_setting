@@ -1,0 +1,37 @@
+---
+description: 게시판·메일 HTML의 이미지맵(usemap, map, area)이 저장 필터에서 삭제되지 않게 유지한다
+globs: htdocs/config/purifier.php,htdocs/app/Http/Middleware/Site/XSSDefense.php,htdocs/public/script/app/plupload-tinymce.common.js
+alwaysApply: false
+---
+
+# 이미지맵 HTML 유지
+
+게시판 본문과 관리자 메일은 `XSSDefense`에서 `Purifier::clean()` 뒤 `htmlspecialchars_decode()`를 거친다. 뉴스레터 HTML을 넣을 때 `<map>`만 남고 링크가 안 되면, 이미지의 `usemap`이 필터에서 빠진 것이다.
+
+이미지맵은 세 가지가 한 세트로 남아야 동작한다.
+
+```html
+<img src="..." alt="" usemap="#Map" border="0">
+<map name="Map">
+  <area shape="rect" coords="76,730,416,788" href="https://example.com" target="_blank">
+</map>
+```
+
+`usemap` 값의 `#이름`과 `map name`이 같아야 한다. `<map>`과 `<area>`만 있으면 클릭 영역은 이미지에 붙지 않는다.
+
+## Purifier
+
+`HTML.AllowedAttributes`가 설정되어 있으면 `HTML.Allowed`는 무시된다. 이미지맵 허용은 `config/purifier.php`에서 아래를 함께 유지한다.
+
+- `HTML.AllowedAttributes`에 `img.usemap`, `map.name`, `area.shape`, `area.coords`
+- `custom_definition.elements`의 `map`(자식 `area`, 속성 `name`), `area`(`shape`, `coords`, `href`, `alt`, `target`)
+- `custom_definition.attributes`의 `img` / `usemap`
+- 정의를 바꾸면 `custom_definition.rev`를 올린다. 올리지 않으면 `storage/app/purifier`의 이전 정의가 쓰인다
+
+`area`의 `href`는 `URI`로 둔다. `script`와 `javascript:` 주소는 계속 제거한다.
+
+`Core.EscapeInvalidTags`가 `<map>`을 이스케이프하면 뒤의 `htmlspecialchars_decode()`가 태그만 되살린다. 이때 `usemap`은 돌아오지 않는다.
+
+## 이미 저장된 글
+
+필터를 고쳐도 기존 `contents`의 `usemap`은 복구되지 않는다. 원본 HTML을 다시 저장해야 한다. TinyMCE 6 스키마는 `usemap`을 유지하므로, 저장 결과에 없으면 입력에 없었거나 Purifier가 제거한 것이다.

@@ -374,8 +374,8 @@ return [
             ],
             'S3' => [
                 'name' => '회원가입 안내',
-                'route' => 'join',
-                'param' => ['step'=>'1'],
+                'route' => 'join.intro',
+                'param' => [],
                 'url' => null,
                 'continue' => false,
                 'blank'=>false,
@@ -383,9 +383,9 @@ return [
             ],
             'S4' => [
                 'name' => '개인정보취급방침',
-                'route' => null,
+                'route' => 'privacy',
                 'param' => [],
-                'url' => 'javascript:;',
+                'url' => null,
                 'continue' => false,
                 'blank'=>false,
                 'isLogined' => false,

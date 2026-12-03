@@ -6,7 +6,7 @@
 
         <div class="util-menu-wrap">
             <p class="user-info">
-                <b>접속계정 :</b> <span style="font-weight: bold; color: #6d6df2; margin-left: 5px;">{{ thisUser()->id }}</span>
+                <b>접속계정 :</b> <span style="font-weight: bold; color: #6d6df2; margin-left: 5px;">{{ thisUser()->uid }}</span>
             </p>
 
             <ul class="util-menu">

@@ -15,8 +15,6 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
-    public $table = 'user_binfo';
-
     protected $primaryKey = 'sid';
 
     protected $guarded = [
@@ -74,7 +72,7 @@ class User extends Authenticatable
             }
 
             if(empty($this->sid)) {
-                $this->id = $data['id'];
+                $this->uid = $data['uid'] ?? $data['id'] ?? null;
                 $this->password = Hash::make($data->password);
                 $this->password_at = now();
             }

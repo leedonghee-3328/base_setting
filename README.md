@@ -56,7 +56,7 @@ php artisan migrate
 
 ## 기본 관리자
 
-마이그레이션이 `user_binfo`에 계정을 하나 만듭니다.
+마이그레이션이 `users`에 계정을 하나 만듭니다.
 
 - 아이디: `webmaster`
 - 비밀번호: `password`

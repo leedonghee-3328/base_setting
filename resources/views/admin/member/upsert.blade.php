@@ -16,7 +16,7 @@
                     <span class="text">|</span>
 
                     <div class="text-wrap">
-                        ID: {{ $user->id ?? '' }}
+                        ID: {{ $user->uid ?? '' }}
                     </div>
 
                     <span class="text">|</span>
@@ -62,11 +62,7 @@
         <fieldset>
             <legend class="hide">회원가입</legend>
 
-            @include('auth.join.form.form2')
-            <div class="mt-40"></div>
-            @include('auth.join.form.form3')
-            <div class="mt-40"></div>
-            @include('auth.join.form.form4')
+            @include('auth.join.form.member-form', ['formCase' => 'user-update', 'wrapForm' => false])
 
             <div class="sub-tit-wrap">
                 <h3 class="sub-tit">관리자 정보 입력</h3>
@@ -108,7 +104,7 @@
 
             <div class="btn-wrap text-center">
                 <a href="javascript:window.close();" class="btn btn-type1 color-type3">취소</a>
-                <button type="button" class="btn btn-type1 color-type6 modifyClass">수정</button>
+                <button type="button" class="btn btn-type1 color-type6 btn-submit-member">수정</button>
             </div>
 
         </fieldset>
@@ -118,178 +114,22 @@
 @section('addScript')
     <script>
         const form = '#register-frm';
-        const dataUrl = '{{ route('member.data') }}';
-
-
-        //이메일 수정체크
-        $(document).on('click', '#emailModify', function() {
-            $("#email").attr("readonly", false);
-        });
+        const dataUrl = '{{ route('auth.data') }}';
 
         const boardSubmit = () => {
-            let ajaxData = newFormData(form);
-
-            callMultiAjax(dataUrl, ajaxData);
+            callMultiAjax('{{ route('member.data') }}', newFormData(form));
         }
 
-        function openDaumPostcode(kind){
-            if( kind == "company" ){
-                var space = "company_";
-            }else{
-                var space = "home_";
-            }
-
+        function openDaumPostcode(kind) {
+            const space = (kind == 'company') ? 'company_' : 'home_';
             new daum.Postcode({
-                oncomplete: function(data) {
-                    $(":text[name='"+space+"zipcode']").val(data.zonecode);
-                    $(":text[name='"+space+"address']").val(data.address).focus();
+                oncomplete: function (data) {
+                    $(':text[name=\'' + space + 'zipcode\']').val(data.zonecode);
+                    $(':text[name=\'' + space + 'address\']').val(data.address).focus();
                 }
             }).open();
         }
-
-        $(document).on('click','.modifyClass', function(){
-
-            if (isEmpty($("#first_name").val())) {
-                alert('성명(영문)을 입력해주세요.');
-                $("#first_name").focus();
-                return false;
-            }
-            if (isEmpty($("#last_name").val())) {
-                alert('성명(영문)을 입력해주세요.');
-                $("#last_name").focus();
-                return false;
-            }
-            if (isEmpty($("#name_han").val())) {
-                alert('성명(한자)를 입력해주세요.');
-                $("#name_han").focus();
-                return false;
-            }
-
-            if ($("input[name='is_national']:checked").length < 1) {
-                alert('외국 국적 회원 여부를 선택해주세요.');
-                $("input[name='is_national']").focus();
-                return false;
-            }
-            if (isEmpty($("#birth_date").val())) {
-                alert('생년월일을 입력해주세요.');
-                $("#birth_date").focus();
-                return false;
-            }
-            if ( $("#birth_date").val().length < 10){
-                alert('생년월일을 입력해주세요.');
-                $("#birth_date").focus();
-                return false;
-            }
-            if (isEmpty($("#phone").val())) {
-                alert('휴대전화번호를 입력해주세요.');
-                $("#phone").focus();
-                return false;
-            }
-            if (isEmpty($("#email").val())) {
-                alert('E-Mail을 입력해주세요.');
-                $("#email").focus();
-                return false;
-            }
-            if ( $("#email").data('chk') == 'N' ) {
-                alert('E-Mail 중복체크를 해주세요.');
-                $("#email").focus();
-                return false;
-            }
-            if (isEmpty($("#home_zipcode").val())) {
-                alert('자택주소를 입력해주세요.');
-                $("#home_zipcode").focus();
-                return false;
-            }
-            if (isEmpty($("#home_address2").val())) {
-                alert('자택주소를 입력해주세요.');
-                $("#home_address2").focus();
-                return false;
-            }
-
-            //form3
-            if($("input[name='license_number']").is(":visible")){
-                if (isEmpty($("input[name='license_number']").val())) {
-                    alert('의사면허번호를 입력해주세요.');
-                    $("input[name='license_number']").focus();
-                    return false;
-                }
-                if ( $("input[name='license_number']").data('chk') == 'N' ) {
-                    alert('의사면허번호 중복체크를 해주세요.');
-                    $("input[name='license_number']").focus();
-                    return false;
-                }
-            }
-            if (isEmpty($("#major").val())) {
-                alert('전공분야를 선택해주세요.');
-                $("#major").focus();
-                return false;
-            }
-            if ($("#major").val() == 'Z' && isEmpty($("#major_etc").val())) {
-                alert('기타 전공분야를 입력해주세요.');
-                $("#major_etc").focus();
-                return false;
-            }
-
-            if (isEmpty($("#company_kr").val())) {
-                alert('근무처 정보(국문)을 입력해주세요.');
-                $("#company_kr").focus();
-                return false;
-            }
-            if (isEmpty($("#company_en").val())) {
-                alert('근무처 정보(영문)을 입력해주세요.');
-                $("#company_en").focus();
-                return false;
-            }
-            if (isEmpty($("#position").val())) {
-                alert('근무처 정보(직위)를 입력해주세요.');
-                $("#position").focus();
-                return false;
-            }
-            if (isEmpty($("#companyTel1").val())) {
-                alert('근무처 정보(번호)를 입력해주세요.');
-                $("#companyTel1").focus();
-                return false;
-            }
-            if (isEmpty($("#companyTel2").val())) {
-                alert('근무처 정보(번호)를 입력해주세요.');
-                $("#companyTel2").focus();
-                return false;
-            }
-            if (isEmpty($("#companyTel3").val())) {
-                alert('근무처 정보(번호)를 입력해주세요.');
-                $("#companyTel3").focus();
-                return false;
-            }
-
-            if (isEmpty($("#company_zipcode").val())) {
-                alert('근무처 주소를 입력해주세요.');
-                $("#company_zipcode").focus();
-                return false;
-            }
-            if (isEmpty($("#company_address2").val())) {
-                alert('근무처 주소를 입력해주세요.');
-                $("#company_address2").focus();
-                return false;
-            }
-
-            //form4
-            if ( $("input[name='emailReception']:checked").length < 1 ) {
-                alert('Mailing 서비스 여부를 체크해주세요.');
-                $("input[name='emailReception']").focus();
-                return false;
-            }
-            if ( $("input[name='smsReception']:checked").length < 1 ) {
-                alert('SMS 수신 여부를 체크해주세요.');
-                $("input[name='smsReception']").focus();
-                return false;
-            }
-
-            boardSubmit();
-        });
-
     </script>
 
-    @yield('form2-script')
-    @yield('form3-script')
-    @yield('form4-script')
+    @stack('member-form-script')
 @endsection

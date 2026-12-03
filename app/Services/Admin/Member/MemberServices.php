@@ -86,7 +86,7 @@ class MemberServices extends AppServices
             });
         }
         if ($id) {
-            $query->where('id', 'like', "%{$id}%");
+            $query->where('uid', 'like', "%{$id}%");
         }
 
         if ($email) {
@@ -170,7 +170,7 @@ class MemberServices extends AppServices
 
             switch ($field) {
                 case 'id':
-                    $query->where('id', 'like', "%{$keyword}%");
+                    $query->where('uid', 'like', "%{$keyword}%");
                     break;
 
                 case 'name':

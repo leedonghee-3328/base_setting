@@ -93,7 +93,7 @@ class MemberExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithE
         return [
             $this->total - ($this->row++),
             $userConfig['level'][$data->level] ?? '',
-            $data->id,
+            $data->uid,
             $data->name_kr ?? '',
             $data->name_en ?? '',
 

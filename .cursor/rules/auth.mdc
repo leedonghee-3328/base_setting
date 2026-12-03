@@ -1,0 +1,52 @@
+---
+description: Keep KSMI member auth on uid login, the 3-step join, and a single auth.data write. Do not restore the base_setting auth structure.
+globs: "**/resources/views/auth/**,**/app/Http/Controllers/Auth/**,**/app/Services/Auth/**,**/app/Http/Middleware/Site/AuthCheck.php"
+alwaysApply: false
+---
+
+# Member Auth (current structure)
+
+Do not import auth views, routes, or the login column from `base_setting`. This site uses the structure below.
+
+## Identity
+
+- The login column is `users.uid`. Do not log in by email.
+- The login form fields are `user_id` and `user_passwd`. `LoginServices` looks up `user_id` as `uid`.
+- The member primary key is `sid`. The member guard is `web`. An admin also logs in on the `admin` guard as the same user.
+
+## Views
+
+Keep views under `resources/views/auth`.
+
+| Screen | View | Route |
+|---|---|---|
+| Join intro | `auth.intro` | `join.intro` (`/auth/intro`) |
+| Privacy policy | `auth.privacy` | `privacy` |
+| Join steps 1–3 | `auth.join.form` | `join` (`/auth/join/{step}`, step `1\|2\|3`) |
+| Login | `auth.login` | `login` |
+| Find ID | `auth.forget-id` | `findId` |
+| Find password | `auth.forget-pw` | `findPw` |
+
+`auth.join.form` selects the step.
+
+1. Terms — `auth.join.agree`. Agreement is the `join_agree` session.
+2. Profile — `auth.join.form.member-form`. `formCase` is `join-step2`.
+3. Complete — `auth.join.complete`. Missing `sid` returns to step 1.
+
+Mypage profile edit uses the same `member-form`. Its `formCase` is `user-modify`. Do not split the form into domestic and overseas variants.
+
+A logged-in user who opens the intro, join, login, or find screens sees `mypage.intro` with `sub_key` `S9`.
+
+## Requests
+
+- A page GET shares menu keys in the controller and delegates to the service.
+- Join, duplicate checks, and find-account writes go to one endpoint, `POST /auth/data` (`auth.data`), branched by `case`.
+- Current cases: `join-step1`, `join-step2`, `uid-check`, `email-check`, `captcha-compare`, `forget-uid`, `forget-password`, `user-modify`.
+- Login stays on `POST /auth/login` in `LoginServices::loginAction()`. Do not move it into `auth.data`.
+- Failures use `buildAlert`. Successful navigation uses `returnJsonData`. Do not throw business exceptions.
+
+## Approval and menu
+
+- A non-admin member who `isWaiting()` is blocked at login and by `auth.check`. Keep the approval message and the office contact.
+- Public member menu keys live in `M8` of `config/site/menu/web.php`. The logged-in menu is `MYPAGE`.
+- `M1` membership-admission guide is a future content slot and stays `javascript:void(0);`. Do not point it at `join.intro`.

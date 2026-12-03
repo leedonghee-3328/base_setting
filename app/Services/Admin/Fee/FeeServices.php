@@ -69,7 +69,7 @@ class FeeServices extends AppServices
         }
         if ($id) {
             $query->whereHas('user', function ($q) use($id) {
-                $q->where('id', 'like', "%{$id}%");
+                $q->where('uid', 'like', "%{$id}%");
             });
         }
         if ($request->license_number) {

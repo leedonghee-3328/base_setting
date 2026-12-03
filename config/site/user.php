@@ -45,6 +45,45 @@ return [
         'Y'=>'승인',
     ],
 
+    'member_type' => [
+        'regular' => '정회원',
+        'associate' => '준회원',
+    ],
+
+    'member_detail' => [
+        'regular' => [
+            'specialist' => '전문의',
+        ],
+        'associate' => [
+            'trainee' => '수련의',
+        ],
+    ],
+
+    'gender' => [
+        'M' => '남',
+        'F' => '여',
+    ],
+
+    'qualification' => [
+        'specialist' => '전문의',
+        'etc' => '기타',
+    ],
+
+    'workplace' => [
+        'hospital' => '병원',
+        'etc' => '기타',
+    ],
+
+    'specialty' => [
+        'internal' => '내과',
+        'etc' => '기타',
+    ],
+
+    'agree' => [
+        'Y' => '동의',
+        'N' => '동의하지 않음',
+    ],
+
     'popup-search-field' => [
         'name' => '이름',
         'id' => '아이디',
