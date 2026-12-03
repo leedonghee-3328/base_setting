@@ -119,7 +119,7 @@
 @endsection
 
 @section('addScript')
-    <script src="{{ asset('plugins/postcode/postcode.v2.js') }}"></script>
+    <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
     <script>
         const form = '#register-frm';
         const dataUrl = '{{ route('member.data') }}';
