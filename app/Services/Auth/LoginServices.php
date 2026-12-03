@@ -44,7 +44,7 @@ class LoginServices extends AppServices
                 }
 
                 $user->login_at = date('Y-m-d H:i:s');
-                $user->timestamps = false;
+                $user->lockUpdatedAt();
                 $user->update();
 
                 return true;

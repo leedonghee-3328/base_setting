@@ -50,9 +50,9 @@ class User extends Authenticatable
 //        });
 
         static::deleting(function ($user) {
-            $user->timestamps = false; // 업데이트 시간 저장 안하려고 timestamps 값 false 로 변경
             $user->del = 'Y';
             $user->deleted_at = date('Y-m-d H:i:s');
+            $user->lockUpdatedAt();
             $user->update();
 
             $user->fees()->update(['del' => 'Y', 'deleted_at'=>date('Y-m-d H:i:s')]); // 회비 삭제 대신 상태 업데이트
@@ -101,6 +101,15 @@ class User extends Authenticatable
         if (array_key_exists('companyTel', $dataArr)) {
             $this->companyTel = $companyTel ?? ($dataArr['companyTel'] ?? null);
         }
+    }
+
+    // 관리자 수정은 updated_at을 그대로 다시 써서 DB ON UPDATE가 최종수정일을 바꾸지 않게 한다.
+    public function lockUpdatedAt(): void
+    {
+        $locked = $this->updated_at;
+        $this->timestamps = false;
+        $this->syncOriginalAttribute('updated_at', false);
+        $this->updated_at = $locked;
     }
 
 

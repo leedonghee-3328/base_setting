@@ -16,7 +16,7 @@
                 </li>
                 <li>
                     <div class="form-tit">최종 회원정보 수정일</div>
-                    <div class="form-con">{{ $user->updated_at ?? '' }}</div>
+                    <div class="form-con">{!! formatDateTimeBreak($user->updated_at) !!}</div>
                 </li>
                 <li>
                     <div class="form-tit">회원등급</div>

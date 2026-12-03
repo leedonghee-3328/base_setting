@@ -49,7 +49,7 @@
             </tr>
             <tr>
                 <th scope="row">최종 회원정보 수정일</th>
-                <td class="text-left">{{ $user->updated_at ?? '' }}</td>
+                <td class="text-left">{!! formatDateTimeBreak($user->updated_at) !!}</td>
             </tr>
 
             </tbody>

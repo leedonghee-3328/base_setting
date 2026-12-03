@@ -175,6 +175,24 @@ if (!function_exists('priceKo')) {
     }
 }
 
+// 최종수정일 화면 표기. 날짜와 시간을 줄로 나눈다.
+if (!function_exists('formatDateTimeBreak')) {
+    function formatDateTimeBreak($value): string
+    {
+        if (empty($value)) {
+            return '';
+        }
+
+        try {
+            $date = \Carbon\Carbon::parse($value);
+        } catch (\Exception $e) {
+            return '';
+        }
+
+        return e($date->format('Y-m-d')) . '<br>' . e($date->format('H:i:s'));
+    }
+}
+
 // check Timestamp
 if (!function_exists('isValidTimestamp')) {
     function isValidTimestamp($timestamp)

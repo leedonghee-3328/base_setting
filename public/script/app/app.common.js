@@ -162,8 +162,8 @@ const callDateTimePicker = () => {
             enableTime : true,
             enableSeconds:true,
             altInput: true,
-            altFormat: 'Y-m-d H:i:s',
-            dateFormat : "Y-m-d H:i:s",
+            altFormat: 'Y-m-d H:i:S',
+            dateFormat : 'Y-m-d H:i:S',
             defaultHour: 0,     // 시간을 00시로 설정
             defaultMinute: 0,   // 분을 00분으로 설정
         });

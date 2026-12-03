@@ -235,7 +235,7 @@ class MemberServices extends AppServices
         try {
             $user = User::findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
 
 
             $user->setByData($request);
@@ -284,7 +284,7 @@ class MemberServices extends AppServices
 
             $user = User::findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
 
             $user->delete();
 			return $this->returnJsonData('alert', [
@@ -301,7 +301,7 @@ class MemberServices extends AppServices
 
             $user = User::onlyTrashed()->findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
             $user->delete();
 			return $this->returnJsonData('alert', [
                 'case' => true,
@@ -317,7 +317,7 @@ class MemberServices extends AppServices
 
             $user = User::findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
             $user->del_request = 'N';
             $user->del_request_at = null;
             $user->update();
@@ -339,7 +339,7 @@ class MemberServices extends AppServices
 
             $user = User::withTrashed()->findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
             $user->password = Hash::make($reset_pw);
             $user->update();
 			return $this->returnJsonData('alert', [
@@ -355,7 +355,7 @@ class MemberServices extends AppServices
         try {
             $user = User::withTrashed()->findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
 
             $user->confirm = $request->value;
             $user->update();
@@ -389,7 +389,7 @@ class MemberServices extends AppServices
 
             $user = User::withTrashed()->findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
 
             $user->level = $request->value;
             $user->update();
@@ -525,7 +525,7 @@ class MemberServices extends AppServices
 
             $user = User::withTrashed()->findOrFail($request->sid);
 
-            $user->timestamps = false; // updated_at 자동 갱신 비활성화
+            $user->lockUpdatedAt();
             $user->is_admin = $request->value;
             $user->update();
 			return $this->returnJsonData('alert', [

@@ -319,6 +319,7 @@ class AuthServices extends AppServices
 				]);
 			}
 			$user->setByData($request);
+			$user->updated_at = now();
 			$user->update();
 
 			$this->dbCommit( ( checkUrl() == 'admin' ? '관리자 ' : '사용자' ).' - 회원정보 수정');
