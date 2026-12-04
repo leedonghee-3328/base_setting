@@ -4,7 +4,21 @@
 	<link rel="stylesheet" href="{{ asset('assets_admin/css/admin.css') }}?v={{ config('site.app.asset_version') }}">
 	<style>
 		.conference-note { color: #c62828; font-weight: 700; line-height: 1.5; margin-top: 6px; }
-		.conference-range { display: inline-block; width: 220px; }
+		.conference-check { display: block; }
+		.conference-dates { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+		.conference-check + .conference-dates { margin-top: 8px; }
+		.write-wrap .form-item.conference-range {
+			width: 220px !important;
+			max-width: 220px;
+			display: inline-block;
+			vertical-align: middle;
+			box-sizing: border-box;
+		}
+		.write-wrap .form-item.conference-range:disabled {
+			background-color: #e9edf3;
+			color: #8a8a8a;
+			opacity: 1;
+		}
 	</style>
 @endsection
 
@@ -44,32 +58,34 @@
 			<li>
 				<div class="form-tit">사전등록기간</div>
 				<div class="form-con">
-					<input type="text" datetimepicker id="reg-start" class="form-item conference-range" value="{{ optional(optional($conference)->reg_start)->format('Y-m-d H:i:s') }}">
-					~
-					<input type="text" datetimepicker id="reg-end" class="form-item conference-range" value="{{ optional(optional($conference)->reg_end)->format('Y-m-d H:i:s') }}">
+					<div class="conference-dates">
+						<input type="text" datetimepicker id="reg-start" class="form-item conference-range" value="{{ optional(optional($conference)->reg_start)->format('Y-m-d H:i:s') }}">
+						~
+						<input type="text" datetimepicker id="reg-end" class="form-item conference-range" value="{{ optional(optional($conference)->reg_end)->format('Y-m-d H:i:s') }}">
+					</div>
 				</div>
 			</li>
 			<li>
 				<div class="form-tit">사전등록 유예기간</div>
 				<div class="form-con">
-					<label>
+					<label class="conference-check">
 						<input type="checkbox" id="reg-grace-yn" value="Y" {{ (optional($conference)->reg_grace_yn ?? 'N') == 'Y' ? 'checked' : '' }}> 유예기간 사용
 					</label>
-					<div style="margin-top: 8px;">
+					<div class="conference-dates">
 						<input type="text" datetimepicker id="reg-grace-start" class="form-item conference-range" value="{{ optional(optional($conference)->reg_grace_start)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->reg_grace_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
 						~
 						<input type="text" datetimepicker id="reg-grace-end" class="form-item conference-range" value="{{ optional(optional($conference)->reg_grace_end)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->reg_grace_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
 					</div>
-					<p class="conference-note">체크 시 결제 상태 &gt; 미입금 상태인 등록자만 등록 가능한 날짜 설정 (입금완료 사용자 or 신규 등록 불가)</p>
+					<p class="conference-note">체크 시 결제 상태 &gt; 미입금 상태인 등록자만 등록 가능한 날짜 설정<br>(입금완료 사용자 or 신규 등록 불가)</p>
 				</div>
 			</li>
 			<li>
 				<div class="form-tit">초록접수 기간</div>
 				<div class="form-con">
-					<label>
+					<label class="conference-check">
 						<input type="checkbox" id="abs-yn" value="Y" {{ (optional($conference)->abs_yn ?? 'N') == 'Y' ? 'checked' : '' }}> 초록접수 사용
 					</label>
-					<div style="margin-top: 8px;">
+					<div class="conference-dates">
 						<input type="text" datetimepicker id="abs-start" class="form-item conference-range js-abs" value="{{ optional(optional($conference)->abs_start)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->abs_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
 						~
 						<input type="text" datetimepicker id="abs-end" class="form-item conference-range js-abs" value="{{ optional(optional($conference)->abs_end)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->abs_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
@@ -79,17 +95,47 @@
 			<li>
 				<div class="form-tit">초록접수 유예기간</div>
 				<div class="form-con">
-					<label>
+					<label class="conference-check">
 						<input type="checkbox" id="abs-grace-yn" value="Y" {{ (optional($conference)->abs_grace_yn ?? 'N') == 'Y' ? 'checked' : '' }} {{ (optional($conference)->abs_yn ?? 'N') == 'Y' ? '' : 'disabled' }}> 유예기간 사용
 					</label>
-					<div style="margin-top: 8px;">
-						<input type="text" datetimepicker id="abs-grace-start" class="form-item conference-range js-abs-grace" value="{{ optional(optional($conference)->abs_grace_start)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->abs_grace_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
+					<div class="conference-dates">
+						<input type="text" datetimepicker id="abs-grace-start" class="form-item conference-range js-abs-grace" value="{{ optional(optional($conference)->abs_grace_start)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->abs_yn ?? 'N') == 'Y' && (optional($conference)->abs_grace_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
 						~
-						<input type="text" datetimepicker id="abs-grace-end" class="form-item conference-range js-abs-grace" value="{{ optional(optional($conference)->abs_grace_end)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->abs_grace_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
+						<input type="text" datetimepicker id="abs-grace-end" class="form-item conference-range js-abs-grace" value="{{ optional(optional($conference)->abs_grace_end)->format('Y-m-d H:i:s') }}" {{ (optional($conference)->abs_yn ?? 'N') == 'Y' && (optional($conference)->abs_grace_yn ?? 'N') == 'Y' ? '' : 'disabled' }}>
 					</div>
-					<p class="conference-note">체크 시 결제 상태 &gt; 미입금 상태인 등록자만 등록 가능한 날짜 설정 (입금완료 사용자 or 신규 등록 불가)</p>
+					<p class="conference-note">체크 시 작성중인 초록만 접수 가능한 날짜 설정<br>(제출완료 수정 or 신규 접수 불가)</p>
 				</div>
 			</li>
+			@if(!empty($fieldEditor))
+				<li>
+					<div class="form-tit">사전등록 항목</div>
+					<div class="form-con">
+						@foreach($registrationFieldLabels as $key => $label)
+							@if($key == 'payment')
+								@continue
+							@endif
+							<div style="margin-bottom: 8px;">
+								<span style="display: inline-block; width: 110px;">{{ $label }}</span>
+								<label style="margin-right: 12px;">
+									<input type="radio" class="js-reg-field" name="reg_field_{{ $key }}" data-key="{{ $key }}" value="Y" {{ !empty($registrationFields[$key]) ? 'checked' : '' }}> 사용
+								</label>
+								<label>
+									<input type="radio" class="js-reg-field" name="reg_field_{{ $key }}" data-key="{{ $key }}" value="N" {{ empty($registrationFields[$key]) ? 'checked' : '' }}> 미사용
+								</label>
+							</div>
+						@endforeach
+						<div>
+							<span style="display: inline-block; width: 110px;">결제</span>
+							@foreach($paymentMethodLabels as $key => $label)
+								<label style="margin-right: 12px;">
+									<input type="checkbox" class="js-pay-method" value="{{ $key }}" {{ in_array($key, $userPaymentMethods, true) ? 'checked' : '' }}> {{ $label }}
+								</label>
+							@endforeach
+						</div>
+						<p class="conference-note">사용을 고른 항목만 사용자 화면에 나옵니다. 결제는 체크한 수단이 라디오 버튼으로 나옵니다.</p>
+					</div>
+				</li>
+			@endif
 			<li>
 				<div class="form-tit">등록페이지 접근 권한</div>
 				<div class="form-con">
@@ -111,24 +157,72 @@
 @section('addScript')
 	<script>
 		const toggleBox = function (checked, selector) {
-			$(selector).prop('disabled', !checked);
+			$(selector).each(function () {
+				$(this).prop('disabled', !checked);
+				if (this._flatpickr) {
+					this._flatpickr.set('clickOpens', !!checked);
+					if (this._flatpickr.altInput) {
+						this._flatpickr.altInput.disabled = !checked;
+					}
+					if (!checked) {
+						this._flatpickr.clear();
+					}
+				}
+			});
+		};
+
+		const pickerOf = function (selector) {
+			const input = $(selector).get(0);
+			return input && input._flatpickr ? input._flatpickr : null;
+		};
+
+		const linkRange = function (startSel, endSel) {
+			const startPick = pickerOf(startSel);
+			const endPick = pickerOf(endSel);
+			if (!startPick || !endPick) {
+				return;
+			}
+
+			const applyMin = function () {
+				const startDate = startPick.selectedDates[0] || null;
+				endPick.set('minDate', startDate);
+				const endDate = endPick.selectedDates[0] || null;
+				if (startDate && endDate && endDate.getTime() < startDate.getTime()) {
+					endPick.clear();
+				}
+			};
+
+			startPick.set('onChange', applyMin);
+			applyMin();
+		};
+
+		const syncAbsDates = function () {
+			const absOn = $('#abs-yn').prop('checked');
+			toggleBox(absOn, '.js-abs, #abs-grace-yn');
+			if (!absOn) {
+				$('#abs-grace-yn').prop('checked', false);
+			}
+			toggleBox(absOn && $('#abs-grace-yn').prop('checked'), '.js-abs-grace');
 		};
 
 		$('#reg-grace-yn').on('change', function () {
 			toggleBox($(this).prop('checked'), '#reg-grace-start, #reg-grace-end');
 		});
 
-		$('#abs-yn').on('change', function () {
-			const on = $(this).prop('checked');
-			toggleBox(on, '.js-abs, #abs-grace-yn');
-			if (!on) {
-				$('#abs-grace-yn').prop('checked', false);
-				toggleBox(false, '.js-abs-grace');
-			}
-		});
+		$('#abs-yn').on('change', syncAbsDates);
 
 		$('#abs-grace-yn').on('change', function () {
 			toggleBox($(this).prop('checked') && $('#abs-yn').prop('checked'), '.js-abs-grace');
+		});
+
+		$(function () {
+			toggleBox($('#reg-grace-yn').prop('checked'), '#reg-grace-start, #reg-grace-end');
+			syncAbsDates();
+			linkRange('#event-start', '#event-end');
+			linkRange('#reg-start', '#reg-end');
+			linkRange('#reg-grace-start', '#reg-grace-end');
+			linkRange('#abs-start', '#abs-end');
+			linkRange('#abs-grace-start', '#abs-grace-end');
 		});
 
 		$('#conference-cancel').on('click', function () {
@@ -154,10 +248,94 @@
 
 			const value = function (selector) {
 				const $input = $(selector);
-				return $input.prop('disabled') ? '' : $.trim($input.val());
+				if ($input.prop('disabled')) {
+					return '';
+				}
+				return $.trim($input.val()).replace(/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:)(\d)$/, function (all, head, sec) {
+					return head + '0' + sec;
+				});
 			};
 
-			callAjax('{{ route('conference.data') }}', {
+			const focusDate = function (selector) {
+				const input = $(selector).get(0);
+				const target = input && input._flatpickr && input._flatpickr.altInput ? input._flatpickr.altInput : input;
+				if (target) {
+					target.focus();
+				}
+			};
+
+			const dateOk = function (text) {
+				if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(text)) {
+					return false;
+				}
+				return !isNaN(new Date(text.replace(' ', 'T')).getTime());
+			};
+
+			const checkRange = function (startSel, endSel, label) {
+				const start = value(startSel);
+				const end = value(endSel);
+				if (start == '' && end == '') {
+					return true;
+				}
+				if (start != '' && !dateOk(start)) {
+					alert(label + ' 시작일을 확인해주세요.');
+					focusDate(startSel);
+					return false;
+				}
+				if (end != '' && !dateOk(end)) {
+					alert(label + ' 종료일을 확인해주세요.');
+					focusDate(endSel);
+					return false;
+				}
+				if (dateOk(start) && dateOk(end) && start > end) {
+					alert(label + ' 종료일은 시작일 이후여야 합니다.');
+					focusDate(endSel);
+					return false;
+				}
+				return true;
+			};
+
+			const checkGrace = function (checked, startSel, endSel, label) {
+				if (!checked) {
+					return true;
+				}
+				const start = value(startSel);
+				const end = value(endSel);
+				if (!dateOk(start)) {
+					alert(label + ' 시작일을 입력해주세요.');
+					focusDate(startSel);
+					return false;
+				}
+				if (!dateOk(end)) {
+					alert(label + ' 종료일을 입력해주세요.');
+					focusDate(endSel);
+					return false;
+				}
+				if (start > end) {
+					alert(label + ' 종료일은 시작일 이후여야 합니다.');
+					focusDate(endSel);
+					return false;
+				}
+				return true;
+			};
+
+			if (!checkRange('#event-start', '#event-end', '행사기간')) {
+				return;
+			}
+			if (!checkRange('#reg-start', '#reg-end', '사전등록기간')) {
+				return;
+			}
+			if (!checkRange('#abs-start', '#abs-end', '초록접수 기간')) {
+				return;
+			}
+			if (!checkGrace($('#reg-grace-yn').prop('checked'), '#reg-grace-start', '#reg-grace-end', '사전등록 유예기간')) {
+				return;
+			}
+			if (!checkGrace($('#abs-grace-yn').prop('checked'), '#abs-grace-start', '#abs-grace-end', '초록접수 유예기간')) {
+				return;
+			}
+
+			const payload = {
 				case: 'save',
 				sid: '{{ optional($conference)->sid }}',
 				code: code,
@@ -177,7 +355,17 @@
 				abs_grace_start: value('#abs-grace-start'),
 				abs_grace_end: value('#abs-grace-end'),
 				admin_only: $('#admin-only').prop('checked') ? 'Y' : 'N'
-			});
+			};
+			if ($('.js-reg-field').length > 0) {
+				payload.registration_fields = { payment_methods: {} };
+				$('.js-reg-field:checked').each(function () {
+					payload.registration_fields[$(this).data('key')] = $(this).val();
+				});
+				$('.js-pay-method').each(function () {
+					payload.registration_fields.payment_methods[$(this).val()] = $(this).prop('checked') ? 'Y' : 'N';
+				});
+			}
+			callAjax('{{ route('conference.data') }}', payload);
 		});
 	</script>
 @endsection
