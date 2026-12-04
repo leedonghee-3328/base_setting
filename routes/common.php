@@ -59,3 +59,5 @@ Route::controller(\App\Http\Controllers\Toss\TossController::class)->prefix('tos
     Route::get('success', 'success')->name('toss.success');
     Route::get('fail', 'fail')->name('toss.fail');
 });
+
+Route::post('nicepay/result', [\App\Http\Controllers\Nicepay\NicepayController::class, 'result'])->name('nicepay.result');

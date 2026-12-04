@@ -21,9 +21,3 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::fallback(function () {
     return response()->json(['message' => 'API endpoint not found. Please check your request.'], 404);
 });
-
-// Nicepay (app/Http/Middleware/VerifyCsrfToken.php CSRF 토큰 비활성화 해줘야함)
-Route::controller(\App\Http\Controllers\Nicepay\NicepayController::class)->prefix('nicepay')->group(function () {
-    Route::post('{pay_type}/result', 'result'); // 결제 검증
-    Route::post('data/data', 'data');
-});

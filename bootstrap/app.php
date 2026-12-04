@@ -58,6 +58,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'inicis/result',
             'kcp/result',
             'event/kcp',
+            'nicepay/result',
         ]);
 
         $middleware->web(append: [

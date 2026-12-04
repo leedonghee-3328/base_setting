@@ -6,6 +6,7 @@ use App\Models\Fee;
 use App\Services\AppServices;
 use App\Services\Inicis\INISServices;
 use App\Services\Kcp\KcpServices;
+use App\Services\Nicepay\NicepayServices;
 use App\Services\Toss\TossServices;
 use Illuminate\Http\Request;
 
@@ -15,7 +16,7 @@ class PaymentServices extends AppServices
 	{
 		$driver = (string) config('site.payment.driver');
 
-		if (!in_array($driver, ['inicis', 'kcp', 'toss'], true)) {
+		if (!in_array($driver, ['inicis', 'kcp', 'toss', 'nicepay'], true)) {
 			return 'inicis';
 		}
 
@@ -78,6 +79,7 @@ class PaymentServices extends AppServices
 		return match ($order['driver']) {
 			'kcp' => (new KcpServices())->open($order),
 			'toss' => (new TossServices())->open($order),
+			'nicepay' => (new NicepayServices())->open($order),
 			default => (new INISServices())->INISInitService($request),
 		};
 	}
