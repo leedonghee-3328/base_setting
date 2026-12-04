@@ -17,6 +17,20 @@ class Referer extends Model
         'sid',
     ];
 
+    public static function getHourlySummary($year, $month, $day)
+    {
+        return self::selectRaw("
+                COUNT(sid) AS cnt,
+                LPAD(HOUR(created_at), 2, '0') AS hour
+            ")
+            ->whereYear('created_at', $year)
+            ->whereMonth('created_at', $month)
+            ->whereDay('created_at', $day)
+            ->groupByRaw('HOUR(created_at)')
+            ->get()
+            ->keyBy('hour');
+    }
+
     private function getKeyWord($request)
     {
         $keyword = [];

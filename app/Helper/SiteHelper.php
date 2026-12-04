@@ -74,6 +74,18 @@ if (!function_exists('isAdmin')) {
     }
 }
 
+// 사전등록 항목 편집. 마스터 IP 에서만 연다.
+if (!function_exists('conferenceFieldIp')) {
+    function conferenceFieldIp(): bool
+    {
+        if (app()->environment('local')) {
+            return true;
+        }
+
+        return in_array(request()->ip(), config('site.app.masterIp') ?? [], true);
+    }
+}
+
 if (!function_exists('maskEvenStr')) {
     function maskEvenStr($string)
     {

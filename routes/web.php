@@ -71,4 +71,40 @@ Route::prefix('auth')->group(function () {
 });
 
 
+// 학술행사 (사용자 화면). 사이트 메뉴에는 넣지 않는다.
+Route::prefix('event/{code}')->where(['code' => '[A-Za-z0-9_-]+'])->group(function () {
+    Route::controller(\App\Http\Controllers\Conference\ProgramController::class)->group(function () {
+        Route::get('/', 'intro')->name('event.intro');
+        Route::get('greeting', 'greeting')->name('event.greeting');
+        Route::get('program', 'index')->name('event.program');
+        Route::get('map', 'map')->name('event.map');
+    });
+
+    Route::controller(\App\Http\Controllers\Conference\RegistrationController::class)->prefix('registration')->group(function () {
+        Route::get('/', 'guide')->name('event.registration');
+        Route::get('form', 'form')->name('event.registration.form');
+        Route::get('preview', 'preview')->name('event.registration.preview');
+        Route::get('search', 'search')->name('event.registration.search');
+        Route::get('result', 'result')->name('event.registration.result');
+        Route::get('complete', 'complete')->name('event.registration.complete');
+        Route::get('receipt', 'receipt')->name('event.registration.receipt');
+        Route::post('data', 'data')->name('event.registration.data');
+    });
+
+    Route::controller(\App\Http\Controllers\Conference\AbstractController::class)->prefix('abstract')->group(function () {
+        Route::get('/', 'guide')->name('event.abstract');
+        Route::get('form', 'form')->name('event.abstract.form');
+        Route::get('preview', 'preview')->name('event.abstract.preview');
+        Route::get('search', 'search')->name('event.abstract.search');
+        Route::get('result', 'result')->name('event.abstract.result');
+        Route::get('complete', 'complete')->name('event.abstract.complete');
+        Route::post('data', 'data')->name('event.abstract.data');
+    });
+});
+
+Route::controller(\App\Http\Controllers\Conference\RegistrationController::class)->prefix('event/kcp')->group(function () {
+    Route::match(['get', 'post'], '/', 'kcp')->name('event.kcp');
+    Route::post('trade', 'kcpTrade')->name('event.kcp.trade');
+});
+
 require __DIR__ . '/common.php';

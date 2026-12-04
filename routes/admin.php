@@ -58,6 +58,22 @@ Route::prefix('mail')->group(function () {
     });
 });
 
+// 학술행사
+Route::controller(\App\Http\Controllers\Admin\Conference\ConferenceController::class)->prefix('conference')->group(function () {
+    Route::get('/', 'index')->name('conference');
+    Route::get('upsert/{sid?}', 'upsert')->name('conference.upsert');
+    Route::post('data', 'data')->name('conference.data');
+
+    Route::get('{code}/registration', 'entry')->defaults('kind', 'reg')->name('conference.registration.list');
+    Route::get('{code}/registration/create', 'registration')->name('conference.registration.create');
+    Route::get('{code}/registration/{entry}', 'registration')->name('conference.registration');
+    Route::get('{code}/abstract', 'entry')->defaults('kind', 'abs')->name('conference.abstract.list');
+    Route::get('{code}/abstract/{entry}', 'abstract')->name('conference.abstract');
+    Route::get('{code}/receipt/{entry}', 'receipt')->name('conference.receipt');
+    Route::get('{code}/remail/{kind}/{entry}', 'remail')->where('kind', 'reg|abs')->name('conference.remail');
+    Route::get('{code}/memo/{entry}', 'memo')->name('conference.memo');
+});
+
 // 접속통계
 Route::controller(\App\Http\Controllers\Admin\Stat\StatController::class)->prefix('stat')->group(function () {
     Route::get('/', 'index')->name("stat");

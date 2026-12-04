@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'start_year' => 2024,
+
     'month' => [
         '01' => 'January',
         '02' => 'February',

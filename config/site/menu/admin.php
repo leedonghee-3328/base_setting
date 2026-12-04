@@ -22,7 +22,7 @@ return [
         ],
 
         'M3' => [
-            'name' => '학술대회 관리',
+            'name' => '학술행사',
             'route' => null,
             'param' => [],
             'url' => 'javascript:void(0);',
@@ -98,10 +98,10 @@ return [
 
         'M3' => [
             'S1' => [
-                'name' => '학술대회관리',
-                'route' => null,
+                'name' => '행사관리',
+                'route' => 'conference',
                 'param' => [],
-                'url' => 'javascript:;',
+                'url' => null,
                 'dev' => false,
                 'continue' => false,
             ],

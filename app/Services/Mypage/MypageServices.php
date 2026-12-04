@@ -2,10 +2,12 @@
 
 namespace App\Services\Mypage;
 
+use App\Models\ConferenceRegistration;
 use App\Models\User;
 use App\Services\AppServices;
 use App\Services\CommonServices;
 use App\Services\Auth\AuthServices;
+use App\Services\Conference\RegistrationServices;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -33,7 +35,25 @@ class MypageServices extends AppServices
     public function certiService(Request $request)
     {
         $this->data['user'] = thisUser();
+        $this->data['list'] = ConferenceRegistration::paidForUser(thisPK());
+
         return $this->data;
+    }
+
+    public function certiReceiptService(Request $request)
+    {
+        $entry = ConferenceRegistration::with('conference')
+            ->where('sid', $request->sid)
+            ->where('user_sid', thisPK())
+            ->first();
+
+        if (!$entry || !$entry->conference) {
+            return notFoundRedirect();
+        }
+
+        $payload = (new RegistrationServices())->buildReceipt($entry->conference, $entry);
+
+        return $payload ?: notFoundRedirect();
     }
 
     public function bookmarkService(Request $request)

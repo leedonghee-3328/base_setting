@@ -1,7 +1,6 @@
 @if (!empty($user))
 	<div class="find-result-con type-blue">
-		{{ $user->name_kr }}님의 초기화된 비밀번호는 <strong>{{ $tempPassword }}</strong>입니다.
-		<br>
+		{{ $user->name_kr }}님의 초기화된 비밀번호는 <strong>{{ $tempPassword }}</strong>입니다.<br>
 		<span class="text-help text-gray js-pw-timer">노출되는 비밀번호는 5분 후 사라집니다.(00:05:00)</span>
 	</div>
 @else

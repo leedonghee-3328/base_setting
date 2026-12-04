@@ -109,7 +109,7 @@
             </div>
         </div>
         <div class="btn-wrap text-center">
-            <a href="#n" class="btn btn-type1 color-type4" onclick="self.close();">닫기</a>
+            <a href="javascript:void(0);" class="btn btn-type1 color-type4" onclick="self.close();">닫기</a>
             <button type="button" class="btn btn-type1 color-type1" onclick="goPrint();">인쇄</button>
         </div>
     </div>

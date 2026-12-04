@@ -97,17 +97,17 @@
                     <h1 class="print-tit">영 수 증</h1>
 
                     <div class="price">
-                        일금  <strong>십오만원</strong>  정 <strong>(&#8361; 150,000)</strong>
+                        일금  <strong>{{ $amountKo }}원</strong>  정 <strong>(&#8361; {{ $amountText }})</strong>
                     </div>
 
                     <p>
                         상기 금액을 {{ config('app.name') }} <br>
-                        <strong>2021 58차 알레르기 교육강좌</strong> 등록비로 <br>
+                        <strong>{{ $conference->name }}</strong> 등록비로 <br>
                         정히 영수합니다.
                     </p>
 
                     <div class="date">
-                        {{ date('Y.m.d') }}
+                        {{ $receiptDate }}
                     </div>
 
                     <div class="sign">

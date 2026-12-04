@@ -66,7 +66,12 @@ class MypageController extends Controller
     public function certiReceipt(Request $request)
     {
         view()->share(['sub_key' => 'S4']);
-        return view('mypage.certiReceipt', $this->mypageServices->certiService($request));
+        $data = $this->mypageServices->certiReceiptService($request);
+        if (!is_array($data)) {
+            return $data;
+        }
+
+        return view('mypage.certiReceipt', $data);
     }
 
     //책갈피

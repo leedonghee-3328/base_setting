@@ -57,6 +57,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: [
             'inicis/result',
             'kcp/result',
+            'event/kcp',
         ]);
 
         $middleware->web(append: [

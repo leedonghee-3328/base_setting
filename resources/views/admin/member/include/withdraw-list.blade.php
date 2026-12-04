@@ -64,7 +64,6 @@
 							<img src="/assets/image/admin/ic_del.png" alt="삭제">
 						</a>
 					</td>
-
 				</tr>
 			@empty
 				<tr>
@@ -74,7 +73,6 @@
 		</tbody>
 	</table>
 </div>
-
 <script>
 	$(document).on('click', '.btn-restore', function () {
 		if (confirm('회원 정보를 복원 하시겠습니까?')) {
