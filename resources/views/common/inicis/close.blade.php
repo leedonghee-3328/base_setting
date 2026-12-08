@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<script src="/assets/js/jquery-1.12.4.min.js"></script>
+<script src="/assets/js/jquery-3.7.1.min.js"></script>
 
 <script>
     $('#inicisResultMap').remove(); // 결과값 DIV 제거 후 초기화

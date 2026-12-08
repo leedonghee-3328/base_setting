@@ -16,7 +16,7 @@ Laravel 12 기본 템플릿입니다. `vendor`가 포함되어 있어서, 인터
 1. 저장소를 받습니다.
 
 ```bash
-git clone https://github.com/movehee/base_setting.git
+git clone https://github.com/leedonghee-3328/base_setting.git
 ```
 
 인터넷이 없으면 GitHub에서 받은 zip을 복사해도 됩니다. `composer install`은 실행하지 않습니다.
@@ -65,9 +65,9 @@ php artisan migrate
 
 ## 알아 둘 점
 
-- jQuery는 로컬 `public/assets/js/jquery-1.12.4.min.js`를 씁니다. 기존 화면이 이 버전에 맞춰져 있습니다.
-- Daum 우편번호 스크립트 파일은 로컬에 있지만, 주소 검색 자체는 Daum 서버가 필요합니다.
-- KG이니시스 결제 스크립트는 결제사 서버를 호출합니다.
+- jQuery는 로컬 `public/assets/js/jquery-3.7.1.min.js`를 씁니다. 사용자, 관리자, 학술행사 화면이 이 파일을 로드합니다.
+- 우편번호 스크립트는 카카오 CDN `https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js`를 씁니다. 주소 검색은 카카오 서버가 필요합니다. 호출 객체 이름은 카카오가 유지하는 `daum.Postcode`입니다.
+- 카드 결제는 `.env`의 `PAYMENT_DRIVER`로 `inicis`, `kcp`, `toss`, `nicepay` 중 하나를 고릅니다. 선택한 결제사 서버를 호출합니다.
 - TinyMCE emoticons 플러그인은 에디터 설정에 포함되어 있지 않습니다. 켜면 이모지 이미지를 외부에서 받을 수 있습니다.
 - `php artisan route:list`는 웹 라우트만 보여 줍니다. 관리자 라우트는 요청 주소가 관리자 URL일 때만 등록됩니다.
 - 테이블 주석(`ALTER TABLE ... comment`)은 MySQL에서만 실행됩니다.

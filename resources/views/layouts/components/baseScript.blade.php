@@ -1,5 +1,5 @@
 {{-- Base Scripts --}}
-<script type="text/javascript" src="/assets/js/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/assets/js/jquery-3.7.1.min.js"></script>
 
 <script src="{{ asset('plugins/moment/js/moment.min.js') }}"></script>
 <script src="{{ asset('plugins/crypto-js/crypto-js.min.js') }}"></script>
