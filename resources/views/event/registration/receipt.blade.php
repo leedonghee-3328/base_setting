@@ -194,7 +194,7 @@
 				<p class="desc">상기 금액을 정히 영수함</p>
 				<div class="date">{{ $receiptDate }}</div>
 				<div class="sign">
-					<strong>대 한 청 각 학 회</strong>
+					<strong>대 한 학 회</strong>
 				</div>
 			</div>
 		</div>
