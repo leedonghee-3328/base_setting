@@ -16,7 +16,7 @@ Laravel 12 기본 템플릿입니다. `vendor`가 포함되어 있어서, 인터
 1. 저장소를 받습니다.
 
 ```bash
-git clone https://github.com/leedonghee-3328/base_setting.git
+git clone https://github.com/movehee/base_setting.git
 ```
 
 인터넷이 없으면 GitHub에서 받은 zip을 복사해도 됩니다. `composer install`은 실행하지 않습니다.
