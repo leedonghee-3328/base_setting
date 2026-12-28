@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/gallery/assets/css/board.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/board_gallery.css') }}">
     <link type="text/css" rel="stylesheet" href="{{ asset('plugins/plupload/2.3.6/jquery.plupload.queue/css/jquery.plupload.queue.css') }}" />
 
     <style>

@@ -2,10 +2,10 @@
 
 @section('addStyle')
 	@if($code == 'notice')
-		<link rel="stylesheet" href="{{ asset('html/bbs/notice/assets/css/board.css') }}">
+		<link rel="stylesheet" href="{{ asset('assets/css/board_notice.css') }}">
 	@endif
 	@if($code == 'event-schedule')
-		<link rel="stylesheet" href="{{ asset('html/bbs/schedule/assets/css/event.css') }}">
+		<link rel="stylesheet" href="{{ asset('assets/css/board_schedule.css') }}">
 	@endif
 @endsection
 

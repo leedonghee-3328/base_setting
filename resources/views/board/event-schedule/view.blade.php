@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/schedule/assets/css/event.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/board_schedule.css') }}">
     <link rel="stylesheet" href="{{ asset('/assets/css/editor.css') }}">
 @endsection
 
@@ -43,7 +43,7 @@
                                 <div class="con">
                                     @foreach($board->files as $file)
                                         <a href="{{ $file->downloadUrl() }}">
-                                            {{ $file->filename }}  (다운 {{ number_format($file->download) }}회) <img src="/html/bbs/schedule/assets/image/ic_ev_file.png" alt="">
+                                            {{ $file->filename }}  (다운 {{ number_format($file->download) }}회) <img src="/assets/image/board/gallery/ic_gall_down.png" alt="">
                                         </a>
                                     @endforeach
                                 </div>

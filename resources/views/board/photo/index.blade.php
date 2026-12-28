@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/gallery/assets/css/board.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/board_gallery.css') }}">
 @endsection
 
 @section('contents')
@@ -36,7 +36,7 @@
                         <li class="ef03" data-sid="{{ $row->sid ?? 0 }}">
                             <a href="{{ route('board.view', ['code' => $code, 'sid' => $row->sid]) }}">
                                 <div class="gall-img">
-                                    <img src="{{ empty($row->thumbnail_filepath) ? '/html/bbs/gallery/assets/image/board/no_image.png' : asset($row->thumbnail_filepath) }}" alt="">
+                                    <img src="{{ empty($row->thumbnail_filepath) ? '/assets/image/board/gallery/no_image.png' : asset($row->thumbnail_filepath) }}" alt="">
                                 </div>
                                 <div class="gall-text">
                                     <span class="gall-tit ellipsis2">
@@ -71,7 +71,7 @@
                     @empty
                         <!-- no data -->
                         <li class="no-data">
-                            <img src="/html/bbs/notice/assets/image/ic_nodata.png" alt=""> <br>
+                            <img src="/assets/image/board/notice/ic_nodata.png" alt=""> <br>
                             등록된 게시글이 없습니다.
                         </li>
                     @endforelse

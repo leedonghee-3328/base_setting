@@ -76,11 +76,11 @@
 	<ul class="list-type list-type-check mt-10">
 		<li>
 			<span class="cate cate01">정회원</span>
-			<p>이비인후과 전문의이거나 청각학 관련분야의 석사학위 이상 소지자</p>
+			<p>관련 분야 전문가 또는 이에 준하는 자격을 갖춘 자</p>
 		</li>
 		<li class="mt-10">
 			<span class="cate cate02">준회원</span>
-			<p>이비인후과 전문의, 청각학연구 및 청각학 관련분야에 종사하며 학사이상 소지자이거나 대한이비인후과학회 정회원 연수과정을 수료한 자로 평의원 1인 이상의 추천으로 평의회의 인준을 얻은 자</p>
+			<p>관련 분야에 관심이 있거나 수련과정에 있는 자</p>
 		</li>
 	</ul>
 	<div class="sub-tit-wrap">
@@ -88,7 +88,7 @@
 	</div>
 	<div class="bg-box type-inqury">
 		<strong class="tit">
-			<img src="/assets/event/image/sub/ic_inqury.png" alt=""> 문의처 · <strong class="text-skyblue">대한청각학회</strong>
+			<img src="/assets/event/image/sub/ic_inqury.png" alt=""> 문의처 · <strong class="text-skyblue">{{ config('app.name') }}</strong>
 		</strong>
 		<ul>
 			<li>Tel. <a href="tel:{{ config('site.app.info.tel') }}">{{ config('site.app.info.tel') }}</a></li>

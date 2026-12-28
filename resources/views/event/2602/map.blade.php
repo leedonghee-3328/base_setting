@@ -7,10 +7,10 @@
 		</div>
 		<div class="bg-box type-inqury type-map">
 			<strong class="tit">
-				<img src="{{ asset('assets/event/image/sub/ic_map_info.png') }}" alt=""> 코엑스 그랜드볼룸 103호
+				<img src="{{ asset('assets/event/image/sub/ic_map_info.png') }}" alt=""> {{ $conference->place ?? '행사장' }}
 			</strong>
 			<ul>
-				<li>서울특별시 강남구 영동대로 513(삼성동, 코엑스)</li>
+				<li>{{ config('site.app.info.address') }}</li>
 			</ul>
 		</div>
 	</div>

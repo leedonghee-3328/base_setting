@@ -321,7 +321,7 @@
 		<div class="term-conbox">
 			<ul class="list-type list-type-dot">
 				<li>
-					<span class="fw-500">수집 및 활용처 :</span> <strong>대한청각학회</strong>
+					<span class="fw-500">수집 및 활용처 :</span> <strong>{{ config('app.name') }}</strong>
 				</li>
 				<li>
 					<span class="fw-500">이용목적 :</span> 학술대회 초록접수 관한 사전·사후관리, 공지사항 전달 등 커뮤니케이션 및 기타 업무처리에 필요한 동의·철회 등 의사확인, 업무위탁, 범령 등에서 정하는 바에 따른 자료제공, 기타 업무처리

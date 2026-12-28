@@ -8,7 +8,7 @@
 						<h2 class="main-visual-tit">
 							<picture>
 								<source srcset="{{ asset('assets/event/image/main/img_mainvisual_text_m.png') }}" media="(max-width: 768px)">
-								<img src="{{ asset('assets/event/image/main/img_mainvisual_text.png') }}" alt="대한청각학회 학술대회">
+								<img src="{{ asset('assets/event/image/main/img_mainvisual_text.png') }}" alt="{{ $conference->name ?? config('app.name') }}">
 							</picture>
 						</h2>
 					</div>

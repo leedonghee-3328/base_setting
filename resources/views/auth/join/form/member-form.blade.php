@@ -249,7 +249,7 @@
 					</div>
 					<div class="form-con">
 						<p>
-							대한심근경색학회는 입력하신 의사면허번호, 전문의번호대한심근경색학회, 본인확인과 개인식별 등 각종 안내의 원활한 제공을 위하여 아래와 같은 최소한의 개인정보를 필수항목으로 수집하고 있습니다.
+							입력하신 의사면허번호, 전문의번호는 본인확인과 개인식별 등 각종 안내의 원활한 제공을 위하여 아래와 같은 최소한의 개인정보로 수집하고 있습니다.
 							<br> 모든 내용을 확인하신 후에 동의하여 주시기 바랍니다.
 							<br> 의사면허번호, 전문의번호 제공에 동의하십니까?
 						</p>
@@ -266,7 +266,7 @@
 					</div>
 					<div class="form-con">
 						<p>
-							대한심근경색학회의 회원 서비스 메뉴 중 회원 검색에서 공개되는 개인 정보는 성명, 소속, 이메일입니다. <br>
+							회원 서비스 메뉴 중 회원 검색에서 공개되는 개인 정보는 성명, 소속, 이메일입니다. <br>
 							회원 검색에 공개되는 정보를 확인했으며 회원 검색 시 본인의 정보가 공개되는 것에 동의합니다.
 						</p>
 						<div class="radio-wrap cst mt-10">
@@ -304,275 +304,275 @@
 	@endif
 
 @push('member-form-script')
-<script>
-	function birthDateMessage(value) {
-		return /^\d{8}$/.test(value) ? '' : '생년월일은 숫자 8자리로 입력해주세요.';
-	}
-
-	const isEdit = {{ !empty($user->sid) ? 'true' : 'false' }};
-	const showCaptcha = {{ checkUrl() != 'admin' ? 'true' : 'false' }};
-	const isAdminPage = {{ checkUrl() == 'admin' ? 'true' : 'false' }};
-	const mainUrl = '{{ route('main') }}';
-	const cancelUrl = '{{ ($formCase ?? '') == 'user-modify' ? route('mypage.intro') : route('main') }}';
-
-	$(document).on('click', '#uid_chk', function () {
-		const uid = $('input[name=uid]').val();
-		if (isEmpty(uid)) {
-			alert('아이디를 입력해주세요.');
-			$('#uid').focus();
-			return;
+	<script>
+		function birthDateMessage(value) {
+			return /^\d{8}$/.test(value) ? '' : '생년월일은 숫자 8자리로 입력해주세요.';
 		}
-		if (uid.length < 3) {
-			alert('아이디는 최소 3자이상 입력하세요.');
-			$('#uid').focus();
-			return;
-		}
-		callAjax(dataUrl, {
-			'case': 'uid-check',
-			'uid': uid,
-		});
-	});
 
-	$(document).on('keyup', 'input[name=uid]', function () {
-		$(this).data('chk', 'N');
-	});
+		const isEdit = {{ !empty($user->sid) ? 'true' : 'false' }};
+		const showCaptcha = {{ checkUrl() != 'admin' ? 'true' : 'false' }};
+		const isAdminPage = {{ checkUrl() == 'admin' ? 'true' : 'false' }};
+		const mainUrl = '{{ route('main') }}';
+		const cancelUrl = '{{ ($formCase ?? '') == 'user-modify' ? route('mypage.intro') : route('main') }}';
 
-	$(document).on('click', '#email_chk', function () {
-		const email = $.trim($('#email').val());
-		if (isEmpty(email)) {
-			alert('이메일을 입력해주세요.');
-			$('#email').focus();
-			return;
-		}
-		if (!isCorrectEmail(email)) {
-			alert('이메일 형식으로 입력해주세요.');
-			$('#email').val('').focus();
-			return;
-		}
-		callAjax(dataUrl, {
-			'case': 'email-check',
-			'email': email,
-			'sid': $('input[name=sid]').val(),
-		});
-	});
-
-	$(document).on('keyup change', '#email', function () {
-		const origin = $(this).data('origin') || '';
-		$(this).data('chk', ($.trim($(this).val()) == origin && origin != '') ? 'Y' : 'N');
-	});
-
-	$(document).on('change', '.js-etc-radio', function () {
-		const target = $(this).data('etc-target');
-		const name = $(this).attr('name');
-		const isEtc = $('input[name=\'' + name + '\']:checked').val() == 'etc';
-		$('#' + target).prop('disabled', !isEtc);
-		if (!isEtc) {
-			$('#' + target).val('');
-		}
-	});
-
-	$(document).on('keyup', '#captcha_input', function () {
-		callNoneSpinnerAjax(dataUrl, {
-			'case': 'captcha-compare',
-			'captcha_input': $(this).val(),
-		});
-	});
-
-	$(document).on('click', '.btn-cancel-member', function () {
-		$('#register-frm')[0].reset();
-		if (isAdminPage) {
-			window.close();
-			return;
-		}
-		location.href = cancelUrl;
-	});
-
-	const syncMemberDetail = () => {
-		if (!$('.js-member-type').length) {
-			return;
-		}
-		const type = $('input[name=member_type]:checked').val();
-		const hasDetail = type == 'regular' || type == 'associate';
-		$('.js-member-detail-wrap').toggle(hasDetail);
-		$('.js-member-detail').each(function () {
-			const show = $(this).data('type') == type;
-			$(this).toggle(show);
-			if (!show) {
-				$(this).find('input').prop('checked', false);
-			}
-		});
-	};
-
-	syncMemberDetail();
-	$(document).on('change', '.js-member-type', syncMemberDetail);
-
-	$(document).on('click', '.btn-submit-member', function () {
-		if (!isEdit) {
-			if (isEmpty($('#uid').val())) {
+		$(document).on('click', '#uid_chk', function () {
+			const uid = $('input[name=uid]').val();
+			if (isEmpty(uid)) {
 				alert('아이디를 입력해주세요.');
 				$('#uid').focus();
-				return false;
+				return;
 			}
-			if ($('#uid').val().length < 3) {
+			if (uid.length < 3) {
 				alert('아이디는 최소 3자이상 입력하세요.');
 				$('#uid').focus();
-				return false;
+				return;
 			}
-			if ($('#uid').data('chk') == 'N') {
-				alert('아이디 중복확인을 해주세요.');
-				$('#uid').focus();
-				return false;
-			}
-			if (isEmpty($('#password').val())) {
-				alert('비밀번호를 입력해주세요.');
-				$('#password').focus();
-				return false;
-			}
-			if ($('#password').val().length < 6 || $('#password').val().length > 14 || isValidPassword($('#password').val()) === false) {
-				alert('비밀번호는 6~14자 영문, 숫자를 조합하여 입력하세요.');
-				$('#password').focus();
-				return false;
-			}
-			if (isEmpty($('#repassword').val())) {
-				alert('비밀번호 확인을 입력해주세요.');
-				$('#repassword').focus();
-				return false;
-			}
-			if ($('#password').val() != $('#repassword').val()) {
-				alert('입력하신 비밀번호와 동일하게 입력해주세요.');
-				$('#repassword').focus();
-				return false;
-			}
-			if (isEmpty($('#name_kr').val())) {
-				alert('성명 (한글)을 입력해주세요.');
-				$('#name_kr').focus();
-				return false;
-			}
-		}
+			callAjax(dataUrl, {
+				'case': 'uid-check',
+				'uid': uid,
+			});
+		});
 
-		if (isEmpty($('#name_en').val())) {
-			alert('성명 (영문)을 입력해주세요.');
-			$('#name_en').focus();
-			return false;
-		}
-		if (isEmpty($('#birth_date').val())) {
-			alert('생년월일을 입력해주세요.');
-			$('#birth_date').focus();
-			return false;
-		}
-		const birthMessage = birthDateMessage($('#birth_date').val());
-		if (birthMessage) {
-			alert(birthMessage);
-			$('#birth_date').val('').focus();
-			return false;
-		}
-		if ($('input[name=gender]:checked').length < 1) {
-			alert('성별을 선택해주세요.');
-			$('input[name=gender]').focus();
-			return false;
-		}
-		if (isEmpty($('#phone').val())) {
-			alert('휴대폰 번호를 입력해주세요.');
-			$('#phone').focus();
-			return false;
-		}
-		if (isEmpty($('#email').val())) {
-			alert('이메일을 입력해주세요.');
-			$('#email').focus();
-			return false;
-		}
-		if (!isCorrectEmail($('#email').val())) {
-			alert('이메일 형식으로 입력해주세요.');
-			$('#email').val('').focus();
-			return false;
-		}
-		if ($('#email').data('chk') == 'N') {
-			alert('이메일 중복확인을 해주세요.');
-			$('#email').focus();
-			return false;
-		}
-		if ($('input[name=qualification]:checked').length < 1) {
-			alert('자격분야를 선택해주세요.');
-			$('input[name=qualification]').focus();
-			return false;
-		}
-		if ($('input[name=qualification]:checked').val() == 'etc' && isEmpty($('#qualification_etc_input').val())) {
-			alert('자격분야 기타를 입력해주세요.');
-			$('#qualification_etc_input').focus();
-			return false;
-		}
-		if (isEmpty($('#school').val())) {
-			alert('학력을 입력해주세요.');
-			$('#school').focus();
-			return false;
-		}
-		if (isEmpty($('#graduate_year').val()) || $('#graduate_year').val().length != 4) {
-			alert('숫자 4자리만 입력 가능 합니다.');
-			$('#graduate_year').val('').focus();
-			return false;
-		}
-		if ($('input[name=workplace]:checked').length < 1) {
-			alert('근무처를 선택해주세요.');
-			$('input[name=workplace]').focus();
-			return false;
-		}
-		if ($('input[name=workplace]:checked').val() == 'etc' && isEmpty($('#workplace_etc_input').val())) {
-			alert('근무처 기타를 입력해주세요.');
-			$('#workplace_etc_input').focus();
-			return false;
-		}
-		if ($('input[name=specialty]:checked').length < 1) {
-			alert('전문 진료 분야를 선택해주세요.');
-			$('input[name=specialty]').focus();
-			return false;
-		}
-		if ($('input[name=specialty]:checked').val() == 'etc' && isEmpty($('#specialty_etc_input').val())) {
-			alert('전문 진료 분야 기타를 입력해주세요.');
-			$('#specialty_etc_input').focus();
-			return false;
-		}
-		if (isEmpty($('#company_kr').val())) {
-			alert('근무처 명을 입력해주세요.');
-			$('#company_kr').focus();
-			return false;
-		}
-		if ($('input[name=unique_agree]:checked').length < 1) {
-			alert('고유식별번호동의 여부를 선택해주세요.');
-			$('input[name=unique_agree]').focus();
-			return false;
-		}
-		if ($('input[name=search_open_agree]:checked').length < 1) {
-			alert('회원 검색 시 정보 공개 동의를 선택해주세요.');
-			$('input[name=search_open_agree]').focus();
-			return false;
-		}
-		if ($('.js-member-type').length) {
-			if ($('input[name=member_type]:checked').length < 1) {
-				alert('회원구분을 선택해주세요.');
-				$('input[name=member_type]').focus();
-				return false;
-			}
-			const memberType = $('input[name=member_type]:checked').val();
-			if ((memberType == 'regular' || memberType == 'associate') && $('input[name=member_detail]:checked').length < 1) {
-				alert('세부 구분을 선택해주세요.');
-				$('input[name=member_detail]:visible').focus();
-				return false;
-			}
-		}
-		if (showCaptcha) {
-			if (isEmpty($('#captcha_input').val())) {
-				alert('자동화 프로그램 입력 방지 코드를 입력 해주세요.');
-				$('#captcha_input').focus();
-				return false;
-			}
-			if ($('#captcha_input').data('chk') == 'N') {
-				alert('자동화 프로그램 입력 방지 코드를 확인 해주세요.');
-				$('#captcha_input').focus();
-				return false;
-			}
-		}
+		$(document).on('keyup', 'input[name=uid]', function () {
+			$(this).data('chk', 'N');
+		});
 
-		boardSubmit();
-	});
-</script>
+		$(document).on('click', '#email_chk', function () {
+			const email = $.trim($('#email').val());
+			if (isEmpty(email)) {
+				alert('이메일을 입력해주세요.');
+				$('#email').focus();
+				return;
+			}
+			if (!isCorrectEmail(email)) {
+				alert('이메일 형식으로 입력해주세요.');
+				$('#email').val('').focus();
+				return;
+			}
+			callAjax(dataUrl, {
+				'case': 'email-check',
+				'email': email,
+				'sid': $('input[name=sid]').val(),
+			});
+		});
+
+		$(document).on('keyup change', '#email', function () {
+			const origin = $(this).data('origin') || '';
+			$(this).data('chk', ($.trim($(this).val()) == origin && origin != '') ? 'Y' : 'N');
+		});
+
+		$(document).on('change', '.js-etc-radio', function () {
+			const target = $(this).data('etc-target');
+			const name = $(this).attr('name');
+			const isEtc = $('input[name=\'' + name + '\']:checked').val() == 'etc';
+			$('#' + target).prop('disabled', !isEtc);
+			if (!isEtc) {
+				$('#' + target).val('');
+			}
+		});
+
+		$(document).on('keyup', '#captcha_input', function () {
+			callNoneSpinnerAjax(dataUrl, {
+				'case': 'captcha-compare',
+				'captcha_input': $(this).val(),
+			});
+		});
+
+		$(document).on('click', '.btn-cancel-member', function () {
+			$('#register-frm')[0].reset();
+			if (isAdminPage) {
+				window.close();
+				return;
+			}
+			location.href = cancelUrl;
+		});
+
+		const syncMemberDetail = () => {
+			if (!$('.js-member-type').length) {
+				return;
+			}
+			const type = $('input[name=member_type]:checked').val();
+			const hasDetail = type == 'regular' || type == 'associate';
+			$('.js-member-detail-wrap').toggle(hasDetail);
+			$('.js-member-detail').each(function () {
+				const show = $(this).data('type') == type;
+				$(this).toggle(show);
+				if (!show) {
+					$(this).find('input').prop('checked', false);
+				}
+			});
+		};
+
+		syncMemberDetail();
+		$(document).on('change', '.js-member-type', syncMemberDetail);
+
+		$(document).on('click', '.btn-submit-member', function () {
+			if (!isEdit) {
+				if (isEmpty($('#uid').val())) {
+					alert('아이디를 입력해주세요.');
+					$('#uid').focus();
+					return false;
+				}
+				if ($('#uid').val().length < 3) {
+					alert('아이디는 최소 3자이상 입력하세요.');
+					$('#uid').focus();
+					return false;
+				}
+				if ($('#uid').data('chk') == 'N') {
+					alert('아이디 중복확인을 해주세요.');
+					$('#uid').focus();
+					return false;
+				}
+				if (isEmpty($('#password').val())) {
+					alert('비밀번호를 입력해주세요.');
+					$('#password').focus();
+					return false;
+				}
+				if ($('#password').val().length < 6 || $('#password').val().length > 14 || isValidPassword($('#password').val()) === false) {
+					alert('비밀번호는 6~14자 영문, 숫자를 조합하여 입력하세요.');
+					$('#password').focus();
+					return false;
+				}
+				if (isEmpty($('#repassword').val())) {
+					alert('비밀번호 확인을 입력해주세요.');
+					$('#repassword').focus();
+					return false;
+				}
+				if ($('#password').val() != $('#repassword').val()) {
+					alert('입력하신 비밀번호와 동일하게 입력해주세요.');
+					$('#repassword').focus();
+					return false;
+				}
+				if (isEmpty($('#name_kr').val())) {
+					alert('성명 (한글)을 입력해주세요.');
+					$('#name_kr').focus();
+					return false;
+				}
+			}
+
+			if (isEmpty($('#name_en').val())) {
+				alert('성명 (영문)을 입력해주세요.');
+				$('#name_en').focus();
+				return false;
+			}
+			if (isEmpty($('#birth_date').val())) {
+				alert('생년월일을 입력해주세요.');
+				$('#birth_date').focus();
+				return false;
+			}
+			const birthMessage = birthDateMessage($('#birth_date').val());
+			if (birthMessage) {
+				alert(birthMessage);
+				$('#birth_date').val('').focus();
+				return false;
+			}
+			if ($('input[name=gender]:checked').length < 1) {
+				alert('성별을 선택해주세요.');
+				$('input[name=gender]').focus();
+				return false;
+			}
+			if (isEmpty($('#phone').val())) {
+				alert('휴대폰 번호를 입력해주세요.');
+				$('#phone').focus();
+				return false;
+			}
+			if (isEmpty($('#email').val())) {
+				alert('이메일을 입력해주세요.');
+				$('#email').focus();
+				return false;
+			}
+			if (!isCorrectEmail($('#email').val())) {
+				alert('이메일 형식으로 입력해주세요.');
+				$('#email').val('').focus();
+				return false;
+			}
+			if ($('#email').data('chk') == 'N') {
+				alert('이메일 중복확인을 해주세요.');
+				$('#email').focus();
+				return false;
+			}
+			if ($('input[name=qualification]:checked').length < 1) {
+				alert('자격분야를 선택해주세요.');
+				$('input[name=qualification]').focus();
+				return false;
+			}
+			if ($('input[name=qualification]:checked').val() == 'etc' && isEmpty($('#qualification_etc_input').val())) {
+				alert('자격분야 기타를 입력해주세요.');
+				$('#qualification_etc_input').focus();
+				return false;
+			}
+			if (isEmpty($('#school').val())) {
+				alert('학력을 입력해주세요.');
+				$('#school').focus();
+				return false;
+			}
+			if (isEmpty($('#graduate_year').val()) || $('#graduate_year').val().length != 4) {
+				alert('숫자 4자리만 입력 가능 합니다.');
+				$('#graduate_year').val('').focus();
+				return false;
+			}
+			if ($('input[name=workplace]:checked').length < 1) {
+				alert('근무처를 선택해주세요.');
+				$('input[name=workplace]').focus();
+				return false;
+			}
+			if ($('input[name=workplace]:checked').val() == 'etc' && isEmpty($('#workplace_etc_input').val())) {
+				alert('근무처 기타를 입력해주세요.');
+				$('#workplace_etc_input').focus();
+				return false;
+			}
+			if ($('input[name=specialty]:checked').length < 1) {
+				alert('전문 진료 분야를 선택해주세요.');
+				$('input[name=specialty]').focus();
+				return false;
+			}
+			if ($('input[name=specialty]:checked').val() == 'etc' && isEmpty($('#specialty_etc_input').val())) {
+				alert('전문 진료 분야 기타를 입력해주세요.');
+				$('#specialty_etc_input').focus();
+				return false;
+			}
+			if (isEmpty($('#company_kr').val())) {
+				alert('근무처 명을 입력해주세요.');
+				$('#company_kr').focus();
+				return false;
+			}
+			if ($('input[name=unique_agree]:checked').length < 1) {
+				alert('고유식별번호동의 여부를 선택해주세요.');
+				$('input[name=unique_agree]').focus();
+				return false;
+			}
+			if ($('input[name=search_open_agree]:checked').length < 1) {
+				alert('회원 검색 시 정보 공개 동의를 선택해주세요.');
+				$('input[name=search_open_agree]').focus();
+				return false;
+			}
+			if ($('.js-member-type').length) {
+				if ($('input[name=member_type]:checked').length < 1) {
+					alert('회원구분을 선택해주세요.');
+					$('input[name=member_type]').focus();
+					return false;
+				}
+				const memberType = $('input[name=member_type]:checked').val();
+				if ((memberType == 'regular' || memberType == 'associate') && $('input[name=member_detail]:checked').length < 1) {
+					alert('세부 구분을 선택해주세요.');
+					$('input[name=member_detail]:visible').focus();
+					return false;
+				}
+			}
+			if (showCaptcha) {
+				if (isEmpty($('#captcha_input').val())) {
+					alert('자동화 프로그램 입력 방지 코드를 입력 해주세요.');
+					$('#captcha_input').focus();
+					return false;
+				}
+				if ($('#captcha_input').data('chk') == 'N') {
+					alert('자동화 프로그램 입력 방지 코드를 확인 해주세요.');
+					$('#captcha_input').focus();
+					return false;
+				}
+			}
+
+			boardSubmit();
+		});
+	</script>
 @endpush

@@ -25,10 +25,10 @@
 						<div class="term-conbox">
 							<ul class="list-type list-type-dot">
 								<li>
-									<span class="fw-500">수집 및 활용처 :</span> <strong>대한청각학회</strong>
+									<span class="fw-500">수집 및 활용처 :</span> <strong>{{ config('app.name') }}</strong>
 								</li>
 								<li>
-									<span class="fw-500">이용목적 :</span> 대한청각학회 학술대회 사전등록에 관한 사전.사후관리, 공지사항 전달, Q&A등 커뮤니케이션 및 기타 업무처리에 필요한 동의.철회 등 의사확인, 업무위탁, 법령 등에서 정하는 바에 따른 자료제공, 기타 업무처리
+									<span class="fw-500">이용목적 :</span> {{ config('app.name') }} 학술대회 사전등록에 관한 사전.사후관리, 공지사항 전달, Q&A등 커뮤니케이션 및 기타 업무처리에 필요한 동의.철회 등 의사확인, 업무위탁, 법령 등에서 정하는 바에 따른 자료제공, 기타 업무처리
 								</li>
 								<li>
 									<span class="fw-500">이용항목 :</span> 국문 성명, 휴대폰번호, 이메일, 소속, 직업, 회원구분, 의사면허번호, 연회비 등.
@@ -63,9 +63,9 @@
 						@endif
 						@if(!empty($fields['member_auth']))
 							<li id="auth-row">
-								<div class="form-tit"><strong class="required">*</strong> 대한청각학회 회원인증</div>
+								<div class="form-tit"><strong class="required">*</strong> {{ config('app.name') }} 회원인증</div>
 								<div class="form-con">
-									<div class="help-text text-blue mb-10">대한청각학회 홈페이지 아이디 입력 후 인증을 진행 해주세요.</div>
+									<div class="help-text text-blue mb-10">{{ config('app.name') }} 홈페이지 아이디 입력 후 인증을 진행 해주세요.</div>
 									<div class="form-group has-btn">
 										<input type="text" id="member_uid" class="form-item" value="{{ ($entry->certified_yn ?? '') == 'Y' ? $entry->uid : '' }}" {{ ($entry->certified_yn ?? '') == 'Y' ? 'readonly' : '' }}>
 										<a href="javascript:void(0);" id="auth-btn" class="btn btn-small color-type5" {{ ($entry->certified_yn ?? '') == 'Y' ? 'style=display:none' : '' }}>회원인증</a>

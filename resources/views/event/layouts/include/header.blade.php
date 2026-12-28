@@ -2,7 +2,7 @@
 	<div id="dim" class="js-dim"></div>
 	<div class="header-wrap inner-layer">
 		<h1 class="header-logo">
-			<a href="{{ route('event.intro', ['code' => $conference->code]) }}"><img src="/assets/event/image/common/h1_logo.png" alt="대한청각학회"></a>
+			<a href="{{ route('event.intro', ['code' => $conference->code]) }}"><img src="/assets/event/image/common/h1_logo.png" alt="{{ config('app.name') }}"></a>
 		</h1>
 		<nav id="gnb">
 			<div class="m-gnb-header">

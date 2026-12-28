@@ -110,7 +110,7 @@
                 @empty
                     <!-- no data -->
                     <li class="no-data text-center">
-                        <img src="/html/bbs/notice/assets/image/ic_nodata.png" alt=""> <br>
+                        <img src="/assets/image/board/notice/ic_nodata.png" alt=""> <br>
                         등록된 게시글이 없습니다.
                     </li>
                 @endforelse

@@ -60,7 +60,7 @@
 				@if(thisAuth()->check())
 					<li class="logout">
 						<a href="javascript:logout();">
-							<img src="/assets/ko/assets/image/common/ic_util_logout.png" alt="">LOGOUT
+							<img src="/assets/image/common/ic_util_logout.png" alt="">LOGOUT
 						</a>
 					</li>
 				@else

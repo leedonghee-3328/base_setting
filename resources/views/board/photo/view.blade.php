@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/gallery/assets/css/board.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/board_gallery.css') }}">
     <link rel="stylesheet" href="{{ asset('/assets/css/editor.css') }}">
 @endsection
 
@@ -42,7 +42,7 @@
                             @if( file_exists( public_path($board->files[0]->filepath)) )
                                 <a href="{{ $board->files[0]->downloadUrl() }}" class="btn-img-down" title="사진 다운로드">
 {{--                                <a href="{{ $board->plDownloadUrl() }}" target="_blank" class="btn-img-down" title="사진 다운로드">--}}
-                                    <img src="/html/bbs/gallery/assets/image/board/ic_gall_down.png" alt="">
+                                    <img src="/assets/image/board/gallery/ic_gall_down.png" alt="">
                                 </a>
                             @endif
                         </div>

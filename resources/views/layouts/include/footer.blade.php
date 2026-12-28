@@ -1,19 +1,19 @@
 		<article class="sponsor-wrap">
 			<div class="sponsor-rolling-wrap js-sponsor-rolling inner-layer">
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_foster.png" alt="Foster"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_astra.png" alt="Astrazeneca"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_cinqair.png" alt="CINQAIR"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_monte.png" alt="몬테리진"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_novartis.png" alt="NOVARTIS"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_relvar.png" alt="RELVAR"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_01.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_02.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_03.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_04.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_05.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_06.png" alt="스폰서"></a>
 
 				<!-- repeat -->
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_foster.png" alt="Foster"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_astra.png" alt="Astrazeneca"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_cinqair.png" alt="CINQAIR"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_monte.png" alt="몬테리진"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_novartis.png" alt="NOVARTIS"></a>
-				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_relvar.png" alt="RELVAR"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_01.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_02.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_03.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_04.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_05.png" alt="스폰서"></a>
+				<a href="javascript:void(0);" target="_blank"><img src="/assets/image/main/img_sponsor_06.png" alt="스폰서"></a>
 			</div>
 		</article>
 		<footer id="footer">

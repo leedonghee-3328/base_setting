@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/notice/assets/css/board.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/board_notice.css') }}">
 @endsection
 
 @section('contents')

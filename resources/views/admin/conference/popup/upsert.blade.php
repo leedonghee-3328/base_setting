@@ -1,7 +1,7 @@
 @extends('admin.layouts.popup-layout')
 
 @section('addStyle')
-	<link rel="stylesheet" href="{{ asset('assets_admin/css/admin.css') }}?v={{ config('site.app.asset_version') }}">
+	<link rel="stylesheet" href="{{ asset('assets/css/admin/admin.css') }}?v={{ config('site.app.asset_version') }}">
 	<style>
 		.conference-note { color: #c62828; font-weight: 700; line-height: 1.5; margin-top: 6px; }
 		.conference-check { display: block; }

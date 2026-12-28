@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/schedule/assets/css/event.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/board_schedule.css') }}">
 @endsection
 
 @section('contents')
@@ -11,7 +11,7 @@
         <div class="sub-conbox inner-layer">
 
             <!-- s:행사일정 Typea B -->
-            <link href="/html/bbs/schedule/assets/css/event.css" rel="stylesheet">
+            <link href="/assets/css/board_schedule.css" rel="stylesheet">
 
             <div class="ev-wrap type2">
                 <div class="ev-contop">
@@ -108,7 +108,7 @@
                         </li>
                     @empty
                         <li class="no-data">
-                            <img src="/html/bbs/schedule/assets/image/ic_nodata.png" alt=""> <br>
+                            <img src="/assets/image/board/notice/ic_nodata.png" alt=""> <br>
                             등록된 일정이 없습니다.
                         </li>
                     @endforelse

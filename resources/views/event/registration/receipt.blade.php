@@ -7,21 +7,21 @@
 			font-weight: 400;
 			font-style: normal;
 			font-display: swap;
-			src: url('/assets_admin/fonts/Pretendard-Regular.woff2') format('woff2');
+			src: url('/assets/fonts/PretendardVariable.woff2') format('woff2');
 		}
 		@font-face {
 			font-family: 'Pretendard Variable';
 			font-weight: 500;
 			font-style: normal;
 			font-display: swap;
-			src: url('/assets_admin/fonts/Pretendard-Medium.woff2') format('woff2');
+			src: url('/assets/fonts/PretendardVariable.woff2') format('woff2');
 		}
 		@font-face {
 			font-family: 'Pretendard Variable';
 			font-weight: 700;
 			font-style: normal;
 			font-display: swap;
-			src: url('/assets_admin/fonts/Pretendard-Bold.woff2') format('woff2');
+			src: url('/assets/fonts/PretendardVariable.woff2') format('woff2');
 		}
 		* {
 			-webkit-print-color-adjust: exact;

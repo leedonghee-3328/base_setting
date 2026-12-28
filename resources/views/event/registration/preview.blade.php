@@ -34,7 +34,7 @@
 				@endif
 				@if(!empty($fields['member_auth']) && !empty($showMember))
 					<li>
-						<div class="form-tit">대한청각학회 회원인증</div>
+						<div class="form-tit">{{ config('app.name') }} 회원인증</div>
 						<div class="form-con">{{ $memberUid }}</div>
 					</li>
 					<li>

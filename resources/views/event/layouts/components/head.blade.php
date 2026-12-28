@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes,viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="crypto-passphrase" content="{{ config('site.app.crypto_passphrase') }}">
-<title>{{ $conference->name ?? '대한청각학회 학술대회' }}</title>
+<title>{{ $conference->name ?? config('app.name') }}</title>
 <link rel="icon" href="/assets/event/favicon.ico">
 <link rel="stylesheet" href="/assets/event/css/jquery-ui.min.css">
 <link rel="stylesheet" href="/assets/event/css/slick.css">

@@ -1,7 +1,7 @@
 @extends('layouts.web-layout')
 
 @section('addStyle')
-    <link rel="stylesheet" href="{{ asset('html/bbs/notice/assets/css/board.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/board_notice.css') }}">
 @endsection
 
 @section('contents')
@@ -139,7 +139,7 @@
                     @empty
                         <!-- no data -->
                         <li class="no-data text-center">
-                            <img src="/html/bbs/notice/assets/image/ic_nodata.png" alt=""> <br>
+                            <img src="/assets/image/board/notice/ic_nodata.png" alt=""> <br>
                             책갈피 설정된 게시글이 없습니다.
                         </li>
                     @endforelse
