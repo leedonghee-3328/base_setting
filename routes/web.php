@@ -71,7 +71,12 @@ Route::prefix('auth')->group(function () {
 });
 
 
-// 학술행사 (사용자 화면). 사이트 메뉴에는 넣지 않는다.
+Route::controller(\App\Http\Controllers\Conference\ConferenceController::class)->prefix('conference')->group(function () {
+    Route::get('/past', 'past')->name('conference.past');
+    Route::get('/current', 'current')->name('conference.current');
+});
+
+// 학술행사 (사용자 화면). 목록에서 행사 코드로 들어간다.
 Route::prefix('event/{code}')->where(['code' => '[A-Za-z0-9_-]+'])->group(function () {
     Route::controller(\App\Http\Controllers\Conference\ProgramController::class)->group(function () {
         Route::get('/', 'intro')->name('event.intro');
@@ -105,6 +110,14 @@ Route::prefix('event/{code}')->where(['code' => '[A-Za-z0-9_-]+'])->group(functi
 Route::controller(\App\Http\Controllers\Conference\RegistrationController::class)->prefix('event/kcp')->group(function () {
     Route::match(['get', 'post'], '/', 'kcp')->name('event.kcp');
     Route::post('trade', 'kcpTrade')->name('event.kcp.trade');
+});
+
+Route::controller(\App\Http\Controllers\About\AboutController::class)->prefix('about')->group(function () {
+    Route::get('/greeting', 'greeting')->name('about.greeting');
+});
+
+Route::controller(\App\Http\Controllers\Prepare\PrepareController::class)->group(function () {
+    Route::get('/prepare/{page?}', 'index')->name('prepare');
 });
 
 require __DIR__ . '/common.php';

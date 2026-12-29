@@ -784,3 +784,57 @@
 .bg-box .tit > strong{
     font-weight: 700;
 }
+
+/* About::Greeting */
+.intro-wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 0 40px;
+    font-size: 1.8rem;
+    line-height: 1.8;
+    letter-spacing: -0.03em;
+    color: #333;
+}
+.intro-wrap .intro-tit{
+    margin-bottom: 28px;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #111;
+}
+.intro-wrap p + p{
+    margin-top: 18px;
+}
+.intro-wrap .intro-sign{
+    margin-top: 40px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Conference::List */
+.conf-list-wrap{
+    overflow-x: auto;
+}
+.conf-list{
+    width: 100%;
+    border-top: 2px solid #222;
+}
+.conf-list th,
+.conf-list td{
+    padding: 16px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 1.6rem;
+    text-align: center;
+    vertical-align: middle;
+}
+.conf-list th{
+    background-color: #f7f8fb;
+    font-weight: 700;
+}
+.conf-list td.text-left{
+    text-align: left;
+}
+.conf-list a{
+    color: #124f90;
+    font-weight: 600;
+}

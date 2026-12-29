@@ -15,7 +15,7 @@ class AuthController extends Controller
         $this->authServices = (new AuthServices());
 
         view()->share([
-            'main_key' => 'M8',
+            'main_key' => 'M4',
             'userConfig' => getConfig('user'),
         ]);
     }

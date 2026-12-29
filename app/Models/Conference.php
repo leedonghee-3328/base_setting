@@ -247,6 +247,23 @@ class Conference extends Model
 		return $at->format('Y') . '년 ' . $at->format('n') . '월 ' . $at->format('j') . '일(' . $week[(int) $at->format('w')] . ')까지';
 	}
 
+	public function scopePublicList($query)
+	{
+		return $query->where('admin_only', '!=', 'Y');
+	}
+
+	public function scopePast($query)
+	{
+		return $query->whereNotNull('event_end')->where('event_end', '<', now());
+	}
+
+	public function scopeCurrent($query)
+	{
+		return $query->where(function ($q) {
+			$q->whereNull('event_end')->orWhere('event_end', '>=', now());
+		});
+	}
+
 	public static function code(string $key): string
 	{
 		return (string) (getConfig('conference')['code'][$key] ?? '');

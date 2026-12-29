@@ -1099,6 +1099,21 @@
     .ready-wrap .btn > span{
         font-size: 14px;
     }
+
+    /* About::Greeting */
+    .intro-wrap{
+        font-size: 15px;
+    }
+    .intro-wrap .intro-tit{
+        font-size: 20px;
+    }
+
+    /* Conference::List */
+    .conf-list th,
+    .conf-list td{
+        padding: 12px 8px;
+        font-size: 14px;
+    }
     
     /* Sign Up::Login */
     .form-conbox{

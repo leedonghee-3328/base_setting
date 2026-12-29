@@ -95,6 +95,6 @@ return [
 		'content' => '내용',
 		'writer' => '작성자',
 	],
-	'main_key' => 'M6',
-	'sub_key' => 'S1',
+	'main_key' => 'M3',
+	'sub_key' => 'S3',
 ];

@@ -15,7 +15,7 @@ class LoginController extends Controller
         $this->loginServices = (new LoginServices());
 
         view()->share([
-            'main_key' => 'M8',
+            'main_key' => 'M4',
             'sub_key' => 'S1',
             'userConfig' => getConfig('user'),
         ]);
