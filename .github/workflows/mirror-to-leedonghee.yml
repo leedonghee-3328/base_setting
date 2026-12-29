@@ -13,13 +13,9 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
       - name: Push to leedonghee
         env:
+          SRC_TOKEN: ${{ github.token }}
           DEST_TOKEN: ${{ secrets.LEEDONGHEE_TOKEN }}
         run: |
           set -euo pipefail
@@ -28,5 +24,8 @@ jobs:
             exit 1
           fi
           ref="${GITHUB_REF#refs/heads/}"
+          src="https://x-access-token:${SRC_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           dest="https://x-access-token:${DEST_TOKEN}@github.com/leedonghee-3328/base_setting.git"
-          git push "$dest" "HEAD:refs/heads/${ref}"
+          git init --bare mirror.git
+          git -C mirror.git fetch --no-recurse-submodules "$src" "+${GITHUB_SHA}:refs/heads/${ref}"
+          git -C mirror.git push "$dest" "refs/heads/${ref}:refs/heads/${ref}"
