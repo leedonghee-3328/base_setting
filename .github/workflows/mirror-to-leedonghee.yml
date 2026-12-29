@@ -1,0 +1,32 @@
+name: Mirror to leedonghee
+
+on:
+  push:
+
+concurrency:
+  group: mirror-to-leedonghee-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Push to leedonghee
+        env:
+          DEST_TOKEN: ${{ secrets.LEEDONGHEE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DEST_TOKEN}" ]; then
+            echo 'LEEDONGHEE_TOKEN secret is missing'
+            exit 1
+          fi
+          ref="${GITHUB_REF#refs/heads/}"
+          dest="https://x-access-token:${DEST_TOKEN}@github.com/leedonghee-3328/base_setting.git"
+          git push "$dest" "HEAD:refs/heads/${ref}"
