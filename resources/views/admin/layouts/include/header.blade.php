@@ -1,7 +1,7 @@
 <header id="header" class="js-header">
     <div class="header-wrap inner-layer">
         <h1 class="header-logo">
-            <a href="{{ route('main') }}"><img src="/assets/image/common/h1_logo.png"></a>
+            <a href="{{ route('main') }}">{{ config('app.name') }}</a>
         </h1>
 
         <div class="util-menu-wrap">

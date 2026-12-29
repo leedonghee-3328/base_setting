@@ -18,7 +18,14 @@
 }
 .main-visual-tit{
     opacity: 0;
+    font-size: 5.6rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.04em;
     animation: slide-up 0.5s linear forwards;
+}
+.main-visual-text p{
+    color: #fff;
 }
 .main-visual-con img{
     max-width: 100%;

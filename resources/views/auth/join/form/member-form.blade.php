@@ -5,6 +5,9 @@
 			<legend class="hide">회원가입 정보입력</legend>
 	@endif
 			<input type="hidden" name="sid" value="{{ $user->sid ?? '' }}" readonly>
+			@if(($formCase ?? '') == 'join-step2')
+				<input type="hidden" name="step" value="2">
+			@endif
 			<ul class="write-wrap">
 				<li class="write-tit">기본정보 입력</li>
 				@if(in_array(($formCase ?? ''), ['user-modify', 'user-update']))

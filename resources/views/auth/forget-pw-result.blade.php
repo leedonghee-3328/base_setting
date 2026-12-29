@@ -1,6 +1,15 @@
 @if (!empty($user))
-	<div class="find-result-con type-blue">
-		{{ $user->name_kr }}님의 초기화된 비밀번호는 <strong>{{ $tempPassword }}</strong>입니다.<br>
+	<div class="find-result-con type-blue find-pw-result">
+		<p>{{ $user->name_kr }}님의 초기화된 비밀번호</p>
+		<div class="find-pw-value">
+			<strong class="js-temp-password">{{ $tempPassword }}</strong>
+			<button type="button" class="btn-copy-pw" data-password="{{ $tempPassword }}" aria-label="비밀번호 복사">
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+					<rect x="6.25" y="6.25" width="8.5" height="8.5" rx="1.4" stroke="currentColor" stroke-width="1.5"/>
+					<path d="M11.75 6.25V4.4C11.75 3.63 11.12 3 10.35 3H4.4C3.63 3 3 3.63 3 4.4V10.35C3 11.12 3.63 11.75 4.4 11.75H6.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+				</svg>
+			</button>
+		</div>
 		<span class="text-help text-gray js-pw-timer">노출되는 비밀번호는 5분 후 사라집니다.(00:05:00)</span>
 	</div>
 @else

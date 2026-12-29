@@ -15,14 +15,11 @@
 						<fieldset>
 							<legend class="hide">비밀번호 찾기</legend>
 							<div class="login-tit-wrap">
-								<img src="/assets/image/sub/img_pw_tit.png" alt="">
-								<div>
-									<h3 class="login-tit">비밀번호 찾기</h3>
-									<p>
-										아이디와 이름을 입력해 주세요.<br>
-										입력하신 정보가 정확히 일치하면, 가입 당시 기재 하셨던 이메일로 초기화된 비밀번호를 보내드립니다.
-									</p>
-								</div>
+								<h3 class="login-tit">비밀번호 찾기</h3>
+								<p>
+									아이디와 이름을 입력해 주세요.<br>
+									입력하신 정보가 정확히 일치하면, 가입 당시 기재 하셨던 이메일로 초기화된 비밀번호를 보내드립니다.
+								</p>
 							</div>
 							<ul class="write-wrap">
 								<li>
@@ -44,10 +41,10 @@
 									</div>
 								</li>
 							</ul>
-							<div class="btn-wrap text-center">
-								<button type="submit" class="btn btn-type2 color-type1">비밀번호 찾기</button>
+							<div class="btn-wrap text-center find-action-wrap">
+								<button type="submit" class="btn btn-type1 color-type1 w-100p btn-find-pw">비밀번호 찾기</button>
+								<div class="find-result-wrap"></div>
 							</div>
-							<div class="find-result-wrap"></div>
 						</fieldset>
 					</form>
 				</div>
@@ -92,6 +89,10 @@
 			}
 		});
 
+		$(document).on('click', '.btn-copy-pw', function () {
+			copyTempPassword($(this).attr('data-password'));
+		});
+
 		const boardSubmit = () => {
 			callbackAjax(dataUrl, {
 				'uid': $('#uid').val(),
@@ -103,13 +104,43 @@
 					return false;
 				}
 
-				$('.find-result-wrap').html(data.result.html);
+				const resultHtml = data.result.html || '';
 
 				if (data.result.res == 'SUC') {
+					$('.btn-find-pw').hide();
+					$('.find-result-wrap').html(resultHtml);
 					alert('회원님의 이메일로 임시비밀번호가 발송 되었습니다.');
 					timeCountStart();
+					return;
 				}
+
+				$('.btn-find-pw').show();
+				$('.find-result-wrap').html(resultHtml);
 			}, true);
+		}
+
+		const copyTempPassword = (password) => {
+			if (!password) {
+				return;
+			}
+
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(password).then(function () {
+					alert('비밀번호가 복사되었습니다.');
+				}).catch(function () {
+					fallbackCopyTempPassword(password);
+				});
+				return;
+			}
+
+			fallbackCopyTempPassword(password);
+		}
+
+		const fallbackCopyTempPassword = (password) => {
+			const $temp = $('<textarea>').val(password).appendTo('body').select();
+			document.execCommand('copy');
+			$temp.remove();
+			alert('비밀번호가 복사되었습니다.');
 		}
 
 		function timeCountStart() {
@@ -120,17 +151,25 @@
 			let totalSeconds = 5 * 60;
 			const $timer = $('.js-pw-timer');
 
-			pwTimer = setInterval(function () {
-				if (totalSeconds <= 0) {
-					clearInterval(pwTimer);
-					$('.find-result-wrap').empty();
-					return;
-				}
-
-				totalSeconds--;
+			const renderTimer = () => {
 				let m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
 				let s = String(totalSeconds % 60).padStart(2, '0');
 				$timer.text('노출되는 비밀번호는 5분 후 사라집니다.(00:' + m + ':' + s + ')');
+			};
+
+			renderTimer();
+
+			pwTimer = setInterval(function () {
+				totalSeconds--;
+
+				if (totalSeconds <= 0) {
+					clearInterval(pwTimer);
+					$('.find-result-wrap').empty();
+					$('.btn-find-pw').show();
+					return;
+				}
+
+				renderTimer();
 			}, 1000);
 		}
 	</script>

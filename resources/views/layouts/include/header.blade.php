@@ -1,26 +1,7 @@
 <header id="header" class="js-header">
 	<div class="header-wrap inner-layer">
-		<ul class="sns-menu">
-			<li>
-				<a href="javascript:void(0);">
-					<img src="/assets/image/common/ic_insta.png" alt="인스타그램">
-				</a>
-			</li>
-			<li>
-				<a href="javascript:void(0);">
-					<img src="/assets/image/common/ic_facebook.png" alt="페이스북">
-				</a>
-			</li>
-			<li>
-				<a href="javascript:void(0);">
-					<img src="/assets/image/common/ic_youtube.png" alt="유튜브">
-				</a>
-			</li>
-		</ul>
 		<h1 class="header-logo">
-			<a href="/">
-				<img src="/assets/image/common/h1_logo.png" alt="{{ config('app.name') }}">
-			</a>
+			<a href="/">{{ config('app.name') }}</a>
 		</h1>
 		<ul class="util-menu">
 			<li class="lang">
@@ -109,15 +90,6 @@
 		<ul class="sns-menu">
 			<li class="lang">
 				<a href="javascript:void(0);">ENGLISH</a>
-			</li>
-			<li><a href="javascript:void(0);">
-				<img src="/assets/image/common/ic_insta.png" alt="인스타그램"></a>
-			</li>
-			<li><a href="javascript:void(0);">
-				<img src="/assets/image/common/ic_facebook.png" alt="페이스북"></a>
-			</li>
-			<li><a href="javascript:void(0);">
-				<img src="/assets/image/common/ic_youtube.png" alt="유튜브"></a>
 			</li>
 		</ul>
 		<button type="button" class="btn btn-menu-close js-btn-menu-close"><span class="hide">메뉴 닫기</span></button>

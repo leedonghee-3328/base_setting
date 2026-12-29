@@ -14,6 +14,7 @@
 	</p>
 </div>
 <form id="register-frm" action="" method="post" onsubmit="return false;" data-case="join-step1">
+	<input type="hidden" name="step" value="1">
 	<fieldset>
 		<legend class="hide">개인정보 취급방침</legend>
 		<div class="term-tit-wrap">

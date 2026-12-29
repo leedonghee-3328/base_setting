@@ -55,7 +55,7 @@ class AuthServices extends AppServices
 
 		session(['join_agree' => 'Y']);
 
-		return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1)]) ));
+		return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join', ['step' => 2])));
 	}
 
 	private function joinStep2(Request $request)
@@ -66,7 +66,7 @@ class AuthServices extends AppServices
 			$user->setByData($request);
 
 			$user->save(); // created_at만 생성됨
-			return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join',['step'=>($request->step+1), 'sid'=>$user->sid ?? 0 ]) ));
+			return $this->returnJsonData('location', $this->ajaxActionLocation('replace', route('join', ['step' => 3, 'sid' => $user->sid ?? 0])));
 		});
 	}
 
@@ -243,7 +243,10 @@ class AuthServices extends AppServices
 
 			return $this->returnJsonData('result', [
 				'res' => 'NOT',
-				'msg' => '일치하는 정보가 없습니다.',
+				'html' => view('auth.forget-pw-result', [
+					'user' => null,
+					'tempPassword' => '',
+				])->render(),
 			]);
 
 		} else {
@@ -277,7 +280,7 @@ class AuthServices extends AppServices
 
 				return $this->returnJsonData('result', [
 					'res' => 'SUC',
-					'msg' => view('auth.forget-pw-result', [
+					'html' => view('auth.forget-pw-result', [
 						'user' => $user,
 						'tempPassword' => $tempPassword,
 					])->render(),
